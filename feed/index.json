@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "updated": "2026-08-20",
+  "presets": [
+    {
+      "id": "black-friday",
+      "name": "Black Friday",
+      "revision": 1,
+      "description": "One offer, one day, no urgency theatre.",
+      "file": "black-friday.json",
+      "sha256": "15b50df9934b332d3ad6354244d894d211c8e8f142beca6876d72da2ff1100c3"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# pypa/gh-action-pypi-publish v1.14.3, commit
+# 7245906fb61fa33a13554f9d5fb856fe61758086, run the way that commit's own
+# action runs it: the container image tagged with the commit, pinned by
+# digest.
+#
+# pypa's action is a composite. It writes a docker action that names
+# ghcr.io/pypa/gh-action-pypi-publish:<the ref it was called with>, then runs
+# it. That is an image tag, which the registry can point at a new image, so
+# pinning pypa's action to a commit does not pin the code that receives the
+# PyPI token. This action runs the image that tag named, by digest, with
+# the nine inputs the composite passes to it and the defaults it gives
+# them. The image's own entrypoint, /app/twine-upload.sh, does the upload.
+#
+# The digest is the image tagged with that commit, built from it on
+# 2026-10-20, as the registry served it on 2026-11-30. It is not the image
+# tagged v1.14.3, a separate build of the same commit (sha256:a20ee5e9...)
+# that a caller pinning the action to v1.14.3 would get. To move to a newer
+# release: take its commit, read the digest with
+#   docker buildx imagetools inspect ghcr.io/pypa/gh-action-pypi-publish:<commit>
+# and compare the release's action.yml with the inputs below.
+# tests/test_publish_action.py pins all of this.
+name: pypi-publish
+description: Upload dist/ with pypa's publish container, pinned by digest.
+inputs:
+  user:
+    description: PyPI user
+    required: false
+    default: __token__
+  password:
+    description: Password for your PyPI user or an access token
+    required: false
+  repository-url:
+    description: The repository URL to use
+    required: false
+    default: https://upload.pypi.org/legacy/
+  packages-dir:
+    description: The target directory for distribution
+    required: false
+    default: dist
+  verify-metadata:
+    description: Check metadata before uploading
+    required: false
+    default: "true"
+  skip-existing:
+    description: Do not fail if a distribution exists in the target index
+    required: false
+    default: "false"
+  verbose:
+    description: Show verbose output
+    required: false
+    default: "true"
+  print-hash:
+    description: Show hash values of files to be uploaded
+    required: false
+    default: "true"
+  attestations:
+    description: Make PEP 740 attestations (PyPI and TestPyPI only)
+    required: false
+    default: "true"
+runs:
+  using: docker
+  image: docker://ghcr.io/pypa/gh-action-pypi-publish@sha256:411241df99067c98b6d08fd8e26d14e86740a22460599c2af571e6dc26e27ffc

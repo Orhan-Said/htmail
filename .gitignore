@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+.remember/
+
+# Local state normally lives in ~/.htmail, but HTMAIL_HOME can point anywhere,
+# including into a checkout. These match what htmail/config.py actually creates.
+accounts.json
+feed.json
+remote/
+presets/user/
+.playwright-mcp/
+.coverage
+htmail-*.png
+
+# Packaging output.
+build/
+dist/
+*.egg-info/

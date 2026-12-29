@@ -1,0 +1,44 @@
+{
+  "name": "Cold outreach",
+  "description": "Plain and text-heavy with a single link. Deliberately un-designed, because a first email that looks like a campaign gets treated like one.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Quick question about your build pipeline",
+  "theme": {
+    "accent": "#374151",
+    "canvas": "#ffffff",
+    "width": 520
+  },
+  "header": {
+    "blocks": []
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Hi Alex,"
+      },
+      {
+        "id": "b2",
+        "type": "paragraph",
+        "text": "I read your post on cutting CI times and the part about test sharding matched something I ran into last year. We got a 40 minute suite down to 9 without touching the tests themselves."
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "If that is still a live problem, I wrote up what worked: [the short version](https://example.com/notes). Happy to talk through it, or happy to be ignored."
+      },
+      {
+        "id": "b4",
+        "type": "signature",
+        "name": "Your Name",
+        "title": "Your role",
+        "email": "you@example.com"
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

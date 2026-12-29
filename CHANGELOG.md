@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to htmail are listed here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and htmail uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+The first public release.
+
+### Added
+
+- A local web app for composing HTML email from presets, with a live preview
+  and a send bar. Run it with `htmail`.
+- Ten built-in presets, each teaching a different shape of email, and twelve
+  elements you can add, remove and reorder in any preset. Anything you build
+  can be saved as your own preset.
+- Table-based email HTML with inline styles, and a plain-text part generated
+  from the same document, so the two cannot drift apart.
+- Light and dark mode for the app. The email preview stays as recipients see
+  it.
+- SMTP accounts with quick-fill for iCloud, Gmail, Fastmail, Outlook, Resend
+  and Zoho, over STARTTLS or SSL/TLS on port 465. When sign-in fails, htmail
+  says why in plain words, including when the account needs an app-specific
+  password.
+- Passwords stored in the system keychain when `keyring` is installed, with a
+  keychain entry for each stored password, and a mode 0600 file otherwise.
+- Replies that thread: the whole References chain is sent, and every message
+  gets a `Date` and a `Message-ID` on your sending domain.
+- Message details, showing every header, the MIME part tree, the recipients and
+  the size exactly as the message will be sent.
+- Send waits for the preview to show your latest edit, and stops instead of
+  sending when the preview fails or falls behind.
+- More presets from a feed on demand. htmail checks every file against the
+  SHA-256 in the feed's manifest and validates it before saving it.
+- `htmail-mcp`, an MCP server over the same presets and accounts, so Claude or
+  another MCP client can draft and send. Every send asks you first in the
+  client's own confirmation form, and one confirmation sends at most one email.
+  It needs the `mcp` extra, and `keyring` too when the app keeps passwords in
+  the keychain: `uvx --from "htmail[mcp,keyring]" htmail-mcp`.
+- A Claude skill, `skills/htmail/SKILL.md`, that tells Claude how to set
+  htmail up and use the MCP server's tools, including what to do after each
+  error they return. The package does not install it; the README says how.
+- Saving a preset never replaces one of the same name unless you ask it to.
+
+### Security
+
+- The server listens on `127.0.0.1` only and refuses requests whose `Host` is
+  not localhost, which defeats DNS rebinding.
+- Every API route, reads included, needs a token made fresh for each run, and
+  changes also need a matching `Origin`. The app cannot be framed.
+- Links in text you write are limited to `https` and `mailto`, and everything
+  else is escaped.
+- An account pointed at a different server or username forgets its password,
+  so the old server's password is never sent to the new one.
+- Saves from the app and the MCP server take turns on the accounts file, and a
+  save made from an older copy of an account is refused instead of replacing
+  newer settings or a newer password.
+- Passwords never pass through the MCP server: accounts are managed only in
+  the app, and `list_accounts` never returns a password.
+
+[Unreleased]: https://github.com/Orhan-Said/htmail/commits/main

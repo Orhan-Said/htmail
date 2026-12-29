@@ -1,0 +1,44 @@
+{
+  "name": "Follow-up / reply",
+  "description": "Short, quotes the message you are replying to, and threads correctly. Prior two-way engagement is the strongest positive signal a spam filter has.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Re: Following up on the SDET role",
+  "theme": {
+    "accent": "#374151",
+    "canvas": "#ffffff",
+    "width": 520
+  },
+  "header": {
+    "blocks": []
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Thanks for getting back to me."
+      },
+      {
+        "id": "b2",
+        "type": "quote",
+        "text": "We are still working out the timeline on our end, but I will follow up once the team has decided.",
+        "cite": "Your message, last Tuesday"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "No rush at all. I wanted to add one thing since we spoke: the calibration work I mentioned is now finished, so I can share numbers whenever it is useful."
+      },
+      {
+        "id": "b4",
+        "type": "signature",
+        "name": "Your Name",
+        "email": "you@example.com"
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

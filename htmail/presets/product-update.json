@@ -1,0 +1,68 @@
+{
+  "name": "Product update",
+  "description": "A version heading over a bullet list of changes, with links out to the changelog. The shape a release note wants.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Example 2.4 is out",
+  "theme": {
+    "accent": "#7c3aed"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Example 2.4",
+        "level": 1
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "This release is mostly about speed, plus one change to how tokens are scoped that is worth two minutes of your attention."
+      },
+      {
+        "id": "b2",
+        "type": "list",
+        "items": [
+          "**Scoped tokens.** New tokens are project-scoped by default. Existing tokens keep working.",
+          "**Faster cold starts.** First request after idle drops from 800ms to about 120ms.",
+          "**Bulk export.** Export any table to CSV or Parquet from the project settings.",
+          "**Fixed.** Timestamps in the audit log now respect your timezone."
+        ]
+      },
+      {
+        "id": "b3",
+        "type": "linkrow",
+        "links": [
+          {
+            "label": "Full changelog",
+            "href": "https://example.com/changelog"
+          },
+          {
+            "label": "Upgrade guide",
+            "href": "https://example.com/docs/upgrade"
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "type": "signature",
+        "name": "The Example team",
+        "url": "https://example.com"
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "smallprint",
+        "text": "[Unsubscribe from release notes](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

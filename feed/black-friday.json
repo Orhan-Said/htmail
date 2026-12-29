@@ -1,0 +1,59 @@
+{
+  "name": "Black Friday",
+  "description": "One offer, one day, no urgency theatre.",
+  "version": 1,
+  "subject": "24 hours only",
+  "theme": {
+    "accent": "#111827",
+    "canvas": "#f9fafb"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "24 hours only",
+        "level": 1,
+        "align": "center"
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "One offer, one day. No countdown gifs, no urgency theatre -- just the date and the link.",
+        "align": "center"
+      },
+      {
+        "id": "b2",
+        "type": "quote",
+        "text": "**40% off everything** until Friday 23:59",
+        "cite": "No code needed"
+      },
+      {
+        "id": "b3",
+        "type": "button",
+        "label": "Shop the sale",
+        "href": "https://example.com/sale",
+        "align": "center"
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "md"
+      },
+      {
+        "id": "f2",
+        "type": "smallprint",
+        "text": "You are getting this because you bought something once. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

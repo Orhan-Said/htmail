@@ -1,0 +1,59 @@
+{
+  "name": "Announcement",
+  "description": "Heading, hero image, and one large call to action. The image and the button carry the message, so the prose stays out of the way.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Introducing something new",
+  "theme": {
+    "accent": "#1a56db"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Introducing something new",
+        "level": 1,
+        "align": "center"
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "image",
+        "src": "https://placehold.co/1200x600/png",
+        "alt": "A preview of what is being announced"
+      },
+      {
+        "id": "b2",
+        "type": "paragraph",
+        "text": "One short paragraph on what changed and why it matters. Keep it to two sentences: the announcement is the image and the button, not the prose.",
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "button",
+        "label": "Take a look",
+        "href": "https://example.com",
+        "align": "center"
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "md"
+      },
+      {
+        "id": "f2",
+        "type": "smallprint",
+        "text": "Sent by Example Co. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

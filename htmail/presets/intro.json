@@ -1,0 +1,54 @@
+{
+  "name": "Intro / networking",
+  "description": "Two paragraphs and a signature with social links. What a warm introduction actually looks like.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Introduction: Alex and Sam",
+  "theme": {
+    "accent": "#1a56db",
+    "canvas": "#ffffff",
+    "width": 560
+  },
+  "header": {
+    "blocks": []
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Alex, meet Sam. Sam runs infrastructure at Example and spent last year on exactly the migration you described to me on Tuesday."
+      },
+      {
+        "id": "b2",
+        "type": "paragraph",
+        "text": "Sam, Alex is rebuilding their deployment pipeline and is weighing the same trade-off you worked through. I will get out of the way now -- you two take it from here."
+      },
+      {
+        "id": "b3",
+        "type": "signature",
+        "name": "Your Name",
+        "title": "Your role",
+        "company": "Your company",
+        "email": "you@example.com"
+      },
+      {
+        "id": "b4",
+        "type": "social",
+        "links": [
+          {
+            "network": "linkedin",
+            "href": "https://linkedin.com/in/you"
+          },
+          {
+            "network": "github",
+            "href": "https://github.com/you"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

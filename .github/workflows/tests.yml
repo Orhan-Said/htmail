@@ -1,0 +1,125 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Every job only reads the repository. A pull request's own code runs in
+# these jobs, so its token gets no write access.
+permissions:
+  contents: read
+
+# Jobs run on self-hosted runners when vars.LINUX_RUNNER or vars.MACOS_RUNNER
+# are set, else on GitHub-hosted ones. Delete a variable to switch back. The
+# matrix keeps its ubuntu-latest / macos-latest names so the check names do not
+# change.
+#
+# A pull request from another repository always runs on GitHub-hosted
+# runners: the self-hosted ones keep what a job leaves behind. That covers
+# this file as written. A fork can edit its own copy to name a self-hosted
+# runner, so docs/releasing.md says what to do before the repository goes
+# public. tests/test_tests_workflow.py evaluates these expressions.
+jobs:
+  test:
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (matrix.os == 'macos-latest' && vars.MACOS_RUNNER || matrix.os == 'ubuntu-latest' && vars.LINUX_RUNNER) || matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: pip install -e ".[dev,mcp]"
+
+      # Browser tests belong to the browser job, which installs Chromium. They
+      # skip themselves only when Playwright cannot be imported, and the
+      # self-hosted runners keep their Python installs between runs, so a
+      # Playwright left behind by an earlier browser job made them run here
+      # with no Chromium and fail. Deselecting them does not depend on what
+      # an earlier job installed.
+      - name: Run tests
+        run: pytest -m "not e2e" --cov --cov-fail-under=80
+
+      # A real install from outside the checkout, web app and MCP server both.
+      # tools/install_smoke.sh says why; release.yml runs it on the wheel too.
+      - name: Check a real install, and its MCP server, from outside the checkout
+        env:
+          PYTHON: python
+        run: tools/install_smoke.sh .
+
+  lint:
+    name: lint
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # The dev extra pins ruff to the version pyproject's required-version
+      # names, so this run and a local one apply the same rules.
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Run ruff
+        run: ruff check htmail tests tools
+
+  browser:
+    name: browser tests
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install with browser extras
+        run: |
+          pip install -e ".[dev,e2e]"
+          playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: pytest -m e2e -v
+
+  # The lock on the data directory has a Windows branch (msvcrt byte locks on
+  # a file) that no other job runs. Its tests start a second Python process
+  # against the same directory, so they check the lock between processes.
+  # GitHub billing blocks Windows runners while the repository is private,
+  # so this job could only fail there. It runs once the repository is
+  # public; docs/releasing.md then makes it a required check.
+  windows:
+    name: windows locking
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Run the locking and storage tests
+        run: pytest tests/test_accounts_processes.py tests/test_accounts_locking.py tests/test_draft_ids.py -v

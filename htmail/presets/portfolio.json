@@ -1,0 +1,71 @@
+{
+  "name": "Portfolio / work sample",
+  "description": "Images carrying the argument, with short copy between them and one call to action at the end.",
+  "revision": 1,
+  "version": 1,
+  "subject": "A few recent projects",
+  "theme": {
+    "accent": "#111827",
+    "canvas": "#f9fafb"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Recent work",
+        "level": 1
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Three projects from the last year, each with the constraint that made it interesting."
+      },
+      {
+        "id": "b2",
+        "type": "image",
+        "src": "https://placehold.co/1200x800/png",
+        "alt": "First project: a dashboard redesign",
+        "href": "https://example.com/work/one"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "**Dashboard redesign.** Same data, a third of the screen space. The hard part was deciding what to remove."
+      },
+      {
+        "id": "b4",
+        "type": "image",
+        "src": "https://placehold.co/1200x800/png",
+        "alt": "Second project: a checkout flow",
+        "href": "https://example.com/work/two"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "**Checkout flow.** Four steps to one. Completion went up 18 percent and support tickets about payment dropped by half."
+      },
+      {
+        "id": "b6",
+        "type": "button",
+        "label": "See the full portfolio",
+        "href": "https://example.com/work",
+        "align": "center"
+      },
+      {
+        "id": "b7",
+        "type": "signature",
+        "name": "Your Name",
+        "email": "you@example.com",
+        "url": "https://example.com"
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

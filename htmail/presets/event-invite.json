@@ -1,0 +1,66 @@
+{
+  "name": "Event invite",
+  "description": "A date and time callout above an RSVP button. The callout is a quote block, so the details survive being skimmed.",
+  "revision": 1,
+  "version": 1,
+  "subject": "You are invited: Example Meetup, 14 April",
+  "theme": {
+    "accent": "#b45309"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Example Meetup",
+        "level": 1,
+        "align": "center"
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "quote",
+        "text": "**Thursday 14 April, 18:30**\nThe Old Library, 12 Bridge Street",
+        "cite": "Doors at 18:00"
+      },
+      {
+        "id": "b2",
+        "type": "paragraph",
+        "text": "Two short talks, then food and a drink. No badges, no lanyards, no sponsor pitch. Around forty people, most of whom build things for a living."
+      },
+      {
+        "id": "b3",
+        "type": "button",
+        "label": "RSVP",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "linkrow",
+        "links": [
+          {
+            "label": "Directions",
+            "href": "https://example.com/directions"
+          },
+          {
+            "label": "Add to calendar",
+            "href": "https://example.com/calendar.ics"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "smallprint",
+        "text": "Cannot make it? [Let us know](https://example.com/decline) and we will hold a spot next time."
+      }
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Publish the preset pack in feed/ to the directory a website serves.
+
+    python tools/publish_feed.py ../portfolio/public/htmail/presets
+
+Every client that presses Get more reads what this writes, so it first checks
+the pack the way a client will: the manifest describes its files, every
+digest and size cap holds, and every preset is a valid document, links
+included. Then it compares with what is already published and refuses
+anything that would strand people who installed before: a revision that goes
+down, or a preset edited under a revision they already have, which no client
+would ever download. It renders a preview of each preset, and only once all
+of that has passed does it write.
+
+It never deletes a file and never runs git. It ends by saying what to commit.
+"""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from build_feed import UnreadableManifest, drift
+from feed_previews import PreviewError, png_size, screenshots
+
+from htmail import feed
+from htmail.render.document import render_document
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+PREVIEWS = "previews"
+
+
+class Refused(Exception):
+    """Why the pack cannot go out. Nothing has been written."""
+
+
+def _read_json(body: bytes, what: str):
+    try:
+        return json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError, RecursionError) as exc:
+        raise Refused(f"{what} is not valid JSON: {exc}") from exc
+
+
+def load_pack(source: Path) -> tuple[dict, dict[str, bytes]]:
+    """The validated manifest and {filename: bytes} for it and every preset."""
+    try:
+        changed, removed = drift(source)
+    except UnreadableManifest as exc:
+        raise Refused(str(exc)) from exc
+    if changed or removed:
+        found = []
+        if changed:
+            found.append("added or edited since it was built: "
+                         + ", ".join(changed))
+        if removed:
+            found.append("listed but no longer on disk: " + ", ".join(removed))
+        raise Refused(
+            f"the manifest in {source} does not describe its files ("
+            + "; ".join(found) + "). Rebuild it: python tools/build_feed.py "
+            f"{source}, with --bump if people who already installed should "
+            "get the edit")
+
+    manifest_bytes = (source / "index.json").read_bytes()
+    if len(manifest_bytes) > feed.MANIFEST_MAX:
+        raise Refused(f"index.json is over the {feed.MANIFEST_MAX:,} byte "
+                      "limit every client applies")
+    try:
+        manifest = feed.validate_manifest(
+            _read_json(manifest_bytes, "index.json"))
+    except feed.FeedError as exc:
+        raise Refused(f"index.json: {exc}") from exc
+
+    files, total = {"index.json": manifest_bytes}, 0
+    for entry in manifest["presets"]:
+        name = entry["file"]
+        body = (source / name).read_bytes()
+        if len(body) > feed.PRESET_MAX:
+            raise Refused(f"{name} is over the {feed.PRESET_MAX:,} byte limit")
+        if hashlib.sha256(body).hexdigest() != entry["sha256"]:
+            raise Refused(f"{name} does not match its digest in index.json")
+        raw = _read_json(body, name)
+        if not isinstance(raw, dict):
+            raise Refused(f"{name} is not a JSON object")
+        try:
+            feed.preset_document(raw)
+        except ValueError as exc:   # DocumentError and InvalidURL alike
+            raise Refused(f"{name}: {exc}") from exc
+        total += len(body)
+        files[name] = body
+    if total > feed.INSTALL_MAX:
+        raise Refused(f"the pack is {total:,} bytes, over the "
+                      f"{feed.INSTALL_MAX:,} byte install limit")
+    return manifest, files
+
+
+def check_published(target: Path, manifest: dict, source: Path) -> None:
+    """Refuse what would leave existing installs behind."""
+    path = target / "index.json"
+    if not path.exists():
+        return
+    try:
+        published = feed.validate_manifest(
+            _read_json(path.read_bytes(), str(path)))
+    except (Refused, feed.FeedError) as exc:
+        raise Refused(
+            f"{path} is there but is not a manifest this build reads ({exc}). "
+            "Move it aside if you mean to replace it.") from exc
+
+    was = {e["id"]: e for e in published["presets"]}
+    problems = []
+    for entry in manifest["presets"]:
+        old = was.get(entry["id"])
+        if old is None:
+            continue
+        if entry["revision"] < old["revision"]:
+            problems.append(
+                f"{entry['id']}: this pack has revision {entry['revision']} "
+                f"but revision {old['revision']} is published. Clients "
+                "refuse a downgrade, so nobody would get it; give it a "
+                f"revision above {old['revision']} in {source / 'index.json'}")
+        elif entry["revision"] == old["revision"] \
+                and entry["sha256"] != old["sha256"]:
+            problems.append(
+                f"{entry['id']}: edited, but revision {entry['revision']} is "
+                "already published. Clients only download a higher revision, "
+                "so people who installed it would never get this edit. Run: "
+                f"python tools/build_feed.py {source} --bump")
+    if problems:
+        raise Refused("\n".join(problems))
+
+
+def render_previews(manifest: dict, files: dict[str, bytes]) -> dict:
+    """{relative path: bytes} for previews/<id>.png and previews.json."""
+    pages = {}
+    for entry in manifest["presets"]:
+        document = feed.preset_document(
+            json.loads(files[entry["file"]].decode("utf-8")))
+        pages[entry["id"]] = render_document(document)
+    try:
+        shots = screenshots(pages)
+        out, index = {}, {}
+        for entry in manifest["presets"]:
+            png = shots[entry["id"]]
+            width, height = png_size(png)
+            # The digest of the file the preview was made from, so the site
+            # can refuse to build with a preview of an older version.
+            index[entry["id"]] = {"sha256": entry["sha256"],
+                                  "width": width, "height": height}
+            out[f"{PREVIEWS}/{entry['id']}.png"] = png
+    except PreviewError as exc:
+        raise Refused(f"previews: {exc}") from exc
+    out[f"{PREVIEWS}/previews.json"] = (
+        json.dumps(index, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    return out
+
+
+def write(target: Path, files: dict[str, bytes]) -> None:
+    # The manifest last: until it is written, clients still see the old
+    # one, and every file it names is already in place.
+    for name in sorted(files, key=lambda n: n == "index.json"):
+        path = target / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(files[name])
+
+
+def leftovers(target: Path, written: set[str], skipped_previews: bool):
+    found = []
+    for path in sorted(p for p in target.rglob("*") if p.is_file()):
+        name = path.relative_to(target).as_posix()
+        if name in written:
+            continue
+        if skipped_previews and name.startswith(f"{PREVIEWS}/"):
+            continue
+        found.append(name)
+    return found
+
+
+def _repository_of(path: Path) -> Path | None:
+    for candidate in (path, *path.parents):
+        if (candidate / ".git").exists():
+            return candidate
+    return None
+
+
+def _report(target, manifest, files, stale, skipped_previews):
+    print(f"published {len(manifest['presets'])} presets to {target}")
+    for entry in manifest["presets"]:
+        print(f"  {entry['id']:24} r{entry['revision']}  "
+              f"{entry['sha256'][:12]}...")
+    if skipped_previews:
+        print("\npreviews were not regenerated (--skip-previews); a site "
+              "that checks them will refuse stale ones")
+    if stale:
+        print("\nalready there and not part of this feed (left alone): "
+              + ", ".join(stale))
+    repository = _repository_of(target)
+    where = target.relative_to(repository) if repository else target
+    print("\nnext, commit it in the website's repository:")
+    print(f"  cd {repository or '<website repository>'} && git add {where}")
+    print('  git commit -m "feat: publish the htmail preset feed"')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("target", type=Path,
+                        help="the directory the site serves at "
+                             "/htmail/presets/")
+    parser.add_argument("--source", type=Path, default=REPO_ROOT / "feed",
+                        help="the pack to publish (default: feed/)")
+    parser.add_argument("--skip-previews", action="store_true",
+                        help="do not render previews (for tests)")
+    args = parser.parse_args()
+
+    target, source = args.target, args.source
+    if not target.is_dir():
+        raise SystemExit(f"error: {target} does not exist or is not a "
+                         "directory; create it in the website first")
+    if target.resolve().is_relative_to(REPO_ROOT):
+        raise SystemExit(f"error: {target} is inside the htmail repository; "
+                         "the target is the website's directory")
+    if not source.is_dir():
+        raise SystemExit(f"error: {source} is not a directory")
+
+    try:
+        manifest, files = load_pack(source)
+        check_published(target, manifest, source)
+        if not args.skip_previews:
+            files = {**files, **render_previews(manifest, files)}
+    except Refused as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        print("nothing was written", file=sys.stderr)
+        raise SystemExit(1) from None
+
+    stale = leftovers(target, set(files), args.skip_previews)
+    write(target, files)
+    _report(target, manifest, files, stale, args.skip_previews)
+
+
+if __name__ == "__main__":
+    main()

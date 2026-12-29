@@ -1,0 +1,44 @@
+{
+  "name": "Plain transactional",
+  "description": "Almost no styling at all. When deliverability matters more than appearance, this is the one to reach for.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Your sign-in code",
+  "theme": {
+    "accent": "#374151",
+    "canvas": "#ffffff",
+    "bg": "#ffffff",
+    "width": 520
+  },
+  "header": {
+    "blocks": []
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Your sign-in code is **418 302**. It expires in ten minutes."
+      },
+      {
+        "id": "b2",
+        "type": "paragraph",
+        "text": "If you did not ask to sign in, you can ignore this message. Nobody can use the code without also knowing your email address and password."
+      },
+      {
+        "id": "b3",
+        "type": "signature",
+        "name": "Example Co."
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "smallprint",
+        "text": "This is an automated message. Replies are not monitored."
+      }
+    ]
+  }
+}

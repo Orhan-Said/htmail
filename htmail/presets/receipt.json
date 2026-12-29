@@ -1,0 +1,79 @@
+{
+  "name": "Receipt / confirmation",
+  "description": "Structured detail lines and a lot of small print. Transactional mail is read for its facts, so the facts get the space.",
+  "revision": 1,
+  "version": 1,
+  "subject": "Your receipt from Example Co.",
+  "theme": {
+    "accent": "#374151",
+    "canvas": "#ffffff"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Receipt",
+        "level": 2
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Thanks for your order. This is your receipt; no action is needed."
+      },
+      {
+        "id": "b2",
+        "type": "list",
+        "items": [
+          "**Order** 4821-9930",
+          "**Date** 14 April 2026",
+          "**Payment** Visa ending 4242"
+        ]
+      },
+      {
+        "id": "b3",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "sm"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Annual plan, 1 seat -- 180.00",
+          "VAT (20%) -- 36.00",
+          "**Total charged -- 216.00**"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "linkrow",
+        "links": [
+          {
+            "label": "Download PDF",
+            "href": "https://example.com/receipt.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "md"
+      },
+      {
+        "id": "f2",
+        "type": "smallprint",
+        "text": "Example Co., 12 Bridge Street. VAT GB123456789. Receipts are kept for seven years and are available any time from your account. Questions about this charge? Reply to this email and a person will answer."
+      }
+    ]
+  }
+}

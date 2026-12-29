@@ -1,0 +1,99 @@
+{
+  "name": "Newsletter",
+  "description": "Several sections split by dividers, with an unsubscribe line in the footer. The dividers do the work that headings alone cannot.",
+  "revision": 1,
+  "version": 1,
+  "subject": "What shipped in March",
+  "theme": {
+    "accent": "#0f766e"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "What shipped in March",
+        "level": 1
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Three things went out this month, and one of them changes how you deploy. Details below."
+      },
+      {
+        "id": "b2",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "md"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Faster builds",
+        "level": 2
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Builds now run on the new pool. In practice this means a median build drops from six minutes to under two. Nothing to configure."
+      },
+      {
+        "id": "b5",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "md"
+      },
+      {
+        "id": "b6",
+        "type": "heading",
+        "text": "Deploy previews",
+        "level": 2
+      },
+      {
+        "id": "b7",
+        "type": "paragraph",
+        "text": "Every branch gets a preview URL, posted back to the pull request as soon as it is ready. [Read the docs](https://example.com/docs/previews)."
+      },
+      {
+        "id": "b8",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "md"
+      },
+      {
+        "id": "b9",
+        "type": "heading",
+        "text": "Smaller things",
+        "level": 2
+      },
+      {
+        "id": "b10",
+        "type": "list",
+        "items": [
+          "Dark mode respects the system setting",
+          "Search covers archived projects",
+          "Two long-standing billing bugs are fixed"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f1",
+        "type": "divider",
+        "style": "solid",
+        "spacing": "lg"
+      },
+      {
+        "id": "f2",
+        "type": "smallprint",
+        "text": "You are receiving this because you have an Example account. [Unsubscribe](https://example.com/unsubscribe) or [update your preferences](https://example.com/preferences)."
+      }
+    ]
+  }
+}

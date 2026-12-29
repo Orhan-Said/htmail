@@ -1,0 +1,660 @@
+name: release
+
+# Pushing a tag vX.Y.Z releases that version: build once, check the build,
+# install the very files that will ship and smoke-test them, upload them to
+# PyPI with trusted publishing, and only then create the GitHub Release with
+# the changelog section as its notes. A failure before the upload leaves
+# nothing public. The upload sends one file at a time, so a failed upload may
+# have published some of them; docs/releasing.md says what to do then.
+#
+# Running this workflow by hand rehearses the same path on TestPyPI, with the
+# version stamped X.Y.Z.devN so each rehearsal can upload. It never touches
+# PyPI or GitHub Releases. It names the commit it rehearses, and builds
+# nothing unless that is the commit it runs on.
+#
+# Every job runs on GitHub-hosted runners. The self-hosted ones keep what a
+# job leaves behind and, once the repository is public, a pull request can
+# run code on them. Each job after build takes build's files by artifact ID,
+# every action is pinned to the commit of the release its comment names, and
+# the container that uploads is pinned by digest.
+#
+# A pushed tag runs the copy of this file at the tagged commit, so these
+# checks hold only while the tag rulesets in .github/rulesets decide who
+# can create a v* tag and keep any from moving. docs/releasing.md has the
+# one-time setup, including those rulesets, and the steps for each release.
+# tests/test_release_workflow.py pins the safety rules below. A tag
+# vX.Y.Z-given-up only marks version X.Y.Z as given up, so it starts no
+# run.
+on:
+  push:
+    tags: ["v*", "!v*-given-up"]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: >-
+          The full SHA of the commit on main to rehearse: before a release,
+          the one written down in step 5 of docs/releasing.md
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # actions: read lets the required-checks step read a private
+    # repository's tests.yml runs and their jobs.
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      dist-id: ${{ steps.dist.outputs.artifact-id }}
+      notes-id: ${{ steps.notes.outputs.artifact-id }}
+    steps:
+      # A rehearsal stands for the release of one commit, and main may
+      # have moved since that commit was written down. A run by hand
+      # builds the commit main names when it starts, so it stops here
+      # unless that is the commit its sha input names. The input reaches
+      # the script through env and is never printed.
+      - name: Check the rehearsal is of the noted commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          NOTED: ${{ inputs.sha }}
+        run: |
+          if [ "$NOTED" != "$GITHUB_SHA" ]; then
+            echo "::error::This run is of $GITHUB_SHA, not the commit its sha input names. Note main's commit again as step 5 of docs/releasing.md says, and rehearse that."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # main only takes changes through a pull request, so a tag on a commit
+      # that is not on main skipped review.
+      - name: Check the tagged commit is on main
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      # Being on main is not enough. A pull request's checks ran on its own
+      # commits, and an admin can push to main past the ruleset. So every
+      # check the main ruleset names must have passed on this commit, in the
+      # run tests.yml made when the commit was pushed to main, in that run's
+      # latest attempt. A job of any other workflow, run or attempt does not
+      # count.
+      - name: Check main's required checks passed on this commit
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/release_check.py checks
+          --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
+          --ruleset .github/rulesets/protect-main.json
+
+      # TestPyPI refuses a second upload of one version, so each rehearsal
+      # gets its own: X.Y.Z.dev<run number>.
+      - name: Stamp a rehearsal version
+        if: github.event_name == 'workflow_dispatch'
+        run: python tools/release_check.py stamp-dev --run "$GITHUB_RUN_NUMBER"
+
+      # Every tool comes from the hash lock, setuptools included: building
+      # without isolation uses the installed setuptools instead of
+      # resolving setuptools>=77 again in a fresh environment.
+      - name: Build
+        run: |
+          pip install --require-hashes -r tools/release-requirements.txt
+          python -m build --no-isolation
+          twine check --strict dist/*
+
+      - name: Check the tag, the build and the changelog
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        run: >-
+          python tools/release_check.py check
+          --tag "$GITHUB_REF_NAME" --dist dist
+          --changelog CHANGELOG.md --notes notes.md
+
+      - id: dist
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+      - id: notes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        with:
+          name: notes
+          path: notes.md
+          if-no-files-found: error
+
+      # Every later job downloads these by ID. download-artifact reads a blank
+      # artifact-ids as no filter and fetches every artifact in the run, so
+      # build does not finish without them.
+      - name: Check every upload has an artifact ID
+        env:
+          DIST_ID: ${{ steps.dist.outputs.artifact-id }}
+          NOTES_ID: ${{ steps.notes.outputs.artifact-id }}
+        run: |
+          if [ -z "$DIST_ID" ]; then
+            echo "::error::The dist upload returned no artifact ID."
+            exit 1
+          fi
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_TYPE" = tag ] && [ -z "$NOTES_ID" ]; then
+            echo "::error::The notes upload returned no artifact ID."
+            exit 1
+          fi
+
+  # The files that will be uploaded, installed fresh and run from outside the
+  # checkout: the wheel on every leg, the sdist on one.
+  smoke:
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.dist-id }}
+          path: dist/
+
+      - name: Install the built wheel and smoke-test it
+        env:
+          PYTHON: python
+        run: tools/install_smoke.sh dist/*.whl
+
+      # The wheel is built from the sdist, so an sdist that cannot build
+      # usually fails the build job first. This catches the rest, such as a
+      # build requirement that only resolves on the build runner.
+      - name: Install the built sdist and smoke-test it
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.13'
+        env:
+          PYTHON: python
+        run: tools/install_smoke.sh dist/*.tar.gz
+
+  # The two upload jobs are the only ones with id-token: write, the OIDC token
+  # PyPI's trusted publishing accepts. Each environment is tied to its pending
+  # publisher on the index. Both upload through .github/actions/pypi-publish,
+  # which runs pypa's publish container by digest: pypa's own action names
+  # it by tag.
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [build, smoke]
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/htmail
+    permissions:
+      id-token: write
+    steps:
+      # Only .github/actions, for the publish action: the rest of the tree
+      # stays out of the folder the upload reads. Checkout empties the
+      # workspace, so it comes before the download.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.dist-id }}
+          path: dist/
+
+      # Attestations go into a public transparency log that names the
+      # repository, so only a real release logs one.
+      - uses: ./.github/actions/pypi-publish
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          attestations: false
+
+  pypi:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [build, smoke]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/htmail
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.dist-id }}
+          path: dist/
+
+      # A re-run keeps the run's tag and commit, so without this check a
+      # re-run made after its version was given up could still upload it.
+      # docs/releasing.md gives a version up with the tag v<version>-given-up
+      # as soon as the maintainer decides to, then releases the next one, and
+      # the tag rulesets keep every v* tag. So either that tag, or the tag of
+      # a later version, marks this one as given up, for good. The given-up
+      # tag is named first. A version is the numbers after the v, before any
+      # suffix such as rc1, and they compare in turn as numbers, a missing one
+      # as 0, so v1.2.10 is later than v1.2.9 and v1.2.3rc1 is not later than
+      # v1.2.3. A tag that is not v and a number is no version. Only this job
+      # checks: the github-release job runs once the version is on PyPI, and
+      # its re-run has to release it on GitHub. It runs before the tag check,
+      # which stays right before the upload. The list has to hold the run's
+      # own tag, which the tag check looks up, and nothing but v* refs, one a
+      # line: a list with any other line is no list, so it is a lookup to
+      # retry, and a list without the run's tag is incomplete, or the tag is
+      # gone, which the tag check would have said, so the error says both and
+      # that a gone tag is never made again. Lines end at a newline only, each
+      # maybe after a carriage return, as the tag check reads gh's answer, so
+      # no other line separator in a tag's name splits it in two. Each name
+      # and gh's error are escaped as the tag check escapes them.
+      - name: Check the version is not given up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" <<'EOF'
+          import re
+          import subprocess
+          import sys
+
+          repo, tag = sys.argv[1:]
+
+
+          def escape(text):
+              return text.replace("%", "%25").replace("\r", "%0D").replace(
+                  "\n", "%0A")
+
+
+          def numbers(name):
+              """The numbers of name's version, each without its leading
+              zeros, or None when name is not v and a version."""
+              found = re.match(r"v([0-9]+(?:\.[0-9]+)*)", name)
+              if found is None:
+                  return None
+              return [part.lstrip("0") or "0"
+                      for part in found.group(1).split(".")]
+
+
+          own = numbers(tag)
+          if own is None:
+              print("::error::This run's tag is not v and a version, so it "
+                    "cannot tell whether a later version is tagged.")
+              sys.exit(1)
+          listed = subprocess.run(
+              ["gh", "api", "--paginate",
+               f"repos/{repo}/git/matching-refs/tags/v", "--jq", ".[].ref"],
+              capture_output=True, check=False)
+          # Decoded here, not with text=True, which would turn gh's \r\n
+          # into \n before the error is escaped.
+          said, answer = (listed.stderr.decode("utf-8", "replace"),
+                          listed.stdout.decode("utf-8", "replace"))
+          if listed.returncode != 0:
+              print("::error::Could not list the v* tags on GitHub, so this "
+                    "run cannot tell whether a version later than "
+                    f"{escape(tag)} is tagged: "
+                    f"{escape(said.strip())}. Re-run the failed "
+                    "jobs once the lookup works.")
+              sys.exit(1)
+          lines = answer.split("\n")
+          if lines[-1] == "":
+              lines.pop()
+          refs = [line.removesuffix("\r") for line in lines]
+          for ref in refs:
+              if not ref.startswith("refs/tags/v"):
+                  print("::error::GitHub's list of the v* tags has a line "
+                        f'that is no v* tag, "{escape(ref)}", so this run '
+                        "cannot tell whether a later version is tagged. "
+                        "Re-run the failed jobs once the lookup works.")
+                  sys.exit(1)
+          names = [ref.removeprefix("refs/tags/") for ref in refs]
+          if tag not in names:
+              print("::error::GitHub's list of the v* tags does not hold "
+                    f"{escape(tag)}, so this run cannot tell whether the "
+                    "version is given up. Either the lookup was incomplete, "
+                    f"or {escape(tag)} is gone from GitHub. If GitHub no "
+                    f"longer shows {escape(tag)}, the tag rulesets should "
+                    "have kept it from being deleted: do not create it "
+                    "again, find out how it was deleted, and release the "
+                    "next version. Otherwise re-run the failed jobs once "
+                    "the lookup works.")
+              sys.exit(1)
+          if f"{tag}-given-up" in names:
+              print(f"::error::{escape(tag)}-given-up is tagged, so "
+                    f"{escape(tag)} is given up and this run uploads "
+                    "nothing: leave it as it is.")
+              sys.exit(1)
+          versions = {name: found for name in names
+                      if (found := numbers(name)) is not None}
+          width = max(len(found) for found in [own, *versions.values()])
+
+
+          def key(found):
+              """found padded with zeros to width, each number as its
+              length and its digits, which compare as the numbers do."""
+              return [(len(part), part)
+                      for part in found + ["0"] * (width - len(found))]
+
+
+          later = [name for name, found in versions.items()
+                   if key(found) > key(own)]
+          if later:
+              latest = max(later, key=lambda name: key(versions[name]))
+              print(f"::error::{escape(latest)} is tagged, a later version "
+                    f"than {escape(tag)}. A version is given up by releasing "
+                    "a later one, so this run uploads nothing: leave it as "
+                    "it is.")
+              sys.exit(1)
+          print(f"No version later than {tag} is tagged.")
+          EOF
+
+      # A re-run keeps the commit its run started from, so if the tag moved
+      # to another commit, this run built the old one. The tag rulesets in
+      # .github/rulesets keep v* tags from moving; this check catches a tag
+      # that moved despite them, such as while they were switched off.
+      # refs/tags/ peels an annotated tag to its commit; tags/ alone does not.
+      # GitHub answers a lookup of a tag that is gone with HTTP 422 and the
+      # JSON message "No commit found for SHA: refs/tags/<tag>", and a tag
+      # that names a tree or a blob gets the same answer. So after it the
+      # check looks up the ref itself: HTTP 404 with the message "Not Found"
+      # means gone, and the tag's own ref, naming a tree or a blob, means a
+      # tag that names no commit, which changed as a moved tag does. GitHub
+      # also answers 404 for a repository it will not show, and a tag can be
+      # made, or come to name something else, between two lookups, so the
+      # check then looks the commit and the ref up again, and only the same
+      # 422 and the ref's first answer, down to the SHA of what the tag
+      # names, confirm either one. A ref that names a tag object, as the
+      # ref of each tag step 7 of docs/releasing.md makes does, counts only
+      # through what that object names, looked up through at most five tag
+      # objects: a tree or a blob means a tag that names no commit, and a
+      # commit contradicts the 422, so it is a lookup to retry. Each
+      # status comes from the status line that --include puts before the
+      # headers, and python3, which
+      # GitHub's Ubuntu runners have, compares the whole message. A line of
+      # gh's answer may end with a newline or with a carriage return and a
+      # newline: gh on the runner is not pinned. A 404 to the first lookup
+      # means the repository could not be read, a 5xx that GitHub or a proxy
+      # failed, and any other answer is a lookup to retry. How gh words its
+      # error is not read. gh joins an answer's errors with newlines, and a
+      # workflow command is one line, so its error is escaped as the format
+      # requires: %, then each carriage return and newline. An answer that
+      # is not 40 lowercase hex digits is no commit, so it fails the lookup
+      # and is escaped the same way.
+      - name: Check the tag still names this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          lookup=$(mktemp -d "${TMPDIR:-/tmp}/tag-check.XXXXXX")
+          trap 'rm -rf "$lookup"' EXIT
+          escape() {
+            local text=$1
+            text=${text//'%'/'%25'}
+            text=${text//$'\r'/'%0D'}
+            text=${text//$'\n'/'%0A'}
+            printf '%s' "$text"
+          }
+          # ask ENDPOINT JQ: looks ENDPOINT up and sets status, gh's exit
+          # status, code, the HTTP status, and answer, what follows the headers.
+          ask() {
+            status=0
+            gh api --include "repos/$GITHUB_REPOSITORY/$1" --jq "$2" >"$lookup/answer" 2>"$lookup/errors" || status=$?
+            code=
+            {
+              read -r _ code _ || true
+              code=${code%$'\r'}
+              while IFS= read -r line && [ -n "${line%$'\r'}" ]; do :; done
+              answer=$(cat)
+            } <"$lookup/answer"
+          }
+          # says MESSAGE: whether answer is JSON whose message is exactly MESSAGE.
+          says() {
+            printf '%s' "$answer" | python3 -c 'import json, sys; answer = json.loads(sys.stdin.read()); sys.exit(not (isinstance(answer, dict) and answer.get("message") == sys.argv[1]))' "$1" 2>/dev/null
+          }
+          # no_commit: whether the last lookup failed with GitHub's 422 for
+          # a tag that names no commit.
+          no_commit() {
+            [ "$status" != 0 ] && [ "$code" = 422 ] && says "No commit found for SHA: refs/tags/$GITHUB_REF_NAME"
+          }
+          failed() {
+            echo "::error::Could not look up $GITHUB_REF_NAME on GitHub, so this run cannot tell whether it still names $GITHUB_SHA: $1. Re-run the failed jobs once the lookup works."
+            exit 1
+          }
+          # ref_state: sets state from the last lookup, of the tag's ref: gone
+          # for GitHub's 404 Not Found, and for the tag's exact ref, the type
+          # and SHA of the tag object, tree or blob it names. Any other
+          # answer, a commit among them, fails the lookup.
+          ref_state() {
+            local names=${answer#"refs/tags/$GITHUB_REF_NAME "}
+            if [ "$status" != 0 ] && [ "$code" = 404 ] && says "Not Found"; then
+              state=gone
+            elif [ "$status" != 0 ]; then
+              failed "$(escape "$(cat "$lookup/errors")")"
+            elif [ "$names" != "$answer" ] && [[ $names =~ ^(tag|tree|blob)\ [0-9a-f]{40}$ ]]; then
+              state="names $names"
+            else
+              failed "the answer \"$(escape "$answer")\" is not refs/tags/$GITHUB_REF_NAME with the tag object, tree or blob it names"
+            fi
+          }
+          # peel: while names is "tag" and a tag object's SHA, looks that
+          # object up and sets names to the type and SHA of what it names,
+          # through at most five tag objects. Any other answer fails the
+          # lookup.
+          peel() {
+            local depth=0 object
+            while [ "${names%% *}" = tag ]; do
+              if [ "$depth" = 5 ]; then
+                failed "it names more than 5 tag objects, each naming the next"
+              fi
+              depth=$((depth + 1))
+              object=${names#tag }
+              ask "git/tags/$object" '.sha + " " + .object.type + " " + .object.sha'
+              if [ "$status" != 0 ]; then
+                failed "$(escape "$(cat "$lookup/errors")")"
+              fi
+              names=${answer#"$object "}
+              if [ "$names" = "$answer" ] || [[ ! $names =~ ^(commit|tag|tree|blob)\ [0-9a-f]{40}$ ]]; then
+                failed "the answer \"$(escape "$answer")\" is not tag object $object with the type and SHA of what it names"
+              fi
+            done
+          }
+          ask "commits/refs/tags/$GITHUB_REF_NAME" .sha
+          if [ "$status" != 0 ]; then
+            if ! no_commit; then
+              failed "$(escape "$(cat "$lookup/errors")")"
+            fi
+            ask "git/ref/tags/$GITHUB_REF_NAME" '.ref + " " + .object.type + " " + .object.sha'
+            ref_state
+            tag=$state
+            ask "commits/refs/tags/$GITHUB_REF_NAME" .sha
+            if ! no_commit; then
+              failed "a second lookup of its commit did not answer as the first did"
+            fi
+            ask "git/ref/tags/$GITHUB_REF_NAME" '.ref + " " + .object.type + " " + .object.sha'
+            ref_state
+            if [ "$state" != "$tag" ]; then
+              failed "a second lookup of its ref did not answer as the first did"
+            fi
+            if [ "$tag" = gone ]; then
+              echo "::error::$GITHUB_REF_NAME is gone from GitHub, but this run built $GITHUB_SHA. The tag rulesets should keep a tag from being deleted: do not create it again, find out how it was deleted, and release the next version."
+              exit 1
+            fi
+            names=${tag#names }
+            peel
+            if [ "${names%% *}" = commit ]; then
+              failed "it names commit ${names#commit } through a tag object, but its commit lookups found no commit"
+            fi
+            echo "::error::$GITHUB_REF_NAME no longer names a commit on GitHub, but this run built $GITHUB_SHA. The tag rulesets should keep a tag from moving: leave it as it is, find out how it changed, and release the next version."
+            exit 1
+          fi
+          if [[ ! $answer =~ ^[0-9a-f]{40}$ ]]; then
+            failed "the answer \"$(escape "$answer")\" is not a commit SHA"
+          fi
+          if [ "$answer" != "$GITHUB_SHA" ]; then
+            echo "::error::$GITHUB_REF_NAME now names $answer, but this run built $GITHUB_SHA. The tag rulesets should keep a tag from moving: leave it as it is, find out how it moved, and release the next version. Moving it may have started a release run for $answer: look for one in Actions and cancel it."
+            exit 1
+          fi
+
+      - uses: ./.github/actions/pypi-publish
+
+  # After PyPI, so a public release always has its package behind it.
+  github-release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [build, pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.dist-id }}
+          path: dist/
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.notes-id }}
+          path: notes/
+
+      - name: Check the tag still names this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          lookup=$(mktemp -d "${TMPDIR:-/tmp}/tag-check.XXXXXX")
+          trap 'rm -rf "$lookup"' EXIT
+          escape() {
+            local text=$1
+            text=${text//'%'/'%25'}
+            text=${text//$'\r'/'%0D'}
+            text=${text//$'\n'/'%0A'}
+            printf '%s' "$text"
+          }
+          # ask ENDPOINT JQ: looks ENDPOINT up and sets status, gh's exit
+          # status, code, the HTTP status, and answer, what follows the headers.
+          ask() {
+            status=0
+            gh api --include "repos/$GITHUB_REPOSITORY/$1" --jq "$2" >"$lookup/answer" 2>"$lookup/errors" || status=$?
+            code=
+            {
+              read -r _ code _ || true
+              code=${code%$'\r'}
+              while IFS= read -r line && [ -n "${line%$'\r'}" ]; do :; done
+              answer=$(cat)
+            } <"$lookup/answer"
+          }
+          # says MESSAGE: whether answer is JSON whose message is exactly MESSAGE.
+          says() {
+            printf '%s' "$answer" | python3 -c 'import json, sys; answer = json.loads(sys.stdin.read()); sys.exit(not (isinstance(answer, dict) and answer.get("message") == sys.argv[1]))' "$1" 2>/dev/null
+          }
+          # no_commit: whether the last lookup failed with GitHub's 422 for
+          # a tag that names no commit.
+          no_commit() {
+            [ "$status" != 0 ] && [ "$code" = 422 ] && says "No commit found for SHA: refs/tags/$GITHUB_REF_NAME"
+          }
+          failed() {
+            echo "::error::Could not look up $GITHUB_REF_NAME on GitHub, so this run cannot tell whether it still names $GITHUB_SHA: $1. Re-run the failed jobs once the lookup works."
+            exit 1
+          }
+          # ref_state: sets state from the last lookup, of the tag's ref: gone
+          # for GitHub's 404 Not Found, and for the tag's exact ref, the type
+          # and SHA of the tag object, tree or blob it names. Any other
+          # answer, a commit among them, fails the lookup.
+          ref_state() {
+            local names=${answer#"refs/tags/$GITHUB_REF_NAME "}
+            if [ "$status" != 0 ] && [ "$code" = 404 ] && says "Not Found"; then
+              state=gone
+            elif [ "$status" != 0 ]; then
+              failed "$(escape "$(cat "$lookup/errors")")"
+            elif [ "$names" != "$answer" ] && [[ $names =~ ^(tag|tree|blob)\ [0-9a-f]{40}$ ]]; then
+              state="names $names"
+            else
+              failed "the answer \"$(escape "$answer")\" is not refs/tags/$GITHUB_REF_NAME with the tag object, tree or blob it names"
+            fi
+          }
+          # peel: while names is "tag" and a tag object's SHA, looks that
+          # object up and sets names to the type and SHA of what it names,
+          # through at most five tag objects. Any other answer fails the
+          # lookup.
+          peel() {
+            local depth=0 object
+            while [ "${names%% *}" = tag ]; do
+              if [ "$depth" = 5 ]; then
+                failed "it names more than 5 tag objects, each naming the next"
+              fi
+              depth=$((depth + 1))
+              object=${names#tag }
+              ask "git/tags/$object" '.sha + " " + .object.type + " " + .object.sha'
+              if [ "$status" != 0 ]; then
+                failed "$(escape "$(cat "$lookup/errors")")"
+              fi
+              names=${answer#"$object "}
+              if [ "$names" = "$answer" ] || [[ ! $names =~ ^(commit|tag|tree|blob)\ [0-9a-f]{40}$ ]]; then
+                failed "the answer \"$(escape "$answer")\" is not tag object $object with the type and SHA of what it names"
+              fi
+            done
+          }
+          ask "commits/refs/tags/$GITHUB_REF_NAME" .sha
+          if [ "$status" != 0 ]; then
+            if ! no_commit; then
+              failed "$(escape "$(cat "$lookup/errors")")"
+            fi
+            ask "git/ref/tags/$GITHUB_REF_NAME" '.ref + " " + .object.type + " " + .object.sha'
+            ref_state
+            tag=$state
+            ask "commits/refs/tags/$GITHUB_REF_NAME" .sha
+            if ! no_commit; then
+              failed "a second lookup of its commit did not answer as the first did"
+            fi
+            ask "git/ref/tags/$GITHUB_REF_NAME" '.ref + " " + .object.type + " " + .object.sha'
+            ref_state
+            if [ "$state" != "$tag" ]; then
+              failed "a second lookup of its ref did not answer as the first did"
+            fi
+            if [ "$tag" = gone ]; then
+              echo "::error::$GITHUB_REF_NAME is gone from GitHub, but this run built $GITHUB_SHA. The tag rulesets should keep a tag from being deleted: do not create it again, find out how it was deleted, and release the next version."
+              exit 1
+            fi
+            names=${tag#names }
+            peel
+            if [ "${names%% *}" = commit ]; then
+              failed "it names commit ${names#commit } through a tag object, but its commit lookups found no commit"
+            fi
+            echo "::error::$GITHUB_REF_NAME no longer names a commit on GitHub, but this run built $GITHUB_SHA. The tag rulesets should keep a tag from moving: leave it as it is, find out how it changed, and release the next version."
+            exit 1
+          fi
+          if [[ ! $answer =~ ^[0-9a-f]{40}$ ]]; then
+            failed "the answer \"$(escape "$answer")\" is not a commit SHA"
+          fi
+          if [ "$answer" != "$GITHUB_SHA" ]; then
+            echo "::error::$GITHUB_REF_NAME now names $answer, but this run built $GITHUB_SHA. The tag rulesets should keep a tag from moving: leave it as it is, find out how it moved, and release the next version. Moving it may have started a release run for $answer: look for one in Actions and cancel it."
+            exit 1
+          fi
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" dist/*
+          --title "htmail ${GITHUB_REF_NAME#v}"
+          --notes-file notes/notes.md
+          --verify-tag
