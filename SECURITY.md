@@ -16,8 +16,7 @@ you ask not to be named.
 
 ## Supported versions
 
-htmail has no tagged releases yet. Fixes land on `main`, so install from
-there.
+Fixes go into the latest release. Upgrade with `pipx upgrade htmail`.
 
 ## What is in scope
 
