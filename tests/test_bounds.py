@@ -213,8 +213,9 @@ class TestAttachmentShapesAreChecked:
 
     def test_a_deeply_nested_body_is_a_400_not_a_500(self, client, token):
         """json.loads recurses, and raised RecursionError past Flask's
-        silent=True, which only swallows ValueError."""
-        depth = 100_000
+        silent=True, which only swallows ValueError. Python 3.14 parses
+        100,000 levels without an error, so the depth is well past that."""
+        depth = 500_000
         body = '{"document": ' + "[" * depth + "]" * depth + "}"
         response = client.post("/api/render", data=body,
                                headers={**token,
