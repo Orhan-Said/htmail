@@ -4,7 +4,7 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-30
+## [0.1.0] - 2026-12-31
 
 The first public release.
 
