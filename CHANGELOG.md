@@ -4,6 +4,8 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
 The first public release.
 
 ### Added
@@ -57,4 +59,5 @@ The first public release.
 - Passwords never pass through the MCP server: accounts are managed only in
   the app, and `list_accounts` never returns a password.
 
-[Unreleased]: https://github.com/Orhan-Said/htmail/commits/main
+[Unreleased]: https://github.com/Orhan-Said/htmail/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Orhan-Said/htmail/releases/tag/v0.1.0
