@@ -46,19 +46,16 @@ def test_no_one_can_move_or_delete_a_release_tag():
     assert ruleset["bypass_actors"] == []
 
 
-def test_main_requires_every_test_job_but_windows():
+def test_main_requires_every_test_job():
     """The release refuses a commit unless these passed on it, so a test leg
-    missing here is one a release never waits for. Windows is left out
-    until the repository is public: GitHub billing blocks that job while it
-    is private, so tests.yml skips it, and the release refuses a skipped
-    check."""
+    missing here is one a release never waits for."""
     with open(REPO_ROOT / ".github" / "workflows" / "tests.yml",
               encoding="utf-8") as handle:
         jobs = yaml.safe_load(handle)["jobs"]
     matrix = jobs["test"]["strategy"]["matrix"]
     expected = [f"test ({os}, {python})" for os in matrix["os"]
                 for python in matrix["python-version"]]
-    expected += [jobs["browser"]["name"], jobs["lint"]["name"]]
+    expected += [jobs[name]["name"] for name in ("browser", "lint", "windows")]
     assert set(jobs) == {"test", "lint", "browser", "windows"}
 
     ruleset = load("protect-main.json")

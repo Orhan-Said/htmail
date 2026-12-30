@@ -41,7 +41,8 @@
           { "context": "test (macos-latest, 3.12)", "integration_id": 15368 },
           { "context": "test (macos-latest, 3.13)", "integration_id": 15368 },
           { "context": "browser tests", "integration_id": 15368 },
-          { "context": "lint", "integration_id": 15368 }
+          { "context": "lint", "integration_id": 15368 },
+          { "context": "windows locking", "integration_id": 15368 }
         ]
       }
     }

@@ -182,9 +182,8 @@ class TestSetup:
         assert set(sc.ENVIRONMENTS) == named == {"pypi", "testpypi"}
 
     def test_main_must_require_windows_locking(self):
-        """tests.yml skips it while the repository is private, and setup
-        step 4 makes it required once the repository is public. The files
-        before that step leave it out."""
+        """Setup step 4 makes it required once the repository is public.
+        The files before that step leave it out."""
         assert sc.WINDOWS_CHECK == (TESTS_JOBS["windows"]["name"], ACTIONS)
         before = {**COMMITTED, "protect-main.json": without_windows(
             COMMITTED["protect-main.json"])}
