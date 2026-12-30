@@ -102,12 +102,10 @@ jobs:
   # The lock on the data directory has a Windows branch (msvcrt byte locks on
   # a file) that no other job runs. Its tests start a second Python process
   # against the same directory, so they check the lock between processes.
-  # GitHub billing blocks Windows runners while the repository is private,
-  # so this job could only fail there. It runs once the repository is
-  # public; docs/releasing.md then makes it a required check.
+  # A required check, so it has no if: a job its if skips reports success,
+  # and a pull request could then merge without these tests.
   windows:
     name: windows locking
-    if: ${{ !github.event.repository.private }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

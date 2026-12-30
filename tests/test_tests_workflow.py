@@ -6,7 +6,7 @@ repository variables name them; a pull request from any other repository
 runs on GitHub-hosted runners. A fork can still edit its own copy of this
 file, so docs/releasing.md says what to do before the repository goes public.
 
-The runs-on and if expressions are evaluated here, with GitHub's &&, || and
+The runs-on expressions are evaluated here, with GitHub's &&, || and
 ! read as Python's and, or and not, which treat their operands the same way.
 """
 import re
@@ -129,24 +129,8 @@ def test_no_checkout_leaves_the_token_in_the_workspace():
         assert step["with"] == {"persist-credentials": False}
 
 
-def runs(job, event, private):
-    """Whether job's if lets it run for event in a repository that is
-    private or not. A job with no if always runs."""
-    condition = JOBS[job].get("if")
-    if condition is None:
-        return True
-    github = {"event_name": event, "repository": REPOSITORY,
-              "event": {"repository": {"private": private}}}
-    return bool(evaluate(condition, {"github": github}))
-
-
-def test_the_windows_job_waits_until_the_repository_is_public():
-    """GitHub billing blocks Windows runners on this private repository, so
-    the job could only fail. A public repository runs it for free."""
-    for event in ("push", "pull_request", "workflow_dispatch"):
-        assert not runs("windows", event, private=True), event
-        assert runs("windows", event, private=False), event
-
-
-def test_every_other_job_runs_whatever_the_visibility():
-    assert [name for name, job in JOBS.items() if "if" in job] == ["windows"]
+def test_no_job_can_be_skipped():
+    """A job its if skips reports success to a required check, so a pull
+    request could merge without the tests that job runs."""
+    assert set(JOBS) == {"test", "lint", "browser", "windows"}
+    assert [name for name, job in JOBS.items() if "if" in job] == []
