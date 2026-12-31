@@ -452,7 +452,11 @@ class TestSuppliedIdDomain:
     # Read as "Bob Smith bob"@x.com, so bob@x.com would get nothing.
     "Bob Smith bob@x.com, ann@x.com",
     # Read as one mailbox, "Bobbob"@x.com or "Doe, Jj"@x.com.
-    '"Bob"bob@x.com', '"Doe, J"j@x.com', '"Doe, J".j@x.com'])
+    '"Bob"bob@x.com', '"Doe, J"j@x.com', '"Doe, J".j@x.com',
+    # An address typed in quotes is a recipient too.
+    'a@x.com "b@x.com"', '<a@x.com> "b@x.com"', 'a@x.com "b@x.com";',
+    '"a@x.com" "b@x.com"', 'a@x.com, "b@x.com" "c@x.com"',
+    '"a@x.com" bob, d@x.com', '"a@x.com""b@x.com"', "a@x.com bob"])
 def test_a_list_that_would_lose_someone_is_refused(field, typed):
     options = {"to": "z@x.com", "from_addr": "me@x.com", field: typed}
     with pytest.raises(MessageError, match="separate addresses with commas"):
@@ -480,6 +484,12 @@ def test_a_list_that_cannot_be_read_back_is_refused(typed):
     ("Ann (at home; a@b) <a@x.com>", ["a@x.com"]),
     ('"foo@bar"@x.com', ['"foo@bar"@x.com']),
     ('"abc"@x.com', ["abc@x.com"]),
+    ('"Doe, J"<j@x.com>,"Roe, K"<k@x.com>', ["j@x.com", "k@x.com"]),
+    ("(Jo)j@x.com", ["j@x.com"]),
+    ("a@x.com ,b@x.com", ["a@x.com", "b@x.com"]),
+    ("O'Brien <o'brien@x.com>", ["o'brien@x.com"]),
+    ("Zo\u00eb <zo\u00eb@stra\u00dfe.de>, B@X.com",
+     ["zo\u00eb@stra\u00dfe.de", "B@X.com"]),
     # How some mail programs copy a contact: the address as its own name.
     ("ann@x.com <ann@x.com>", ["ann@x.com"]),
     ("ann@x.com <ann@x.com>, bob@x.com", ["ann@x.com", "bob@x.com"]),
