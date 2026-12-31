@@ -13,15 +13,28 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
   follows the same rules.
 - A Reply-To address with non-ASCII characters could be written in a form that
   mail programs cannot read, when every other address was plain ASCII.
+- A long name with non-ASCII characters in To, Cc or Reply-To could arrive
+  damaged when htmail ran on Python 3.12. htmail now writes these headers
+  itself, in the same bytes on every version of Python.
+- An address with stray dots, such as `a..b@example.com`, is sent as
+  `"a..b"@example.com`, the only form of it that is valid in an email.
 
 ### Changed
 
 - Some lists that 0.1.0 sent to the right people are now refused: a recipient
-  without a domain (`bob`), `mailto:` before an address, text after
-  `<address>`, a comment before an address or with an `@` in it, spaces around
-  the `@`, a name in its encoded form (`=?utf-8?...?=`), and a group without
-  its closing semicolon. A name with a comma, semicolon, colon or `@` in it
-  needs quotes: `"Doe, John" <john@example.com>`.
+  without a domain (`bob`), a link such as `mailto:ann@example.com`, text
+  after `<address>`, a comment before an address or with another address in it,
+  a backslash in quotes around a whole address, spaces around the `@`, a name
+  in its encoded form (`=?utf-8?...?=`), and a group without its closing
+  semicolon. A name with a comma, semicolon, colon or `@` in it needs quotes:
+  `"Doe, John" <john@example.com>`.
+- An address over the limits that email sets is refused before anything is
+  sent: one of more than 254 bytes, or with a domain that has a part longer
+  than 63 characters or a hyphen at the start or end of one.
+- A name that is an address has to be the address it stands next to.
+  `Ann@example.com <ann@example.com>` went to the name in 0.1.0, and is now
+  refused with the form that works:
+  `"Ann@example.com" <ann@example.com>`.
 - The members of a group such as `Team: ann@example.com, bob@example.com;` are
   listed one by one in the header, and the group's name is not sent. Mail
   programs could misread a long group and lose someone in a reply to all.
