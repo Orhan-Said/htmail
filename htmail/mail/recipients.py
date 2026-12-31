@@ -53,6 +53,7 @@ from htmail.mail.addresses import (
     unescaped,
     unquoted,
 )
+from htmail.mail.links import refuse_code, refuse_link
 
 # C0, DEL and C1: Unicode category Cc.
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
@@ -60,16 +61,6 @@ CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 UNREADABLE = re.compile(CONTROL.pattern + "|[\u2028\u2029]")
 # <...>, which may hold a quoted string.
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
-# What starts a link and could also be typed as the name of a group. Most of
-# these stand before an address or a number, and other links are known by
-# the / or ? after the colon. "news" is left out on purpose, because it is a
-# likely name for a group.
-LINKS = frozenset({"http", "https", "ftp", "sip", "sips", "xmpp", "im",
-                   "acct", "pres", "cid", "mid", "smtp", "skype", "callto",
-                   "facetime", "tel", "sms"})
-# Also at the end of a longer name: "Contact mailto:ann@example.com;". The
-# names above are not looked for there: "Team IM" is an ordinary name.
-MAILTO = "mailto"
 # RFC 5322 2.1.1, in bytes and without the line break.
 MAX_LINE = 998
 # In quotes, or its semicolon would read as part of the sentence.
@@ -192,7 +183,7 @@ def _closed_at(text: str, start: int) -> int:
 def _entries(text: str) -> list[Address | Group]:
     marks = [(char, at) for char, at, _ in _top_level(text) if char in ",:;"]
     entries, group, start = [], None, 0
-    after_group = after_list = False
+    in_quotes = after_group = after_list = False
     for index, (char, at) in enumerate([*marks, ("", len(text))]):
         piece = text[start:at].strip()
         # Only a comma may follow the ; of a group. Any other ; ends the
@@ -205,8 +196,12 @@ def _entries(text: str) -> list[Address | Group]:
                 "semicolon in it in quotes")
         if char == ":":
             group = (_group_name(piece, text[at + 1:], marks[index + 1:]), [])
+            in_quotes = unquoted(piece) is not None
         elif piece:
-            (entries if group is None else group[1]).append(_person(piece))
+            person = _person(piece)
+            if group is not None and not in_quotes:
+                refuse_code(person)
+            (entries if group is None else group[1]).append(person)
         if char == ";" and group is not None:
             entries.append(Group(*group))
             group, after_group = None, True
@@ -228,7 +223,7 @@ def _group_name(typed: str, after: str,
                            "name of a group before it, as in "
                            f"{GROUP_EXAMPLE}")
     if quoted is None:
-        _refuse_link(typed, after)
+        refuse_link(typed, _without_comments(typed), after)
     # In quotes too: "a@x.com": b@x.com; would go to b alone.
     if "@" in name:
         raise MessageError(
@@ -244,21 +239,11 @@ def _group_name(typed: str, after: str,
     return name
 
 
-def _refuse_link(typed: str, after: str) -> None:
-    """A link that ends in a semicolon has the form of a group, and what is
-    in it is often no address: mailto:?subject=ann@example.com;"""
-    name, sign = typed.lower(), after.lstrip()[:1]
-    if name.endswith(MAILTO):
-        found = f"{shown(typed[-len(MAILTO):] + ':')} starts a link"
-    elif name in LINKS:
-        found = f"{shown(typed + ':')} starts a link"
-    elif sign in {"/", "?"}:
-        found = f"there is a {sign} after {shown(typed + ':')}, as in a link"
-    else:
-        return
-    raise MessageError(
-        f"{found}; type the address alone, as in ann@example.com, or put "
-        "quotes around the name of a group")
+def _without_comments(text: str) -> str:
+    for char, start, end in reversed(_top_level(text)):
+        if char == "(":
+            text = text[:start] + text[end:]
+    return text.strip()
 
 
 # --- one person ---

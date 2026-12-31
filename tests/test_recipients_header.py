@@ -126,7 +126,7 @@ def test_with_smtputf8_a_line_is_measured_in_bytes():
 
 @pytest.mark.parametrize("typed, line", [
     ("undisclosed-recipients:;", "Cc: undisclosed-recipients:;"),
-    ('"Sales, EU": ; , Dev  Team:,;', 'Cc: "Sales, EU":;, Dev Team:;'),
+    ('"Sales, EU": ; , "Dev  Team":,;', 'Cc: "Sales, EU":;, Dev Team:;'),
     # Python 3.15 wrote the ; of the last one as a word of its own.
     (", ".join(f"nobody-in-group-{n}:;" for n in range(1, 5)),
      ("Cc: nobody-in-group-1:;, nobody-in-group-2:;, nobody-in-group-3:;,\r\n"

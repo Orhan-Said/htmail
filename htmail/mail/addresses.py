@@ -9,6 +9,9 @@ In a quoted local part a backslash may only stand in front of a quote or
 another backslash. RFC 5322 allows it in front of anything and leaves it
 out, but whoever types "DOMAIN\bob"@example.com does not mean
 DOMAINbob@example.com.
+
+A local part that starts like a link, //site.example/ann@example.com, has to
+be in quotes too, or the address is refused.
 """
 import re
 import string
@@ -44,8 +47,13 @@ class Mailbox(Address):
     """An address that keeps the quotes which stray dots need.
 
     Python's Address writes quotes for some characters only, so "a..b"@x.com
-    came out as a..b@x.com, which is not valid in a header.
+    came out as a..b@x.com, which is not valid in a header. typed is the
+    address as it stands in the list.
     """
+
+    def __init__(self, name: str, local: str, domain: str, typed: str):
+        super().__init__(name, local, domain)
+        self.typed = typed
 
     @property
     def addr_spec(self) -> str:
@@ -79,7 +87,7 @@ def mailbox(text: str, name: str = "") -> Mailbox:
     parts = split(text)
     if parts is None:
         raise _not_an_address(text)
-    address = Mailbox(name, *parts)
+    address = Mailbox(name, *parts, text)
     _check_escapes(text)
     _check_local_part(text, parts[0])
     unseen = UNSEEN.search(text)
@@ -106,15 +114,15 @@ def split(text: str) -> tuple[str, str] | None:
     local, domain = text[:end], text[end + 1:]
     if quoted:
         local = unescaped(quoted[1])
-    if not _made_of(local, PRINTABLE if quoted else ATEXT | {"."}):
+    if not made_of(local, PRINTABLE if quoted else ATEXT | {"."}):
         return None
-    if not all(label and _made_of(label, DOMAIN_TEXT)
+    if not all(label and made_of(label, DOMAIN_TEXT)
                for label in domain.split(".")):
         return None
     return local, domain
 
 
-def _made_of(text: str, ascii_allowed: frozenset) -> bool:
+def made_of(text: str, ascii_allowed: frozenset) -> bool:
     """Whether text has only these ASCII characters, and beyond ASCII only
     letters, marks and numbers. That leaves out spaces, signs and every
     invisible character but those in UNSEEN."""
@@ -143,6 +151,22 @@ def _check_local_part(text: str, local: str) -> None:
     if "[" in local:
         raise MessageError(f"there is a [ in {shown(text)}, which mail "
                            "software misreads; use an address without it")
+    if text[0] != '"' and _starts_a_link(local):
+        raise MessageError(
+            f"{shown(text)} looks like a link; type the address alone, as in "
+            "ann@example.com, or put the part before the @ in quotes if the "
+            "address is meant like that")
+
+
+def _starts_a_link(local: str) -> bool:
+    """Whether it starts with // or a host name and what follows one in a
+    link. One label alone is no host here, because a/b@example.com and the
+    /C=US/O=x/@gateway.example of X.400 are addresses."""
+    host = re.split("[/?]", local, maxsplit=1)[0]
+    labels = host.split(".")
+    return local.startswith("//") or (
+        host != local and len(labels) > 1
+        and all(label and made_of(label, DOMAIN_TEXT) for label in labels))
 
 
 def _check_domain(text: str, domain: str) -> None:

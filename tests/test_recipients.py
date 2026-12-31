@@ -212,7 +212,7 @@ def test_the_members_of_a_group_are_written_as_a_plain_list(
 
 @pytest.mark.parametrize("typed, names", [
     ("undisclosed-recipients:;", ["undisclosed-recipients"]),
-    ('"Sales, EU":;, Dev  Team:,;', ["Sales, EU", "Dev Team"]),
+    ('"Sales, EU":;, "Dev  Team":,;', ["Sales, EU", "Dev Team"]),
     ('"a \\"b\\" \\\\c":;, J. Bob:;, "x: y;":;',
      ['a "b" \\c', "J. Bob", "x: y;"]),
     ('"mailto":;', ["mailto"]),
