@@ -125,19 +125,19 @@ def _recipients(value: str, field: str) -> str:
     probe = EmailMessage()
     try:
         probe["To"] = value
-        read_back = [address for _, address in
-                     getaddresses([str(probe["To"])]) if "@" in address]
+        read_back = getaddresses([str(probe["To"])])
     except (AttributeError, IndexError, RecursionError, UnboundLocalError,
             email_errors.MessageError):
         # On malformed lists the header parser fails with whatever its bug
         # happens to raise. A line break is a ValueError and stays one.
         raise MessageError(refusal) from None
-    delivered = {_unquoted(address) for address in read_back}
+    delivered = {_unquoted(address) for _, address in read_back}
     typed = list(TYPED_ADDRESS.finditer(bare))
     if any(GLUED_QUOTE.search(m.group(1)) for m in typed):
         raise MessageError(refusal)
-    # The count covers what the pattern cannot pick out as an address.
-    if (len(read_back) < bare.count("@")
+    # An @ the pattern could not place in an address was never looked for.
+    # Not compared with read_back: ann@x.com <ann@x.com> is one address.
+    if (len(typed) != bare.count("@")
             or any(_unquoted("".join(value[m.start(g):m.end(g)]
                                      for g in (1, 2, 3))) not in delivered
                    for m in typed)):

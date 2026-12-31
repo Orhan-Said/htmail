@@ -480,6 +480,9 @@ def test_a_list_that_cannot_be_read_back_is_refused(typed):
     ("Ann (at home; a@b) <a@x.com>", ["a@x.com"]),
     ('"foo@bar"@x.com', ['"foo@bar"@x.com']),
     ('"abc"@x.com', ["abc@x.com"]),
+    # How some mail programs copy a contact: the address as its own name.
+    ("ann@x.com <ann@x.com>", ["ann@x.com"]),
+    ("ann@x.com <ann@x.com>, bob@x.com", ["ann@x.com", "bob@x.com"]),
     ('"a@x.com", b@x.com', ["a@x.com", "b@x.com"]),
     ('"a@x.com"', ["a@x.com"]),
     ('"ann@x.com", "bob@x.com"', ["ann@x.com", "bob@x.com"]),
