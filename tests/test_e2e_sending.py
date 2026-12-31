@@ -84,6 +84,32 @@ class TestMessageDetails:
         indent = lambda s: len(s) - len(s.lstrip())
         assert indent(inner) > indent(outer)
 
+    @pytest.mark.parametrize("typed", [
+        "ann@stra\u00dfe.de", "ann@b\u00fccher.example",
+        '"Lee, Ann" <ann@stra\u00dfe.de>'])
+    def test_what_is_typed_in_to_arrives_unchanged(self, ready, typed):
+        """A field for one address let the browser write the domain in its
+        ASCII form, strasse.de, which is another domain."""
+        ready.fill("#to", "")
+        ready.click("#to")
+        ready.keyboard.type(typed)
+        with ready.expect_request("**/api/message/details") as request:
+            ready.click("#details-btn")
+        assert request.value.post_data_json["options"]["to"] == typed
+        ready.wait_for_selector("#details-dialog[open]")
+        lines = ready.inner_text("#details-body").splitlines()
+        address = typed.partition("<")[2].rstrip(">") or typed
+        assert f"To: {typed}" in lines
+        assert f"Recipients  {address}" in lines
+
+    def test_to_keeps_the_keyboard_help_of_an_email_field(self, ready):
+        """What type="email" implied: the @ on a phone's keyboard, no capital
+        letter at the start and no red line under an address."""
+        assert ready.evaluate("""() => {
+            const to = document.getElementById("to");
+            return [to.type, to.inputMode, to.autocapitalize, to.spellcheck];
+        }""") == ["text", "email", "none", False]     # none is off's own name
+
     def test_send_uses_the_message_id_details_showed(self, ready, outbox):
         ready.click("#details-btn")
         ready.wait_for_selector("#details-dialog[open]")
