@@ -259,6 +259,61 @@ class TestDetailsFromTheWire:
         assert pdf["size"] == 4
 
 
+class TestDetailsShowThePeopleTyped:
+    """Python's parser drops the quotes that stray dots need, and up to 3.12
+    it puts a space between the parts of a long name."""
+
+    LONG = ("D\u00e9partement des relations internationales, du d\u00e9veloppement "
+            "et de la coop\u00e9ration")
+    # The accent is a character of its own, and the first of the second part.
+    ACCENT = "e" + "x" * 44 + "\u0301 Lee"
+
+    @pytest.mark.parametrize("option, header", [
+        ("to", "To"), ("cc", "Cc"), ("reply_to", "Reply-To")])
+    @pytest.mark.parametrize("typed, shown", [
+        ("a..b@example.com, Ann <.c@example.com>",
+         '"a..b"@example.com, Ann <".c"@example.com>'),
+        (f'"{LONG}" <d@example.com>', f'"{LONG}" <d@example.com>'),
+        (f"{ACCENT} <e@example.com>", f"{ACCENT} <e@example.com>"),
+        ('"Lee, Ann" <ann@example.com>, b@example.com',
+         '"Lee, Ann" <ann@example.com>, b@example.com'),
+        ("Team: b@example.com, c@example.com;",
+         "b@example.com, c@example.com"),
+    ])
+    def test_a_typed_list(self, option, header, typed, shown):
+        details = message_details(build_message(a_doc(), opts(
+            **{option: typed})))
+        assert details["headers"][header] == shown
+        assert [value for name, value in details["header_lines"]
+                if name == header] == [shown]
+
+    def test_a_reply_to_that_is_the_from_address(self):
+        details = message_details(build_message(a_doc(), opts(
+            from_addr='"me, too"@ex\u00e4mple.com', display_name="")))
+        assert details["headers"]["Reply-To"] == '"me, too"@ex\u00e4mple.com'
+        assert ["Reply-To", '"me, too"@ex\u00e4mple.com'] in (
+            details["header_lines"])
+
+    def test_the_headers_keep_the_order_they_are_sent_in(self):
+        details = message_details(build_message(a_doc(), opts(
+            cc="c@example.com", bcc="b@example.com",
+            reply_to="r@example.com")))
+        names = ["Date", "Message-ID", "From", "To", "Cc", "Subject",
+                 "Reply-To", "MIME-Version", "Content-Type"]
+        assert [name for name, _ in details["header_lines"]] == names
+        assert list(details["headers"]) == names
+        assert details["headers"] == dict(details["header_lines"])
+
+    def test_everything_else_is_read_from_the_bytes(self, monkeypatch):
+        from htmail.mail import message
+        sent = message.wire_bytes
+        monkeypatch.setattr(message, "wire_bytes", lambda msg: sent(msg)
+                            .replace(b"Subject: Hello", b"Subject: Changed"))
+        details = message_details(build_message(a_doc(), opts()))
+        assert details["headers"]["Subject"] == "Changed"
+        assert details["headers"]["To"] == "you@example.com"
+
+
 class TestReferenceChain:
     """The UI always sent references: [], so threading held one reply deep.
     These cover the server side of the field that now feeds it."""

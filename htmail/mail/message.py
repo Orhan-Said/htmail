@@ -351,15 +351,24 @@ def message_details(msg) -> dict:
     Curating a handful of headers from the object hid the MIME headers,
     Date and Message-ID, and measured a size with LF line endings that the
     server never sees.
+
+    Only the text of To, Cc and Reply-To is the message's own. Python's
+    parser drops the quotes of "a..b"@example.com, and on 3.11 and 3.12 it
+    puts a space into a long name, so its text is not what was sent. That
+    the bytes hold these people is already proved: parse_recipients has read
+    each typed list back from the bytes that wire_bytes writes for it, and
+    _from_header the From address, which is the Reply-To if none is typed.
     """
     raw = wire_bytes(msg)
     sent = BytesParser(policy=default_policy).parsebytes(raw)
+    lines = [[name, str(msg[name] if name in ("To", "Cc", "Reply-To")
+                        else value)] for name, value in sent.items()]
     _, recipients = envelope(msg)
     return {
-        "headers": {name: str(value) for name, value in sent.items()},
+        "headers": dict(lines),
         # The same headers as pairs, because JSON object order does not
         # survive jsonify: it sorts keys, and the dialog showed them sorted.
-        "header_lines": [[name, str(value)] for name, value in sent.items()],
+        "header_lines": lines,
         "bcc": str(msg["Bcc"] or ""),
         "recipients": recipients,
         "message_id": str(sent["Message-ID"]),
