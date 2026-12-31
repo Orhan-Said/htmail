@@ -150,7 +150,8 @@ def _refuse_unreadable(text: str) -> None:
         raise MessageError(
             f"there is a {encoded[0]} in {_around(text, encoded.start())}, "
             "which mail software can take for the start of an encoded name; "
-            "type a name as plain text, and use an address without it")
+            "type a name as plain text without it, or use an address without "
+            "it")
 
 
 # --- the list ---

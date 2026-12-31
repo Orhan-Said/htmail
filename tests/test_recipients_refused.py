@@ -143,7 +143,7 @@ def test_a_list_that_is_not_clear_is_refused(field, typed):
 
 
 ENCODED = ("which mail software can take for the start of an encoded name; type "
-           "a name as plain text, and use an address without it")
+           "a name as plain text without it, or use an address without it")
 NAMED = ", as in \"Doe, John\" <john@example.com>"
 
 
