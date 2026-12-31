@@ -105,6 +105,9 @@ REFUSED = [
     "http:a@x.com;", "HTTPS:a@x.com;", "ftp://a@x.com;", "sip:a@x.com;",
     "sips:a@x.com;", "xmpp:a@x.com;", "im:a@x.com;", "IM: a@x.com;",
     "acct:a@x.com;", "ssh://a@x.com;", "Our site: //x.org/a@x.com;",
+    "pres:a@x.com;", "cid:logo@x.com;", "mid:part1.2@x.com;",
+    "SMTP:a@x.com;", "skype:a@x.com;", "callto:a@x.com;",
+    "facetime:a@x.com;", "tel:+15550100@x.com;", "sms: +15550100@x.com;",
     "Team: b@x.com, mailto:a@x.com;", '"Web"://a@x.com;, mailto:a@x.com;',
     # Not an address.
     "a @x.com", "a@ x.com", "a @ x.com", "a@", "@x.com", "@", "a@@x.com",

@@ -130,6 +130,8 @@ ACCEPTED = [
     ("\u00c9quipe: a@x.com;", [("", "a@x.com")]),
     ("\u00c9quipe:;, a@x.com", [("", "a@x.com")]),
     ("Team:a@x.com;", [("", "a@x.com")]),
+    # A link too, but more likely the name of a group.
+    ("News: ann@x.com;", [("", "ann@x.com")]),
     # In quotes it is a name, even one that a link could start with.
     ('"mailto": a@x.com;, "Im" : b@x.com;', [("", "a@x.com"), ("", "b@x.com")]),
     ("Mail to: a@x.com;, HTTP team: b@x.com;",

@@ -58,9 +58,13 @@ CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 UNREADABLE = re.compile(CONTROL.pattern + "|[\u2028\u2029]")
 # <...>, which may hold a quoted string.
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
-# What starts a link and could also be typed as the name of a group.
+# What starts a link and could also be typed as the name of a group. Most of
+# these stand before an address or a number without a //, and any other link
+# is known by its //. "news" is left out on purpose, because it is a likely
+# name for a group.
 LINKS = frozenset({"mailto", "http", "https", "ftp", "sip", "sips", "xmpp",
-                   "im", "acct"})
+                   "im", "acct", "pres", "cid", "mid", "smtp", "skype",
+                   "callto", "facetime", "tel", "sms"})
 # RFC 5322 2.1.1, in bytes and without the line break.
 MAX_LINE = 998
 # In quotes, or its semicolon would read as part of the sentence.
