@@ -40,12 +40,14 @@ MAX_MESSAGE_ID = 250
 MESSAGE_ID = re.compile(r"\A<[!-;=?A-~]+@[!-;=?A-~]+>\Z")
 # The patterns below read a masked recipient list, see
 # _mask_quotes_and_comments, where "___" stands for one quoted string.
+# A space, in them and in the code that goes with them, is whatever
+# str.isspace says, a no-break space included; \s is the same set.
 # One address: local@domain, or a word or a quoted string on its own.
 ONE_ADDRESS = re.compile(
     r'("_*"|[^\s()<>\[\]:;,@\\"]+)'
     r'(?:\s*(@)\s*(\[[^\]]*\]|[^\s()<>\[\]:;,@\\"]+))?')
 # A name, if any, then <address> at the end.
-NAME_AND_ADDRESS = re.compile(r"[^<>]*<([^<>]*)>")
+NAME_AND_ADDRESS = re.compile(r"([^<>]*)<([^<>]*)>")
 GROUP_NAME = re.compile(r"[^:<>@\[\]]*:")
 # C0, DEL and C1: Unicode category Cc.
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
@@ -102,7 +104,9 @@ def _mask_quotes_and_comments(text: str) -> str:
 def _has_stray_semicolon(masked: str) -> bool:
     """Whether a ; separates addresses, where it would cut the list short."""
     # A ; after the last address separates nothing and so loses no one.
-    end = len(masked.rstrip(" \t,;"))
+    end = len(masked)
+    while end and (masked[end - 1].isspace() or masked[end - 1] in ",;"):
+        end -= 1
     in_group = False
     for index, char in enumerate(masked):
         if char == ":":
@@ -136,17 +140,31 @@ def _item_spans(masked: str):
             yield start, end
 
 
-def _item_address(text: str, masked: str, start: int, end: int) -> str | None:
-    """The one address an item of the list stands for, if it is one."""
-    bracketed = NAME_AND_ADDRESS.fullmatch(masked, start, end)
-    if bracketed:
-        start, end = _trimmed(masked, *bracketed.span(1))
+def _one_address(text: str, masked: str, start: int, end: int) -> str | None:
+    """The span as one address, if that is all it is."""
+    start, end = _trimmed(masked, start, end)
     found = ONE_ADDRESS.fullmatch(masked, start, end)
     if not found:
         return None
     # Taken from text, without any spaces around the @.
     return "".join(text[found.start(part):found.end(part)]
                    for part in (1, 2, 3) if found.group(part))
+
+
+def _item_address(text: str, masked: str, start: int, end: int) -> str | None:
+    """The one address an item of the list stands for, if it is one."""
+    bracketed = NAME_AND_ADDRESS.fullmatch(masked, start, end)
+    if not bracketed:
+        return _one_address(text, masked, start, end)
+    address = _one_address(text, masked, *bracketed.span(2))
+    # An @ in the name may be a second recipient, unless the whole name is
+    # the address again.
+    if "@" in bracketed.group(1):
+        name = _one_address(text, masked, *bracketed.span(1))
+        if (name is None or address is None
+                or _unquoted(name) != _unquoted(address)):
+            return None
+    return address
 
 
 def _unquoted(address: str) -> str:
@@ -173,9 +191,10 @@ def _recipients(value: str, field: str) -> str:
 
     The rule: one item between commas is one recipient, and what is read back
     must be exactly those recipients, in order. An item is one address, or a
-    name followed by one <address>. A group's name and its closing ; belong to
-    no item. Without this, a@x.com; b@x.com and a@x.com "b@x.com" would go to
-    a@x.com alone and be reported as sent.
+    name followed by one <address>. Such a name has no @ outside quotes and
+    comments unless all of it is that same address. A group's name and its
+    closing ; belong to no item. Without this, a@x.com; b@x.com and
+    a@x.com "b@x.com" would go to a@x.com alone and be reported as sent.
     """
     masked = _mask_quotes_and_comments(value)
     typed = [_item_address(value, masked, start, end)

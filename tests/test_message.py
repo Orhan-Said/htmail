@@ -456,7 +456,10 @@ class TestSuppliedIdDomain:
     # An address typed in quotes is a recipient too.
     'a@x.com "b@x.com"', '<a@x.com> "b@x.com"', 'a@x.com "b@x.com";',
     '"a@x.com" "b@x.com"', 'a@x.com, "b@x.com" "c@x.com"',
-    '"a@x.com" bob, d@x.com', '"a@x.com""b@x.com"', "a@x.com bob"])
+    '"a@x.com" bob, d@x.com', '"a@x.com""b@x.com"', "a@x.com bob",
+    # A name before <address> must not hide a second address.
+    "ann@x.com bob@y.com <ann@x.com>", "ann@x.com bob@y.com <bob@y.com>",
+    "ann@x.com and bob@y.com <ann@x.com>"])
 def test_a_list_that_would_lose_someone_is_refused(field, typed):
     options = {"to": "z@x.com", "from_addr": "me@x.com", field: typed}
     with pytest.raises(MessageError, match="separate addresses with commas"):
@@ -486,6 +489,8 @@ def test_a_list_that_cannot_be_read_back_is_refused(typed):
     ('"abc"@x.com', ["abc@x.com"]),
     ('"Doe, J"<j@x.com>,"Roe, K"<k@x.com>', ["j@x.com", "k@x.com"]),
     ("(Jo)j@x.com", ["j@x.com"]),
+    # A no-break space is a space here too, so this ; still ends the list.
+    ("a@x.com;\u00a0,", ["a@x.com"]),
     ("a@x.com ,b@x.com", ["a@x.com", "b@x.com"]),
     ("O'Brien <o'brien@x.com>", ["o'brien@x.com"]),
     ("Zo\u00eb <zo\u00eb@stra\u00dfe.de>, B@X.com",
