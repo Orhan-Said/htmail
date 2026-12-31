@@ -38,6 +38,13 @@ MAX_MESSAGE_ID = 250
 # RFC 5322 msg-id, restricted to printable ASCII with no angle brackets, no
 # whitespace and exactly one @. Strict on purpose: it goes into a header.
 MESSAGE_ID = re.compile(r"\A<[!-;=?A-~]+@[!-;=?A-~]+>\Z")
+# local@domain as typed, in a masked list (where " stands for a quoted local
+# part). Spaces around the @ are allowed for, or bob @x.com would go unseen.
+TYPED_ADDRESS = re.compile(
+    r'([^\s()<>\[\]:;,@\\]+)\s*(@)\s*(\[[^\]]*\]|[^\s()<>\[\]:;,@\\"]+)')
+# A quoted string joined to other text in a local part. Mail software merges
+# the two into one mailbox: "Bob"bob@x.com is read as Bobbob@x.com.
+GLUED_QUOTE = re.compile(r'"[^"]|[^"]"')
 # C0, DEL and C1: Unicode category Cc.
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 
@@ -56,69 +63,84 @@ def _bounded(value, limit, field):
     return text
 
 
-def _without_quotes_and_comments(text: str) -> str:
-    """text without its quoted strings and (nested) comments.
+def _mask_quotes_and_comments(text: str) -> str:
+    """text, same length, with quoted strings and comments blanked out.
 
-    An @ or ; inside one is no part of the list. One that never closes is
-    kept, or it would hide the addresses after it from the checks. A single
-    pass, so a long hostile field costs no more than a long honest one.
+    A quoted string becomes a run of " and a (nested) comment a run of
+    spaces, so nothing inside either counts as an @ or ; of the list, and a
+    place in the result is the same place in text. One that never closes is
+    left as typed, or it would hide the addresses after it from the checks.
     """
-    kept = []
+    masked = list(text)
     quoted, depth, opened, i = False, 0, 0, 0
     while i < len(text):
         char = text[i]
-        inside = quoted or depth > 0
         if char == "\\":
             # An escaped quote or bracket opens and closes nothing.
-            if not inside:
-                kept.append(text[i:i + 2])
             i += 2
             continue
         if quoted:
-            quoted = char != '"'
+            if char == '"':
+                quoted = False
+                masked[opened:i + 1] = '"' * (i + 1 - opened)
         elif char == "(":
             opened = opened if depth else i
             depth += 1
         elif depth:
-            depth -= char == ")"
+            if char == ")":
+                depth -= 1
+                if not depth:
+                    masked[opened:i + 1] = " " * (i + 1 - opened)
         elif char == '"':
             quoted, opened = True, i
-        else:
-            kept.append(char)
         i += 1
-    if quoted or depth:
-        kept.append(text[opened:])
-    return "".join(kept)
+    return "".join(masked)
+
+
+def _unquoted(address: str) -> str:
+    # The header drops quotes a local part did not need, so compare without.
+    return re.sub(r'\\(.)|"', lambda m: m.group(1) or "", address)
 
 
 def _recipients(value: str, field: str) -> str:
     """value, unless mail software would drop one of the addresses in it.
 
     a@x.com; b@x.com is read as a@x.com alone, and the send then reports
-    success, so the list is read back the way envelope() will read it.
+    success, so the list is read back the way envelope() will read it and
+    every address typed has to be there.
     """
     refusal = f"{field} would lose an address; separate addresses with commas"
-    bare = _without_quotes_and_comments(value)
+    bare = _mask_quotes_and_comments(value)
+    # A ; after the last address separates nothing and so loses no one.
+    end = len(bare.rstrip(" \t,;"))
     in_group = False
-    for char in bare:
+    for index, char in enumerate(bare):
         if char == ":":
             in_group = True
         elif char == ";":
-            # The only ; that means anything ends a group. Any other was
-            # typed to separate addresses.
-            if not in_group:
+            # Elsewhere the only ; that means anything ends a group.
+            if not in_group and index < end:
                 raise MessageError(refusal)
             in_group = False
     probe = EmailMessage()
     try:
         probe["To"] = value
-        read_back = getaddresses([str(probe["To"])])
+        read_back = [address for _, address in
+                     getaddresses([str(probe["To"])]) if "@" in address]
     except (AttributeError, IndexError, RecursionError, UnboundLocalError,
             email_errors.MessageError):
         # On malformed lists the header parser fails with whatever its bug
         # happens to raise. A line break is a ValueError and stays one.
         raise MessageError(refusal) from None
-    if bare.count("@") != sum("@" in address for _, address in read_back):
+    delivered = {_unquoted(address) for address in read_back}
+    typed = list(TYPED_ADDRESS.finditer(bare))
+    if any(GLUED_QUOTE.search(m.group(1)) for m in typed):
+        raise MessageError(refusal)
+    # The count covers what the pattern cannot pick out as an address.
+    if (len(read_back) < bare.count("@")
+            or any(_unquoted("".join(value[m.start(g):m.end(g)]
+                                     for g in (1, 2, 3))) not in delivered
+                   for m in typed)):
         raise MessageError(refusal)
     return value
 

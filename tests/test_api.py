@@ -408,6 +408,7 @@ class TestSend:
             "options": {"to": "a@x.com; b@x.com", "subject": "Hi"},
         })
         assert r.status_code == 400
+        assert "separate addresses with commas" in r.get_json()["error"]
         assert sent == []
 
     def test_send_without_a_password_is_502_with_guidance(self, client):

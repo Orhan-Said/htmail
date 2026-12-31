@@ -444,7 +444,15 @@ class TestSuppliedIdDomain:
 @pytest.mark.parametrize("typed", [
     "a@x.com; b@x.com", "Ann <a@x.com>; Bob <b@x.com>", "a@x.com; bob",
     "a@x.com b@x.com", "<a@x.com><b@x.com>", "a@x.com/b@x.com",
-    "j@work <j@x.com>"])
+    "j@work <j@x.com>",
+    # An address typed in quotes must not stand in for a lost one.
+    '"ann@x.com", bob@x.com cat@x.com', '"ann@x.com", bob@x.com <cat@x.com>',
+    '"ann@x.com", bob@x.com "c d"@z.com', '"ann@x.com", bob@x.com"c"@z.com',
+    '"ann@x.com", ann@y.com bob @x.com', 'a@x.com; "bob@x.com"',
+    # Read as "Bob Smith bob"@x.com, so bob@x.com would get nothing.
+    "Bob Smith bob@x.com, ann@x.com",
+    # Read as one mailbox, "Bobbob"@x.com or "Doe, Jj"@x.com.
+    '"Bob"bob@x.com', '"Doe, J"j@x.com', '"Doe, J".j@x.com'])
 def test_a_list_that_would_lose_someone_is_refused(field, typed):
     options = {"to": "z@x.com", "from_addr": "me@x.com", field: typed}
     with pytest.raises(MessageError, match="separate addresses with commas"):
@@ -470,7 +478,19 @@ def test_a_list_that_cannot_be_read_back_is_refused(typed):
     ('"Doe, J" <j@x.com>, k@x.com', ["j@x.com", "k@x.com"]),
     ('"j@work; me" <j@x.com>', ["j@x.com"]),
     ("Ann (at home; a@b) <a@x.com>", ["a@x.com"]),
-    ('"foo@bar"@x.com', ['"foo@bar"@x.com'])])
+    ('"foo@bar"@x.com', ['"foo@bar"@x.com']),
+    ('"abc"@x.com', ["abc@x.com"]),
+    ('"a@x.com", b@x.com', ["a@x.com", "b@x.com"]),
+    ('"a@x.com"', ["a@x.com"]),
+    ('"ann@x.com", "bob@x.com"', ["ann@x.com", "bob@x.com"]),
+    ("a@x.com;", ["a@x.com"]),
+    ("a@x.com, b@x.com;", ["a@x.com", "b@x.com"]),
+    ("a@x.com ;, ; (bye)", ["a@x.com"]),
+    ("a@x.com, a@x.com", ["a@x.com", "a@x.com"]),
+    ("Ann@X.com, ann@x.com", ["Ann@X.com", "ann@x.com"]),
+    ("<a@x.com>", ["a@x.com"]),
+    ("\u00e9@x.com, Zo\u00eb <z@b\u00fccher.de>",
+     ["\u00e9@x.com", "z@b\u00fccher.de"])])
 def test_a_list_that_reads_back_whole_is_kept(typed, read):
     message = build_message(a_doc(), {"to": typed, "from_addr": "me@x.com"})
     assert envelope(message)[1] == read
