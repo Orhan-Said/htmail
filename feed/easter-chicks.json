@@ -1,0 +1,66 @@
+{
+  "name": "Easter: Three chicks",
+  "description": "New arrival or new product.",
+  "version": 1,
+  "subject": "Something just hatched",
+  "theme": {
+    "accent": "#9c3412",
+    "text": "#4a1b0c",
+    "muted": "#7d4634",
+    "bg": "#ffd2c4",
+    "canvas": "#ffd2c4",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Something just hatched",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-chicks-430.png",
+        "alt": "Three chicks, one still in its shell",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We have been sitting on this one since November. Our spring range is out today: eleven new things, all of them small, bright and easy to post.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See what is new",
+        "href": "https://example.com/new",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-mini-eggs-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

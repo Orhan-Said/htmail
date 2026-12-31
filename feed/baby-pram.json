@@ -1,0 +1,63 @@
+{
+  "name": "New baby: Pram",
+  "description": "Congratulations from colleagues.",
+  "version": 1,
+  "subject": "Congratulations on the new boss",
+  "theme": {
+    "accent": "#8f3a63",
+    "text": "#1f3a17",
+    "muted": "#4a6641",
+    "bg": "#d6ebc9",
+    "canvas": "#d6ebc9",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-pram-360.png",
+        "alt": "A classic pram with big wheels",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Congratulations on the new boss",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We hear he works nights, takes no notes and cries in meetings. You have managed worse. Do not think about us until you are ready.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "There is a parcel on its way with food in it, for you, not him.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-butterflies-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

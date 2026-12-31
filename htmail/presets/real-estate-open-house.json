@@ -1,0 +1,84 @@
+{
+  "name": "Real estate: Open house",
+  "description": "Open house invitation.",
+  "revision": 1,
+  "tags": [
+    "invitation",
+    "business",
+    "nature",
+    "buildings",
+    "illustrated",
+    "elegant",
+    "light",
+    "yellow"
+  ],
+  "version": 1,
+  "subject": "Open house on Sunday at 14 Alder Street",
+  "theme": {
+    "accent": "#14532d",
+    "text": "#2e2203",
+    "muted": "#57420c",
+    "bg": "#ffcf5c",
+    "canvas": "#ffcf5c",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-door-400.png",
+        "alt": "An open green front door with potted plants on the step",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The door is open on Sunday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 16 May, 1 to 4 pm, 14 Alder Street",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Three bedrooms, a kitchen that gets the morning sun, and a back step made for coffee. Walk through at your own pace. I will be in the kitchen if you have questions.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Tell me you are coming",
+        "href": "https://example.com/open-house",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-hedge-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

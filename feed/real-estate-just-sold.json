@@ -1,0 +1,73 @@
+{
+  "name": "Real estate: Just sold",
+  "description": "Sold announcement to neighbors.",
+  "version": 1,
+  "subject": "The house with the red door has sold",
+  "theme": {
+    "accent": "#c2410c",
+    "text": "#ffffff",
+    "muted": "#c3d7ec",
+    "bg": "#17406b",
+    "canvas": "#17406b",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-rowhouses-500.png",
+        "alt": "A row of town houses, one of them with a bright red door",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The red door has new owners",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "22 Mill Lane, sold in 11 days",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Thank you to everyone who came to see it. If you have wondered what your own place on Mill Lane would sell for, I can tell you, with the numbers behind it.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Ask about my home",
+        "href": "https://example.com/valuation",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-keys-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

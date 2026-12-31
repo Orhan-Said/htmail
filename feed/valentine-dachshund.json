@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Puppy love",
+  "description": "Pet shop, vet or shelter.",
+  "version": 1,
+  "subject": "Somebody here would like to meet you",
+  "theme": {
+    "accent": "#6b0d2a",
+    "text": "#3a0716",
+    "muted": "#5f1a30",
+    "bg": "#f59ab4",
+    "canvas": "#f59ab4",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Looking for a long-term thing",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-dachshund-370.png",
+        "alt": "A dachshund in a bow tie holding a rose",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Likes: sofas, cheese, being told the plan. Dislikes: the vacuum. Fourteen dogs at our shelter are ready to go home, and visiting is open all weekend.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Meet the dogs",
+        "href": "https://example.com/dogs",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-hearts-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

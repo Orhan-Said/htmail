@@ -1,0 +1,81 @@
+{
+  "name": "Wedding: Three tiers",
+  "description": "Menu choice before the day.",
+  "version": 1,
+  "subject": "Tell us what you would like to eat",
+  "theme": {
+    "accent": "#962b55",
+    "text": "#46152a",
+    "muted": "#764257",
+    "bg": "#f8d7dc",
+    "canvas": "#f8d7dc",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-cake-290.png",
+        "alt": "A three-tier wedding cake with fresh flowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Choose your dinner",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Please reply by Friday 14 May",
+        "level": 2,
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The cake is decided and not open for discussion. Everything before it is up to you.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "list",
+        "items": [
+          "Sea bass with fennel and lemon",
+          "Slow roast lamb with herbs",
+          "Wild mushroom tart, which is vegan"
+        ]
+      },
+      {
+        "id": "b6",
+        "type": "button",
+        "label": "Pick a dish",
+        "href": "https://example.com/menu",
+        "align": "center"
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-truffles-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

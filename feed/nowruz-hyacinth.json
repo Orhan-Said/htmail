@@ -1,0 +1,66 @@
+{
+  "name": "Nowruz: Hyacinths",
+  "description": "Flower shop or garden centre.",
+  "version": 1,
+  "subject": "Hyacinths are in, and you can smell them from the street",
+  "theme": {
+    "accent": "#6a2ba6",
+    "text": "#2e1a57",
+    "muted": "#5c4a86",
+    "bg": "#e6dcfa",
+    "canvas": "#e6dcfa",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-hyacinths-420.png",
+        "alt": "Three pots of purple and pink hyacinths",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "You can smell them from the street",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Hyacinths for the holiday table, grown nearby and sold in bud, so they open on the day. Tulips and narcissus are waiting next to them.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Reserve a pot",
+        "href": "https://example.com/hyacinths",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-butterflies-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Chinese New Year: Year of the Goat",
+  "description": "Announcement for 2027.",
+  "version": 1,
+  "subject": "Welcome, Year of the Goat",
+  "theme": {
+    "accent": "#a3161c",
+    "text": "#4a1206",
+    "muted": "#74340f",
+    "bg": "#ffc84a",
+    "canvas": "#ffc84a",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Welcome, Year of the Goat",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-goat-paper-clouds-831.png",
+        "alt": "A paper goat standing on red paper clouds",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "The new year begins on Saturday 6 February 2027. We are marking it with a small collection in red and gold, made in one run and not repeated.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See the collection",
+        "href": "https://example.com/collection",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-firecrackers-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

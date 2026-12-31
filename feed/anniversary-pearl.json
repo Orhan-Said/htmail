@@ -1,0 +1,76 @@
+{
+  "name": "Anniversary: Pearl, 30 years",
+  "description": "Thirtieth anniversary note.",
+  "version": 1,
+  "subject": "Thirty years. That is a pearl.",
+  "theme": {
+    "accent": "#7c3168",
+    "text": "#143a39",
+    "muted": "#446663",
+    "bg": "#d6ece8",
+    "canvas": "#d6ece8",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-pearl-400.png",
+        "alt": "An open oyster shell with a single pearl",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thirty years makes a pearl",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear Ines,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "It starts with a grain of sand and a lot of patience. I will let you decide which of us was the sand.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "The bag in the hall is packed. We leave on Friday, and you do not need to bring anything but a book.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Paulo",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-peonies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

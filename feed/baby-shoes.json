@@ -1,0 +1,77 @@
+{
+  "name": "New baby: Knitted shoes",
+  "description": "Birth announcement.",
+  "version": 1,
+  "subject": "She is here",
+  "theme": {
+    "accent": "#a03a4c",
+    "text": "#48221a",
+    "muted": "#784a40",
+    "bg": "#fbe0d2",
+    "canvas": "#fbe0d2",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-shoes-380.png",
+        "alt": "A pair of tiny knitted shoes",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "She is here",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Ella Rose, 3.4 kg, very loud",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Born on Tuesday at 4:12 in the morning, because of course. Everyone is well, nobody has slept, and she has her grandfather's eyebrows.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Nadia, Chris and big brother Sam",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-blocks-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "paragraph",
+        "text": "[See the first photo](https://example.com/ella)",
+        "align": "center"
+      }
+    ]
+  }
+}

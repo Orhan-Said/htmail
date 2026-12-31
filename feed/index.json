@@ -1,14 +1,3162 @@
 {
   "schema": 1,
-  "updated": "2026-08-20",
+  "updated": "2026-12-31",
   "presets": [
+    {
+      "id": "anniversary-bonsai",
+      "name": "Anniversary: Twenty rings",
+      "revision": 1,
+      "description": "Company anniversary.",
+      "file": "anniversary-bonsai.json",
+      "sha256": "c65f8fc3fc3c2f6e0cbb7a605b83895788a29d8d807dfa2682082fcd46e6f808",
+      "tags": [
+        "thank-you",
+        "announcement",
+        "business",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "anniversary-camera",
+      "name": "Anniversary: Old camera",
+      "revision": 1,
+      "description": "Look back, for couples or clubs.",
+      "file": "anniversary-camera.json",
+      "sha256": "4d625347bb53796c447bd7f53f584443e65723649598e1438f46da3e1ea0248e",
+      "tags": [
+        "greeting",
+        "newsletter",
+        "personal",
+        "community",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "anniversary-cupcake",
+      "name": "Anniversary: One candle",
+      "revision": 1,
+      "description": "Customer or membership anniversary.",
+      "file": "anniversary-cupcake.json",
+      "sha256": "6615822b2c791dee7034c755646fafc94508df225b0b9637f91a4bf78912e343",
+      "tags": [
+        "thank-you",
+        "offer",
+        "business",
+        "shop",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "anniversary-gold",
+      "name": "Anniversary: Gold, 50 years",
+      "revision": 1,
+      "description": "Golden wedding celebration.",
+      "file": "anniversary-gold.json",
+      "sha256": "3dc94bedb2c2fd790b835addac3bb939aa715693a83f52cb2cc592179b10f2e7",
+      "tags": [
+        "invitation",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "anniversary-paper",
+      "name": "Anniversary: Paper, one year",
+      "revision": 1,
+      "description": "First wedding anniversary.",
+      "file": "anniversary-paper.json",
+      "sha256": "c4889e11e137dca37c490301f3d87923c2aac5f755992d19462821644d0113ad",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "flowers",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "anniversary-pearl",
+      "name": "Anniversary: Pearl, 30 years",
+      "revision": 1,
+      "description": "Thirtieth anniversary note.",
+      "file": "anniversary-pearl.json",
+      "sha256": "8ebdfb77b8d254b589152653fbac15a3def31e40c741d8b82ec8aa7d26f35745",
+      "tags": [
+        "congratulations",
+        "letter",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "anniversary-rosette",
+      "name": "Anniversary: Rosette",
+      "revision": 1,
+      "description": "Work anniversary of a colleague.",
+      "file": "anniversary-rosette.json",
+      "sha256": "38c2b19204cd5a847a3ff4705fab64839096161dc3ec2a94877eeaa7789cefa3",
+      "tags": [
+        "congratulations",
+        "thank-you",
+        "team",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "anniversary-silver",
+      "name": "Anniversary: Silver, 25 years",
+      "revision": 1,
+      "description": "Silver wedding invitation.",
+      "file": "anniversary-silver.json",
+      "sha256": "c8866d077946814b058791898f269de30aa4bf385c8dfca3dfeff9eec0302144",
+      "tags": [
+        "invitation",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "anniversary-swans",
+      "name": "Anniversary: Two swans",
+      "revision": 1,
+      "description": "Card to a couple you love.",
+      "file": "anniversary-swans.json",
+      "sha256": "c281871f9922ff96ff786f118f30326407be0618fa69c3dbfa6b09293ee4b171",
+      "tags": [
+        "greeting",
+        "congratulations",
+        "personal",
+        "animals",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "anniversary-tin",
+      "name": "Anniversary: Tin, ten years",
+      "revision": 1,
+      "description": "Tenth anniversary, any couple.",
+      "file": "anniversary-tin.json",
+      "sha256": "32ae3ce341f515fab88354689e4f1a43e3675e8f4bc6ef9171c0f03094e543a0",
+      "tags": [
+        "invitation",
+        "greeting",
+        "personal",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "anniversary-toast",
+      "name": "Anniversary: A toast for two",
+      "revision": 1,
+      "description": "Restaurant or hotel offer.",
+      "file": "anniversary-toast.json",
+      "sha256": "4a46beb6a9953bfaa7b8cab1c8e41711ef4e0db2aa3da41016baa1f8df037aa6",
+      "tags": [
+        "offer",
+        "business",
+        "restaurant",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "anniversary-wood",
+      "name": "Anniversary: Wood, five years",
+      "revision": 1,
+      "description": "Fifth wedding anniversary party.",
+      "file": "anniversary-wood.json",
+      "sha256": "470f4fec2ee4e6801d0f27ec43b267e42f4edb38bdc365af3506eddf4c566d9a",
+      "tags": [
+        "invitation",
+        "personal",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "baby-bunny",
+      "name": "New baby: Bunny and blanket",
+      "revision": 1,
+      "description": "Thank you for the gift.",
+      "file": "baby-bunny.json",
+      "sha256": "e65039f2f107a6405fb9227c18d098638396220a905391bab1a88f17d661c30c",
+      "tags": [
+        "thank-you",
+        "personal",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "baby-ducks",
+      "name": "New baby: Duck family",
+      "revision": 1,
+      "description": "First birthday or naming day.",
+      "file": "baby-ducks.json",
+      "sha256": "781c09ed182320d5b2116b0c4dc04c51773ab292100af5de9796cc5b39384ee2",
+      "tags": [
+        "invitation",
+        "personal",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "baby-mobile",
+      "name": "New baby: Mobile",
+      "revision": 1,
+      "description": "Baby shop or gift list.",
+      "file": "baby-mobile.json",
+      "sha256": "1d3e2510bd24720c66ea72c01a290475d0afc7737222e0f581e797da4b4e9ba9",
+      "tags": [
+        "offer",
+        "guide",
+        "shop",
+        "objects",
+        "illustrated",
+        "playful",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "baby-pram",
+      "name": "New baby: Pram",
+      "revision": 1,
+      "description": "Congratulations from colleagues.",
+      "file": "baby-pram.json",
+      "sha256": "b32835ed6b8425e335129807a78e8914d6c7e8e15518d61e65965aa6afd0f288",
+      "tags": [
+        "congratulations",
+        "team",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "baby-shoes",
+      "name": "New baby: Knitted shoes",
+      "revision": 1,
+      "description": "Birth announcement.",
+      "file": "baby-shoes.json",
+      "sha256": "035c1d3e8ed3088698e1f6e72a030f50dde2495985fa41694014e51e0f01f43c",
+      "tags": [
+        "announcement",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "baby-stork",
+      "name": "New baby: Stork",
+      "revision": 1,
+      "description": "Baby shower invitation.",
+      "file": "baby-stork.json",
+      "sha256": "d861611a4e02fe8a6911b51577ebbf7bc626d5dd2c8c01a9e695090b2b8f9410",
+      "tags": [
+        "invitation",
+        "personal",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "birthday-balloons",
+      "name": "Birthday: Balloon bunch",
+      "revision": 1,
+      "description": "Children's party invitation.",
+      "file": "birthday-balloons.json",
+      "sha256": "788fb05e1d91fd247dfab1f8d20f6a4961cc070ee1da4451e0789218254e7791",
+      "tags": [
+        "invitation",
+        "personal",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "birthday-cake",
+      "name": "Birthday: Drip cake",
+      "revision": 1,
+      "description": "Birthday wish to a friend.",
+      "file": "birthday-cake.json",
+      "sha256": "cbdb047f25a7bd17803c6e62d59a77b56c038177063a840ed976c92f0dff3e3a",
+      "tags": [
+        "greeting",
+        "congratulations",
+        "personal",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "birthday-cat",
+      "name": "Birthday: Unimpressed cat",
+      "revision": 1,
+      "description": "Belated birthday wish.",
+      "file": "birthday-cat.json",
+      "sha256": "6184ae386d5529bcba0df7a151fba6510bc2f6dc257d690fa142d6bd04949b56",
+      "tags": [
+        "greeting",
+        "personal",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "birthday-cocktails",
+      "name": "Birthday: Three cocktails",
+      "revision": 1,
+      "description": "Drinks for grown-ups.",
+      "file": "birthday-cocktails.json",
+      "sha256": "2a8ab8c6be91f5c8b745c6763cd13b5b342cd9b92e31a175981e78c4a1b05510",
+      "tags": [
+        "invitation",
+        "personal",
+        "grown-ups",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "birthday-cupcakes",
+      "name": "Birthday: Office cupcakes",
+      "revision": 1,
+      "description": "Team birthday at work.",
+      "file": "birthday-cupcakes.json",
+      "sha256": "79a12e75cbff46b397a1446ba951e648b58add5908070b1e1f3c239471c0988d",
+      "tags": [
+        "invitation",
+        "greeting",
+        "team",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "birthday-dinosaur",
+      "name": "Birthday: Party dinosaur",
+      "revision": 1,
+      "description": "Children's party invitation.",
+      "file": "birthday-dinosaur.json",
+      "sha256": "fae9fc73f4d9444dce2d90fb2f321776b5ed4f7fcfa5945719235326b41a8c63",
+      "tags": [
+        "invitation",
+        "personal",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "birthday-flowers",
+      "name": "Birthday: Wildflowers",
+      "revision": 1,
+      "description": "Birthday note to a parent or grandparent.",
+      "file": "birthday-flowers.json",
+      "sha256": "89391b6e1ab25b9570b41ba7b45c39afee01085aad6d92cfec9b97240f808400",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "birthday-gift",
+      "name": "Birthday: One big present",
+      "revision": 1,
+      "description": "Birthday discount from a shop.",
+      "file": "birthday-gift.json",
+      "sha256": "9d1f50e1d5497a1ac979174196414e315f9512f1bdafd2a2f04784e2b167ee21",
+      "tags": [
+        "greeting",
+        "offer",
+        "shop",
+        "gifts",
+        "illustrated",
+        "playful",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "birthday-pinata",
+      "name": "Birthday: Piñata",
+      "revision": 1,
+      "description": "Family party or venue.",
+      "file": "birthday-pinata.json",
+      "sha256": "5b9c988ef91a58f79c05d41271ffcaede74e4ed95e191ce52f4b3dcc1181a21c",
+      "tags": [
+        "invitation",
+        "personal",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "birthday-record",
+      "name": "Birthday: Turntable",
+      "revision": 1,
+      "description": "Grown-up party, 40th or 50th.",
+      "file": "birthday-record.json",
+      "sha256": "53533fd400e8603e82c417590f6496b2a917f8176e58fe2c2f3d3309118e8b6f",
+      "tags": [
+        "invitation",
+        "personal",
+        "grown-ups",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "birthday-rocket",
+      "name": "Birthday: Rocket",
+      "revision": 1,
+      "description": "Children's party invitation.",
+      "file": "birthday-rocket.json",
+      "sha256": "c388b212d448b5fcf1ed95c145c1002cf6b21dfcd8ad7f266016472157c06fe9",
+      "tags": [
+        "invitation",
+        "personal",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "birthday-sundae",
+      "name": "Birthday: Sundae",
+      "revision": 1,
+      "description": "Cafe or loyalty club.",
+      "file": "birthday-sundae.json",
+      "sha256": "192708d733e662d825e5ace1d225f31d100ccddde83c0e281b6298ef05953769",
+      "tags": [
+        "greeting",
+        "offer",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "white"
+      ]
+    },
     {
       "id": "black-friday",
       "name": "Black Friday",
       "revision": 1,
       "description": "One offer, one day, no urgency theatre.",
       "file": "black-friday.json",
-      "sha256": "15b50df9934b332d3ad6354244d894d211c8e8f142beca6876d72da2ff1100c3"
+      "sha256": "15b50df9934b332d3ad6354244d894d211c8e8f142beca6876d72da2ff1100c3",
+      "tags": [
+        "offer",
+        "business",
+        "shop",
+        "plain",
+        "light",
+        "gray"
+      ]
+    },
+    {
+      "id": "chinese-new-year-blossom",
+      "name": "Chinese New Year: Plum blossom",
+      "revision": 1,
+      "description": "Personal greeting.",
+      "file": "chinese-new-year-blossom.json",
+      "sha256": "7039c88e84070a33cbc4f45fd2946b41efb4012b7307bce2d3322c25552b213d",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "chinese-new-year-dragon",
+      "name": "Chinese New Year: Dragon dance",
+      "revision": 1,
+      "description": "Parade or street festival.",
+      "file": "chinese-new-year-dragon.json",
+      "sha256": "5ab9e02c8f71a721ff383e6296ddc3172d753cd45b55546b13ade0ad65fa4166",
+      "tags": [
+        "invitation",
+        "community",
+        "objects",
+        "illustrated",
+        "playful",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "chinese-new-year-dumplings",
+      "name": "Chinese New Year: Reunion dinner",
+      "revision": 1,
+      "description": "Dinner invitation.",
+      "file": "chinese-new-year-dumplings.json",
+      "sha256": "a5631dc010632069081b46e5d9300d9ddc494f5ad73951716f1295708a9ccdff",
+      "tags": [
+        "invitation",
+        "personal",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "chinese-new-year-fans",
+      "name": "Chinese New Year: Silk fans",
+      "revision": 1,
+      "description": "Performance or gala.",
+      "file": "chinese-new-year-fans.json",
+      "sha256": "b4f7e72d3e4bdea238a718ffcf5598105107d953e9715817857c1d9d6b049ec9",
+      "tags": [
+        "invitation",
+        "community",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "chinese-new-year-goat",
+      "name": "Chinese New Year: Year of the Goat",
+      "revision": 1,
+      "description": "Announcement for 2027.",
+      "file": "chinese-new-year-goat.json",
+      "sha256": "96b62e3ff6e5ce01d5d58618e76d374ababd2a78d85a15be32836a9b68f702ff",
+      "tags": [
+        "greeting",
+        "announcement",
+        "business",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "chinese-new-year-koi",
+      "name": "Chinese New Year: Koi",
+      "revision": 1,
+      "description": "Formal good wishes.",
+      "file": "chinese-new-year-koi.json",
+      "sha256": "474b94f002bdb6f4b8865d9f730c382ad22623fcc5bdfb95ed0a38f83f30cfe0",
+      "tags": [
+        "greeting",
+        "business",
+        "animals",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "chinese-new-year-lanterns",
+      "name": "Chinese New Year: Lanterns",
+      "revision": 1,
+      "description": "Greeting from a business.",
+      "file": "chinese-new-year-lanterns.json",
+      "sha256": "2bb0c8a7d4b6a7302bee3bdc7ef15dfded75449371c9d96e33df496631ef3fc9",
+      "tags": [
+        "greeting",
+        "business",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "chinese-new-year-lion",
+      "name": "Chinese New Year: Lion dance",
+      "revision": 1,
+      "description": "Shop opening or reopening.",
+      "file": "chinese-new-year-lion.json",
+      "sha256": "5c9d8c54ee486ba40470dfd734dd68a1e84513f9326dec5e8ccf0c49406abdfc",
+      "tags": [
+        "invitation",
+        "announcement",
+        "shop",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "chinese-new-year-orchid",
+      "name": "Chinese New Year: Orchid",
+      "revision": 1,
+      "description": "Visiting or thank you note.",
+      "file": "chinese-new-year-orchid.json",
+      "sha256": "5855f93fddef11fb40d58dc2585d64280f5ea4011a0892307bd1295cb2250be5",
+      "tags": [
+        "thank-you",
+        "letter",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "chinese-new-year-red-envelopes",
+      "name": "Chinese New Year: Red envelopes",
+      "revision": 1,
+      "description": "Bonus, voucher or promotion.",
+      "file": "chinese-new-year-red-envelopes.json",
+      "sha256": "e6a319edc59c5826a03e332f8f83b1f1ca7ce865e31845cb3c0d674ae821eccf",
+      "tags": [
+        "offer",
+        "business",
+        "shop",
+        "gifts",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "chinese-new-year-sweets",
+      "name": "Chinese New Year: Sweet tray",
+      "revision": 1,
+      "description": "Gift boxes or hampers.",
+      "file": "chinese-new-year-sweets.json",
+      "sha256": "e7ec2eaa67ec9af74a38a5bb9a74fc28f05d9bf7e5038d17abb21ff212cef4b1",
+      "tags": [
+        "offer",
+        "shop",
+        "food",
+        "gifts",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "chinese-new-year-tea",
+      "name": "Chinese New Year: Tea table",
+      "revision": 1,
+      "description": "Tea shop or tasting.",
+      "file": "chinese-new-year-tea.json",
+      "sha256": "8e6a83a8141fc7b68863f31e64433dae16563e7c385854a1dfee1c4679de1c0b",
+      "tags": [
+        "invitation",
+        "offer",
+        "shop",
+        "restaurant",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "christmas-candles",
+      "name": "Christmas: Candlelight",
+      "revision": 1,
+      "description": "Carol service or quiet evening.",
+      "file": "christmas-candles.json",
+      "sha256": "e708b920d5fd4a0d2bc526732bb78523b0fcf075487ece745acc4db8219aa826",
+      "tags": [
+        "invitation",
+        "community",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "christmas-cocoa",
+      "name": "Christmas: Hot cocoa",
+      "revision": 1,
+      "description": "Movie night invitation.",
+      "file": "christmas-cocoa.json",
+      "sha256": "06bb683678937f053e789b0acf18f9101aefec59085521bf1d37c14c0cc2731d",
+      "tags": [
+        "invitation",
+        "personal",
+        "community",
+        "drinks",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "christmas-cookies",
+      "name": "Christmas: Cookie tin",
+      "revision": 1,
+      "description": "Recipe or bakery email.",
+      "file": "christmas-cookies.json",
+      "sha256": "98813ca921c7f79181d4e71a04253b6d0dd65ced31df9dc8ce194c555d28bfb4",
+      "tags": [
+        "offer",
+        "guide",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "christmas-garland",
+      "name": "Christmas: Garland",
+      "revision": 1,
+      "description": "Greeting from a business.",
+      "file": "christmas-garland.json",
+      "sha256": "b90e0cd339358d19f4a46c718cae05e10c1e6e5a1925d9c9e5d8dac1e2ccdd84",
+      "tags": [
+        "greeting",
+        "business",
+        "nature",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "christmas-gifts",
+      "name": "Christmas: Under the tree",
+      "revision": 1,
+      "description": "Shop gift guide and last order date.",
+      "file": "christmas-gifts.json",
+      "sha256": "dc5a1a16a22c43bd96fbd5a14e548bc48be58436dcfe0c0be438f03d1af3cf60",
+      "tags": [
+        "offer",
+        "guide",
+        "shop",
+        "gifts",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "christmas-gingerbread",
+      "name": "Christmas: Gingerbread",
+      "revision": 1,
+      "description": "Open house invitation.",
+      "file": "christmas-gingerbread.json",
+      "sha256": "83ed86e0f08dd08b3aebd44b25cb5c6cdad81d3a27fb54c7d48971f4169bfb5f",
+      "tags": [
+        "invitation",
+        "shop",
+        "community",
+        "kids",
+        "food",
+        "buildings",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "christmas-nutcracker",
+      "name": "Christmas: Nutcracker",
+      "revision": 1,
+      "description": "Show or concert tickets.",
+      "file": "christmas-nutcracker.json",
+      "sha256": "b37a72ca4fcaff56142d34c106d60bacc6b35f8fd1201a851458c9324a3329d0",
+      "tags": [
+        "invitation",
+        "offer",
+        "community",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "christmas-reindeer",
+      "name": "Christmas: Reindeer",
+      "revision": 1,
+      "description": "Winter newsletter.",
+      "file": "christmas-reindeer.json",
+      "sha256": "88d77322162bdbf945e2d59f0164780652c66f53a13c9c7632e5e11988387b54",
+      "tags": [
+        "newsletter",
+        "personal",
+        "business",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "christmas-robin",
+      "name": "Christmas: Robin",
+      "revision": 1,
+      "description": "Personal letter to family and friends.",
+      "file": "christmas-robin.json",
+      "sha256": "f18ec6b77f99653535c2df881cfaab467992b975acd1884324de87f7f2fba16b",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "animals",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "christmas-stockings",
+      "name": "Christmas: Stockings",
+      "revision": 1,
+      "description": "Charity or toy drive.",
+      "file": "christmas-stockings.json",
+      "sha256": "59645c7c337aa134ca8cacdd013b899f223c9acc24e643c8cdef39f5668f22ec",
+      "tags": [
+        "invitation",
+        "announcement",
+        "charity",
+        "community",
+        "gifts",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "christmas-train",
+      "name": "Christmas: Toy train",
+      "revision": 1,
+      "description": "Toy shop or family sale.",
+      "file": "christmas-train.json",
+      "sha256": "fdb62bcf711b0abf9fbabb3a3be5587c69be6733d922a06a9ddb7a4bcc4314af",
+      "tags": [
+        "offer",
+        "shop",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "christmas-wreath",
+      "name": "Christmas: Wreath",
+      "revision": 1,
+      "description": "Client or customer thank you.",
+      "file": "christmas-wreath.json",
+      "sha256": "11f335529d84a786b59185d6e2add3ec9335c12629323d4d1523778ce2e2e6b8",
+      "tags": [
+        "greeting",
+        "thank-you",
+        "business",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "easter-basket",
+      "name": "Easter: Basket",
+      "revision": 1,
+      "description": "Brunch invitation.",
+      "file": "easter-basket.json",
+      "sha256": "ed428f30c07da844e732e103c765dff9f411b8f38699d9122a25b89553177a96",
+      "tags": [
+        "invitation",
+        "personal",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "easter-bunny",
+      "name": "Easter: Rabbit",
+      "revision": 1,
+      "description": "Children's event or family day.",
+      "file": "easter-bunny.json",
+      "sha256": "505731ec50ef8d4770d1097a75816260dae6ad827612b1a14f79dd3757c1de53",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "easter-buns",
+      "name": "Easter: Hot cross buns",
+      "revision": 1,
+      "description": "Bakery opening hours.",
+      "file": "easter-buns.json",
+      "sha256": "ce9dc624dfba9aebe270927c7b6e2e9394c233ac7e040a556d612da0e0676fab",
+      "tags": [
+        "offer",
+        "notice",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "easter-carrots",
+      "name": "Easter: Carrot patch",
+      "revision": 1,
+      "description": "Restaurant or farm shop.",
+      "file": "easter-carrots.json",
+      "sha256": "094fdd74f71b897c51835b574ec530fc5c7f1077ba70364f280fcacb3fd65f98",
+      "tags": [
+        "offer",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "easter-chicks",
+      "name": "Easter: Three chicks",
+      "revision": 1,
+      "description": "New arrival or new product.",
+      "file": "easter-chicks.json",
+      "sha256": "4b44781ce1eace71aa1e67bca8a14569bd9a0c2e3221b3f95e3900320331b48e",
+      "tags": [
+        "announcement",
+        "business",
+        "shop",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "easter-chocolate-bunny",
+      "name": "Easter: Chocolate bunny",
+      "revision": 1,
+      "description": "Chocolate or sweet shop.",
+      "file": "easter-chocolate-bunny.json",
+      "sha256": "43d874a90d637fa1f01e668e472862e78748756b6165b9bf57c2708d6b77c0d8",
+      "tags": [
+        "offer",
+        "shop",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "easter-lamb",
+      "name": "Easter: Spring lamb",
+      "revision": 1,
+      "description": "Farm or open day.",
+      "file": "easter-lamb.json",
+      "sha256": "96270c6ab519ddc413a33c97c1ff9d37452ab2e9e52580b78ef25c0ba8197175",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "easter-lilies",
+      "name": "Easter: White lilies",
+      "revision": 1,
+      "description": "Church service or formal greeting.",
+      "file": "easter-lilies.json",
+      "sha256": "46a2d0b591eca140cce0504248210f697ddfc72d24e41266953d4ef012d2baab",
+      "tags": [
+        "invitation",
+        "greeting",
+        "community",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "easter-nest",
+      "name": "Easter: Painted eggs",
+      "revision": 1,
+      "description": "Greeting or seasonal offer.",
+      "file": "easter-nest.json",
+      "sha256": "1a6c7b94d3eac036c16d16730135a763cb2e2c298a6a02372e48eecd577346dc",
+      "tags": [
+        "greeting",
+        "offer",
+        "business",
+        "shop",
+        "nature",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "easter-tulips",
+      "name": "Easter: Tulips",
+      "revision": 1,
+      "description": "Spring letter or newsletter.",
+      "file": "easter-tulips.json",
+      "sha256": "70c81bf795cf4b67ac25b4688471a70c17a64a01fd1f57e41d15af6a3a825ff3",
+      "tags": [
+        "newsletter",
+        "letter",
+        "personal",
+        "business",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "easter-watering-can",
+      "name": "Easter: Watering can",
+      "revision": 1,
+      "description": "Garden centre or plant shop.",
+      "file": "easter-watering-can.json",
+      "sha256": "33f475d075345bebc97f5c7b795507b41e2abbdc438e4fd9851d2466b31ade88",
+      "tags": [
+        "offer",
+        "shop",
+        "flowers",
+        "nature",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "easter-wreath",
+      "name": "Easter: Spring wreath",
+      "revision": 1,
+      "description": "Holiday opening hours.",
+      "file": "easter-wreath.json",
+      "sha256": "3c18ee5074cfd5fa5bff8c83eedaca20c451e3b54644d1bc4b122c00d60f9ba9",
+      "tags": [
+        "notice",
+        "business",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "halloween-candelabra",
+      "name": "Halloween: Black candles",
+      "revision": 1,
+      "description": "Dinner party or restaurant.",
+      "file": "halloween-candelabra.json",
+      "sha256": "30d121e7db6df214216e96b94aaf7616021f71df9e8675f55d13c33208bdd8d8",
+      "tags": [
+        "invitation",
+        "offer",
+        "restaurant",
+        "grown-ups",
+        "lights",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "halloween-candy",
+      "name": "Halloween: Candy bucket",
+      "revision": 1,
+      "description": "Neighbourhood trick or treat.",
+      "file": "halloween-candy.json",
+      "sha256": "7d61fb70f576da0bd3dd4a0fc18554b0d27af654a25a0a5e06ca8b9a08cf1af8",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "food",
+        "illustrated",
+        "playful",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "halloween-cat",
+      "name": "Halloween: Black cat",
+      "revision": 1,
+      "description": "Library or story time.",
+      "file": "halloween-cat.json",
+      "sha256": "e02d4067aaa00802ef7954cdffd3daf5abeddc422918a4f932dc2caff6b69641",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "halloween-cocktail",
+      "name": "Halloween: Smoking cocktail",
+      "revision": 1,
+      "description": "Bar night for adults.",
+      "file": "halloween-cocktail.json",
+      "sha256": "e62924b10370e920404a3b460be5a6e9528e6eb03fb99f76ca174bf59a467f0f",
+      "tags": [
+        "invitation",
+        "offer",
+        "restaurant",
+        "grown-ups",
+        "drinks",
+        "illustrated",
+        "playful",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "halloween-cupcakes",
+      "name": "Halloween: Monster cupcakes",
+      "revision": 1,
+      "description": "Baking class or recipe.",
+      "file": "halloween-cupcakes.json",
+      "sha256": "4a5c4e287918d9a701e650ce7c556b86df736dd1c8c389114511f96c5a2c355a",
+      "tags": [
+        "invitation",
+        "guide",
+        "restaurant",
+        "kids",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "halloween-ghost",
+      "name": "Halloween: Little ghost",
+      "revision": 1,
+      "description": "School costume parade.",
+      "file": "halloween-ghost.json",
+      "sha256": "498a95d8a9d5f417bdcc30763422f2f49e603a8fbfae9922728205c187c7b404",
+      "tags": [
+        "invitation",
+        "notice",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "halloween-manor",
+      "name": "Halloween: The house on the hill",
+      "revision": 1,
+      "description": "Haunted tour or escape room.",
+      "file": "halloween-manor.json",
+      "sha256": "ebe791de9a107b058f2fa82c00bb2217258de7265f99becd87f0402e0dd38b2e",
+      "tags": [
+        "invitation",
+        "offer",
+        "business",
+        "grown-ups",
+        "buildings",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "halloween-mask",
+      "name": "Halloween: Masquerade",
+      "revision": 1,
+      "description": "Formal party or charity ball.",
+      "file": "halloween-mask.json",
+      "sha256": "5d696c51c69b777317e57d8bee9275e11d7ce769bc6940cafc28a940d87df82d",
+      "tags": [
+        "invitation",
+        "charity",
+        "grown-ups",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "halloween-pumpkins",
+      "name": "Halloween: Three pumpkins",
+      "revision": 1,
+      "description": "Children's party invitation.",
+      "file": "halloween-pumpkins.json",
+      "sha256": "9f754bd279baba1c5c44976b6254805179f8640fe0b7e269a3fce8edaa2b3ed2",
+      "tags": [
+        "invitation",
+        "personal",
+        "kids",
+        "lights",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "halloween-raven",
+      "name": "Halloween: Raven",
+      "revision": 1,
+      "description": "Film night or reading for adults.",
+      "file": "halloween-raven.json",
+      "sha256": "bc825b4ada20a2c29912bfb2ed0729147bda4d843be48da6ab5fd5cbc12d54f8",
+      "tags": [
+        "invitation",
+        "community",
+        "grown-ups",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "halloween-skull",
+      "name": "Halloween: Skull and roses",
+      "revision": 1,
+      "description": "House party for adults.",
+      "file": "halloween-skull.json",
+      "sha256": "d0b4b8ac2307ec2721045e713854d3f0f7fd7365fa7fd0e6ee93b8b9b8ddcaa6",
+      "tags": [
+        "invitation",
+        "personal",
+        "grown-ups",
+        "flowers",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "halloween-spider",
+      "name": "Halloween: Fuzzy spider",
+      "revision": 1,
+      "description": "Craft workshop.",
+      "file": "halloween-spider.json",
+      "sha256": "205afdb0de79b4c50f334b176c070d0d8e1e3e3c7916ffd878a8fac314d67828",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-ball-game",
+      "name": "Fourth of July: Ball game",
+      "revision": 1,
+      "description": "Community or company game.",
+      "file": "july-fourth-ball-game.json",
+      "sha256": "9c63ef25710e998e90ea1c0145e7d3317fbe83ec6087832515dad9bf9b6be947",
+      "tags": [
+        "invitation",
+        "team",
+        "community",
+        "objects",
+        "illustrated",
+        "playful",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "july-fourth-band",
+      "name": "Fourth of July: Marching band",
+      "revision": 1,
+      "description": "Parade programme.",
+      "file": "july-fourth-band.json",
+      "sha256": "01b863c7ef5e9b765073d3e4931efefb6084705bb4f9237b9c5c7dfa40d21ac3",
+      "tags": [
+        "invitation",
+        "guide",
+        "community",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-bunting",
+      "name": "Fourth of July: Bunting",
+      "revision": 1,
+      "description": "Holiday weekend sale.",
+      "file": "july-fourth-bunting.json",
+      "sha256": "3914208682a4325e0ddd74a1f602169bf60ed4ced50aef6553e665a4c4dd591b",
+      "tags": [
+        "offer",
+        "shop",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "july-fourth-cookout",
+      "name": "Fourth of July: Cookout",
+      "revision": 1,
+      "description": "Backyard party invitation.",
+      "file": "july-fourth-cookout.json",
+      "sha256": "4ec95678e6beb27c8c383692f3b52c2272eab0b1b3d16dccaa0d436c24d2de0e",
+      "tags": [
+        "invitation",
+        "personal",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-eagle",
+      "name": "Fourth of July: Eagle",
+      "revision": 1,
+      "description": "Formal greeting or veterans' thanks.",
+      "file": "july-fourth-eagle.json",
+      "sha256": "33e5ba1d10306b00c93845a2c25efe905b1f1aa456ac138e48e2368e45449d39",
+      "tags": [
+        "greeting",
+        "thank-you",
+        "business",
+        "community",
+        "animals",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-fireworks",
+      "name": "Fourth of July: Fireworks night",
+      "revision": 1,
+      "description": "Event invitation.",
+      "file": "july-fourth-fireworks.json",
+      "sha256": "293c1fdfba3ccd1eed2b61a794aa2324fa86afeb9b4d56afdb597e863c6f69ab",
+      "tags": [
+        "invitation",
+        "community",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-lake",
+      "name": "Fourth of July: Lake day",
+      "revision": 1,
+      "description": "Out of office or slow summer note.",
+      "file": "july-fourth-lake.json",
+      "sha256": "778351ccc926c684f9fefe5785f3ed4ba0dd81ee5635ad6f14cd5d730adfae1e",
+      "tags": [
+        "notice",
+        "personal",
+        "business",
+        "nature",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "july-fourth-liberty",
+      "name": "Fourth of July: Liberty",
+      "revision": 1,
+      "description": "City celebration.",
+      "file": "july-fourth-liberty.json",
+      "sha256": "b9519a53bb618e6f15fc7f4b1433b42397b8b125fa2971a5c6836e5da2b9d3e8",
+      "tags": [
+        "invitation",
+        "announcement",
+        "community",
+        "buildings",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-parade",
+      "name": "Fourth of July: Good dog",
+      "revision": 1,
+      "description": "Closed for the holiday.",
+      "file": "july-fourth-parade.json",
+      "sha256": "a1b8b8a3a457e692af98eceb9f60050ba23f903c3d46209ae6c835f115590ab1",
+      "tags": [
+        "notice",
+        "business",
+        "animals",
+        "illustrated",
+        "playful",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "july-fourth-pie",
+      "name": "Fourth of July: Star pie",
+      "revision": 1,
+      "description": "Potluck or bake sale.",
+      "file": "july-fourth-pie.json",
+      "sha256": "1c2794f9623b60bcc075efb54e310ddc59940948704760dfb26fa806451bfeb5",
+      "tags": [
+        "invitation",
+        "personal",
+        "community",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "july-fourth-pops",
+      "name": "Fourth of July: Ice pops",
+      "revision": 1,
+      "description": "Kids' event or ice cream shop.",
+      "file": "july-fourth-pops.json",
+      "sha256": "1fec7ea9716cf64d257d7b5930b45277a2e5833f8de88645aa888c1e750112f3",
+      "tags": [
+        "invitation",
+        "offer",
+        "restaurant",
+        "kids",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "july-fourth-road-trip",
+      "name": "Fourth of July: Road trip",
+      "revision": 1,
+      "description": "Travel or car hire.",
+      "file": "july-fourth-road-trip.json",
+      "sha256": "699e59210f58046d091946d1d1e438d42e86bab3e93d61d28e6abd937400b2b0",
+      "tags": [
+        "offer",
+        "business",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "mothers-day-breakfast",
+      "name": "Mother's Day: Breakfast tray",
+      "revision": 1,
+      "description": "Cafe or brunch booking.",
+      "file": "mothers-day-breakfast.json",
+      "sha256": "afc7dbc83bd7cd5e418f0456ab64e935ead10a207523d38ae1b36cf9861bd524",
+      "tags": [
+        "offer",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "mothers-day-card",
+      "name": "Mother's Day: Handmade card",
+      "revision": 1,
+      "description": "School or nursery event.",
+      "file": "mothers-day-card.json",
+      "sha256": "8d088992faae3e7ccedbda01799c4313adcd08e8ec18ffd52ccc51eee4f99a39",
+      "tags": [
+        "invitation",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "mothers-day-elephants",
+      "name": "Mother's Day: Elephants",
+      "revision": 1,
+      "description": "Zoo, museum or family day.",
+      "file": "mothers-day-elephants.json",
+      "sha256": "390cc672c7a4a55aadc7b0fd50480c4a1063fb207991a38a25eea00c140ce115",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "mothers-day-gift",
+      "name": "Mother's Day: Small luxuries",
+      "revision": 1,
+      "description": "Gift guide from a shop.",
+      "file": "mothers-day-gift.json",
+      "sha256": "908506863b9621ecdc8009309232a2e114778f3457d5899d70de438588850eaa",
+      "tags": [
+        "offer",
+        "guide",
+        "shop",
+        "gifts",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "mothers-day-peonies",
+      "name": "Mother's Day: Peonies",
+      "revision": 1,
+      "description": "Personal card.",
+      "file": "mothers-day-peonies.json",
+      "sha256": "ed0d8cc47044366f00197cb34e44f615ee3a4a6d162bdfd35440431d3b1354bd",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "mothers-day-teacup",
+      "name": "Mother's Day: Tea and letters",
+      "revision": 1,
+      "description": "For grandmothers, or a charity.",
+      "file": "mothers-day-teacup.json",
+      "sha256": "1dfd3c502148da17d26e565fd12f2547f50193ef947bea6fcc5062cb1baf4d9a",
+      "tags": [
+        "invitation",
+        "greeting",
+        "personal",
+        "charity",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "new-year-balloons",
+      "name": "New Year: Balloons",
+      "revision": 1,
+      "description": "Team party or staff thank you.",
+      "file": "new-year-balloons.json",
+      "sha256": "9978dede6086ee421c0d988b6d3da0255cf5eab82f057927b34597cc1aeb4db0",
+      "tags": [
+        "invitation",
+        "thank-you",
+        "team",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "new-year-cake",
+      "name": "New Year: Sparkler cake",
+      "revision": 1,
+      "description": "Anniversary or milestone.",
+      "file": "new-year-cake.json",
+      "sha256": "035e4681e74b81c2baa5169d1d410b564fa817f173be545aff6971bd1b1820fb",
+      "tags": [
+        "announcement",
+        "offer",
+        "business",
+        "shop",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "new-year-champagne",
+      "name": "New Year: Popped cork",
+      "revision": 1,
+      "description": "Restaurant or wine offer.",
+      "file": "new-year-champagne.json",
+      "sha256": "dbc71021b49d67779bcd988e4ce9af889706e3e56429f757721f6bbb6489ecc2",
+      "tags": [
+        "invitation",
+        "offer",
+        "restaurant",
+        "grown-ups",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "new-year-clock",
+      "name": "New Year: Alarm clock",
+      "revision": 1,
+      "description": "New year offer or launch.",
+      "file": "new-year-clock.json",
+      "sha256": "b96c3e729652bb780c177346be249f463df178b02458278d340e2c948245c7e1",
+      "tags": [
+        "announcement",
+        "offer",
+        "business",
+        "shop",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "new-year-disco",
+      "name": "New Year: Disco",
+      "revision": 1,
+      "description": "Party invitation.",
+      "file": "new-year-disco.json",
+      "sha256": "0b4a4b5f650923dd66fbc1d2c9ead0b4edaeb2062f13d5768caf1735354ee994",
+      "tags": [
+        "invitation",
+        "personal",
+        "grown-ups",
+        "lights",
+        "illustrated",
+        "playful",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "new-year-grapes",
+      "name": "New Year: Twelve grapes",
+      "revision": 1,
+      "description": "Dinner at home or food newsletter.",
+      "file": "new-year-grapes.json",
+      "sha256": "7d5910c616fd4d0864a32e5fc1900fa10cb93cb95de49504019faab6f992e168",
+      "tags": [
+        "newsletter",
+        "guide",
+        "personal",
+        "restaurant",
+        "food",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "new-year-midnight",
+      "name": "New Year: Midnight",
+      "revision": 1,
+      "description": "Greeting at the turn of the year.",
+      "file": "new-year-midnight.json",
+      "sha256": "3674b73166322a496f9c5433bc98a083eafadcbb627b5b2ee1f2e71b8d558fc3",
+      "tags": [
+        "greeting",
+        "personal",
+        "business",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "new-year-morning",
+      "name": "New Year: The morning after",
+      "revision": 1,
+      "description": "Opening hours or a quiet hello.",
+      "file": "new-year-morning.json",
+      "sha256": "3b369efd6a82b503fdcdb97312c023e72c5920d70b353588e8d7ade5613c381f",
+      "tags": [
+        "greeting",
+        "notice",
+        "business",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "new-year-notebook",
+      "name": "New Year: Blank page",
+      "revision": 1,
+      "description": "Course, coaching or planning.",
+      "file": "new-year-notebook.json",
+      "sha256": "762dfd47f8f1b17617dc9e9ee529dd43c441a7b501e1c1c5bd52b784a4207d08",
+      "tags": [
+        "offer",
+        "guide",
+        "business",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "new-year-party-hats",
+      "name": "New Year: Party hats",
+      "revision": 1,
+      "description": "Children's countdown at noon.",
+      "file": "new-year-party-hats.json",
+      "sha256": "8018158bff1a54a390dac876759e3640f76add2a28fd40b3b935568f39b52819",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "new-year-snowglobe",
+      "name": "New Year: Snow globe",
+      "revision": 1,
+      "description": "Year in review.",
+      "file": "new-year-snowglobe.json",
+      "sha256": "d9bb79570f318b42e18e6467c5eda759811ae4e596b323c918d7f6d8af0caf55",
+      "tags": [
+        "newsletter",
+        "business",
+        "nature",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "new-year-walk",
+      "name": "New Year: First walk",
+      "revision": 1,
+      "description": "Club or community walk.",
+      "file": "new-year-walk.json",
+      "sha256": "16d0dfdd70dac24bf7dde8f884626f650af5eec3f8638cb848a6f669434d241d",
+      "tags": [
+        "invitation",
+        "community",
+        "nature",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "nowruz-bonfire",
+      "name": "Nowruz: Last Tuesday",
+      "revision": 1,
+      "description": "Bonfire night or street party.",
+      "file": "nowruz-bonfire.json",
+      "sha256": "c1a4ce9c256c1c964f1b78b0c3069149d52782bb01a60007566163c53f469696",
+      "tags": [
+        "invitation",
+        "community",
+        "lights",
+        "illustrated",
+        "playful",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "nowruz-carpets",
+      "name": "Nowruz: Spring cleaning",
+      "revision": 1,
+      "description": "Home shop or cleaning service.",
+      "file": "nowruz-carpets.json",
+      "sha256": "3ab12418827af0353c23313d3aeaed3dcd370c8fe0db6b4e83e4efbdc4da3e66",
+      "tags": [
+        "offer",
+        "business",
+        "shop",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "nowruz-eggs",
+      "name": "Nowruz: Painted eggs",
+      "revision": 1,
+      "description": "Children's workshop.",
+      "file": "nowruz-eggs.json",
+      "sha256": "087fb31109e6d25657647c84b37183ccb35443b6ce3c202013d3f66a6519af71",
+      "tags": [
+        "invitation",
+        "community",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "nowruz-goldfish",
+      "name": "Nowruz: Goldfish",
+      "revision": 1,
+      "description": "Newsletter or company update.",
+      "file": "nowruz-goldfish.json",
+      "sha256": "f704d2af2c7ff8e1a1ef869da0f8ebfbdd068610e342ff68a69c4aa50dc0bacb",
+      "tags": [
+        "newsletter",
+        "business",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "nowruz-haft-sin",
+      "name": "Nowruz: Haft-sin table",
+      "revision": 1,
+      "description": "Greeting from a business.",
+      "file": "nowruz-haft-sin.json",
+      "sha256": "28608f6340f94904899589868e6408e3ea10c7a585cf345c86d7352264e1e465",
+      "tags": [
+        "greeting",
+        "business",
+        "food",
+        "nature",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "nowruz-hyacinth",
+      "name": "Nowruz: Hyacinths",
+      "revision": 1,
+      "description": "Flower shop or garden centre.",
+      "file": "nowruz-hyacinth.json",
+      "sha256": "78da95227b89d3b4ea6651b0cb59998874cbb500637d536cdc0113b65bf17de6",
+      "tags": [
+        "offer",
+        "shop",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "nowruz-picnic",
+      "name": "Nowruz: Thirteenth day",
+      "revision": 1,
+      "description": "Picnic or outdoor event.",
+      "file": "nowruz-picnic.json",
+      "sha256": "8adb2a2240ca288387ed3f83d331191c388c93f9e92a14b19a913e27e0c95e38",
+      "tags": [
+        "invitation",
+        "personal",
+        "community",
+        "food",
+        "nature",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "nowruz-plov",
+      "name": "Nowruz: Holiday plov",
+      "revision": 1,
+      "description": "Restaurant or catering.",
+      "file": "nowruz-plov.json",
+      "sha256": "78ef77f30feff16e9a310a58b302941b8325d734045ed5b3781a7373573ac6b0",
+      "tags": [
+        "offer",
+        "restaurant",
+        "food",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "nowruz-semeni",
+      "name": "Nowruz: Semeni",
+      "revision": 1,
+      "description": "Personal greeting to family.",
+      "file": "nowruz-semeni.json",
+      "sha256": "cafd10ecde7267abcb5f16410001a5087b157094ccb77c08c92f1d1e7f883119",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "nowruz-swallows",
+      "name": "Nowruz: Swallows",
+      "revision": 1,
+      "description": "Short wish or opening hours.",
+      "file": "nowruz-swallows.json",
+      "sha256": "4e4e156ddc05eab8876935820e74e38d5cde4f96df364d2e6e2f673858ab4a2b",
+      "tags": [
+        "greeting",
+        "notice",
+        "personal",
+        "business",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "nowruz-sweets",
+      "name": "Nowruz: Shekerbura and pakhlava",
+      "revision": 1,
+      "description": "Bakery or sweet shop.",
+      "file": "nowruz-sweets.json",
+      "sha256": "fafec1e68e440632f6cf35b40efd74771ab168b76a1e35ab93c6a5446572699f",
+      "tags": [
+        "offer",
+        "reminder",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "nowruz-tea",
+      "name": "Nowruz: Tea in pear glasses",
+      "revision": 1,
+      "description": "Invitation to visit.",
+      "file": "nowruz-tea.json",
+      "sha256": "4834b842009c1b2083f0629af6e78a157841a1ca9cb666b76072caaf241391fd",
+      "tags": [
+        "invitation",
+        "personal",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "real-estate-closing-day",
+      "name": "Real estate: Keys in hand",
+      "revision": 1,
+      "description": "Closing day congratulations.",
+      "file": "real-estate-closing-day.json",
+      "sha256": "109cc8ebce16878abaf1108368bfcbe8038b54d0daf57e1e0f526552999f77c4",
+      "tags": [
+        "congratulations",
+        "letter",
+        "business",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "real-estate-cold-outreach",
+      "name": "Real estate: Letter to a homeowner",
+      "revision": 1,
+      "description": "Cold outreach to a possible seller.",
+      "file": "real-estate-cold-outreach.json",
+      "sha256": "ba25f49fc3a085116ae2e38bdb60fd2d6812cfe1077440a8ef1617cbeacb1cea",
+      "tags": [
+        "letter",
+        "outreach",
+        "business",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "real-estate-follow-up",
+      "name": "Real estate: After the visit",
+      "revision": 1,
+      "description": "Follow-up after an open house.",
+      "file": "real-estate-follow-up.json",
+      "sha256": "0c2f39abd2e9d33b9bace68043609eaea23c55ec90fd317c41177c6e640ad0bd",
+      "tags": [
+        "letter",
+        "follow-up",
+        "business",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "real-estate-introduction",
+      "name": "Real estate: Meet your agent",
+      "revision": 1,
+      "description": "Agent introduction.",
+      "file": "real-estate-introduction.json",
+      "sha256": "423a668d9d13ed70aaab24a61d718ce47f110486fd05e12b74b1b3ce45061ddf",
+      "tags": [
+        "letter",
+        "outreach",
+        "business",
+        "drinks",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "real-estate-just-listed",
+      "name": "Real estate: Just listed",
+      "revision": 1,
+      "description": "New listing announcement.",
+      "file": "real-estate-just-listed.json",
+      "sha256": "7488d7795f102025f9af1b4d4610f12c05071fa2ea2217be7fbc09d7f7715209",
+      "tags": [
+        "announcement",
+        "offer",
+        "business",
+        "buildings",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "real-estate-just-sold",
+      "name": "Real estate: Just sold",
+      "revision": 1,
+      "description": "Sold announcement to neighbors.",
+      "file": "real-estate-just-sold.json",
+      "sha256": "aed8a2c592cf630391612e17a11d06f30c3a63f37f46bcfdd5710fd431b0a754",
+      "tags": [
+        "announcement",
+        "outreach",
+        "business",
+        "buildings",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "real-estate-market-update",
+      "name": "Real estate: Market update",
+      "revision": 1,
+      "description": "Monthly newsletter.",
+      "file": "real-estate-market-update.json",
+      "sha256": "f56bd2eaf4d1c767147239c4a49ab02244c9a2b7f58e3c396f210664df1eaeef",
+      "tags": [
+        "newsletter",
+        "business",
+        "buildings",
+        "illustrated",
+        "playful",
+        "light",
+        "purple"
+      ]
+    },
+    {
+      "id": "real-estate-new-price",
+      "name": "Real estate: New price",
+      "revision": 1,
+      "description": "Price change on a listing.",
+      "file": "real-estate-new-price.json",
+      "sha256": "00fb7de1eca58cb0aa53167353655668bd02824ddc7e12c628b87fa0662fdba6",
+      "tags": [
+        "announcement",
+        "offer",
+        "business",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "real-estate-open-house",
+      "name": "Real estate: Open house",
+      "revision": 1,
+      "description": "Open house invitation.",
+      "file": "real-estate-open-house.json",
+      "sha256": "dbf8da3c318828a1bda706e3d334951497c3da60008c2875280e9d15a35b0cc0",
+      "tags": [
+        "invitation",
+        "business",
+        "nature",
+        "buildings",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "real-estate-rental",
+      "name": "Real estate: For rent",
+      "revision": 1,
+      "description": "Rental listing.",
+      "file": "real-estate-rental.json",
+      "sha256": "06c01aaf0c864567cbdad83050cce8c25b36c75e58bd1fe48edf9bef6790c228",
+      "tags": [
+        "announcement",
+        "offer",
+        "business",
+        "buildings",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "real-estate-valuation",
+      "name": "Real estate: What is it worth?",
+      "revision": 1,
+      "description": "Home valuation offer.",
+      "file": "real-estate-valuation.json",
+      "sha256": "ea105d59d0ec23073d3b675d4bbab0cecce493f4cff1f4a0f5508ad2db2d7767",
+      "tags": [
+        "offer",
+        "outreach",
+        "business",
+        "buildings",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "real-estate-viewing",
+      "name": "Real estate: Viewing confirmed",
+      "revision": 1,
+      "description": "Appointment confirmation.",
+      "file": "real-estate-viewing.json",
+      "sha256": "1e8e087d55cfeb913db624ab2b531c1bcff7978a23c32add374e8899e2e7d0af",
+      "tags": [
+        "reminder",
+        "confirmation",
+        "business",
+        "nature",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "school-apple",
+      "name": "School: Apple for the teacher",
+      "revision": 1,
+      "description": "Thank a teacher.",
+      "file": "school-apple.json",
+      "sha256": "e9b610e54680ff09d91827f16a80959d3b7a510e4ea6a0abfb09f51ae2cb110a",
+      "tags": [
+        "thank-you",
+        "personal",
+        "school",
+        "food",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "school-art",
+      "name": "School: Paint pots",
+      "revision": 1,
+      "description": "Art show.",
+      "file": "school-art.json",
+      "sha256": "34228399f4093839641d23615d330ba0d8b26a25e71877686fb120d928f66f71",
+      "tags": [
+        "invitation",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "school-backpack",
+      "name": "School: Backpack",
+      "revision": 1,
+      "description": "First day back.",
+      "file": "school-backpack.json",
+      "sha256": "55ea2f22a5c1449f21a6ace90f5fc11b351aa41aa5a97085b014511918b291c8",
+      "tags": [
+        "reminder",
+        "notice",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "school-bake-sale",
+      "name": "School: Bake sale",
+      "revision": 1,
+      "description": "Fundraiser or bake sale.",
+      "file": "school-bake-sale.json",
+      "sha256": "f2778e651565fa4659711055200a62140ceb051c435b7837762252bd73f4464e",
+      "tags": [
+        "invitation",
+        "charity",
+        "school",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "school-bus",
+      "name": "School: Yellow bus",
+      "revision": 1,
+      "description": "Trip and permission slip.",
+      "file": "school-bus.json",
+      "sha256": "8c01b59d003bee8c48e4945caaa7a8f5789af2f0ecab476fe2310cee0f6a920b",
+      "tags": [
+        "reminder",
+        "notice",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "school-concert",
+      "name": "School: Spring concert",
+      "revision": 1,
+      "description": "Concert or music class.",
+      "file": "school-concert.json",
+      "sha256": "01c2a72c8931eb3e19c56de1905f3db14307b9a79cb717cbfe9137e8872a61aa",
+      "tags": [
+        "invitation",
+        "community",
+        "school",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "school-graduation",
+      "name": "School: Graduation cap",
+      "revision": 1,
+      "description": "Graduation ceremony.",
+      "file": "school-graduation.json",
+      "sha256": "515414b24aa433617379ece66eb13dbf8f434d2bf6d2c8793bf3783f6960e4ed",
+      "tags": [
+        "invitation",
+        "congratulations",
+        "school",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "school-parents-evening",
+      "name": "School: Small chair",
+      "revision": 1,
+      "description": "Parents' evening.",
+      "file": "school-parents-evening.json",
+      "sha256": "a6c76ddf857c9563e8074e07faa155a4514c467617cfc8c0d70a70a8b0a415de",
+      "tags": [
+        "invitation",
+        "reminder",
+        "school",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "school-science",
+      "name": "School: Science fair",
+      "revision": 1,
+      "description": "Science fair or open lab.",
+      "file": "school-science.json",
+      "sha256": "1edc3bb3fb70d5c7c02a1d7f0dd7c2bd21a53264adb92bef100e626774590bc4",
+      "tags": [
+        "invitation",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "school-sports",
+      "name": "School: Sports day",
+      "revision": 1,
+      "description": "Sports day.",
+      "file": "school-sports.json",
+      "sha256": "ba96a1c086c5aa76f13cd8bd3c208f16fa4f58b03ac1da968c1545e6a3f4caf5",
+      "tags": [
+        "invitation",
+        "reminder",
+        "school",
+        "kids",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "school-summer",
+      "name": "School: Last day",
+      "revision": 1,
+      "description": "End of the school year.",
+      "file": "school-summer.json",
+      "sha256": "7fdca3fbae71f9cdb5529d8d7fc0a6d96bcfa6cc3209fb82f156a1d0e473efb8",
+      "tags": [
+        "greeting",
+        "notice",
+        "school",
+        "kids",
+        "nature",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "school-theatre",
+      "name": "School: School play",
+      "revision": 1,
+      "description": "School play or drama club.",
+      "file": "school-theatre.json",
+      "sha256": "d39090e6b6bfc05590d8662e686d2f8fcfa823dce462bbae356e9f433e4fbfd9",
+      "tags": [
+        "invitation",
+        "community",
+        "school",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "thanksgiving-cornucopia",
+      "name": "Thanksgiving: Horn of plenty",
+      "revision": 1,
+      "description": "Thank you to customers.",
+      "file": "thanksgiving-cornucopia.json",
+      "sha256": "b30a7d4ac65db867b9492c0bcbde86e3b9cb93102b6eec889b006fdd8f0efae6",
+      "tags": [
+        "thank-you",
+        "business",
+        "food",
+        "illustrated",
+        "elegant",
+        "dark",
+        "brown"
+      ]
+    },
+    {
+      "id": "thanksgiving-food-box",
+      "name": "Thanksgiving: Food box",
+      "revision": 1,
+      "description": "Food drive or charity.",
+      "file": "thanksgiving-food-box.json",
+      "sha256": "035cdccb94d1e5aaf5e5f50e59d70c5ed6294cf9e5c87339fa1b40fe255e0230",
+      "tags": [
+        "invitation",
+        "announcement",
+        "charity",
+        "community",
+        "food",
+        "illustrated",
+        "playful",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "thanksgiving-pie",
+      "name": "Thanksgiving: Pumpkin pie",
+      "revision": 1,
+      "description": "Bakery pre-order.",
+      "file": "thanksgiving-pie.json",
+      "sha256": "41fe57ea64f115f77c020d8b5aee077421d1ec840e5168de4f129977ab76c98d",
+      "tags": [
+        "offer",
+        "reminder",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "thanksgiving-squirrel",
+      "name": "Thanksgiving: Squirrel",
+      "revision": 1,
+      "description": "Personal thank you note.",
+      "file": "thanksgiving-squirrel.json",
+      "sha256": "4c697623bb336d4bdf312c0d7250696a1aaca19fb010cc2020fb6c6e052b7642",
+      "tags": [
+        "thank-you",
+        "letter",
+        "personal",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "thanksgiving-turkey",
+      "name": "Thanksgiving: The turkey",
+      "revision": 1,
+      "description": "Dinner invitation.",
+      "file": "thanksgiving-turkey.json",
+      "sha256": "0151c87f98198924e4ef9bca754ff98bc68c2782aeaf06bf73f896ac5120d425",
+      "tags": [
+        "invitation",
+        "personal",
+        "food",
+        "illustrated",
+        "elegant",
+        "light",
+        "orange"
+      ]
+    },
+    {
+      "id": "thanksgiving-wreath",
+      "name": "Thanksgiving: Autumn wreath",
+      "revision": 1,
+      "description": "Office closing times.",
+      "file": "thanksgiving-wreath.json",
+      "sha256": "880bd73410880673134eb6fb4fb24627f5b781689a1f5d80f99e7564930969a9",
+      "tags": [
+        "notice",
+        "business",
+        "nature",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "valentine-balloons",
+      "name": "Valentine's Day: Heart balloons",
+      "revision": 1,
+      "description": "Sale for any shop.",
+      "file": "valentine-balloons.json",
+      "sha256": "0305e83d832dd033b6b4f1e8df4c8f22e8f6e04f60b48d264a01e138908be497",
+      "tags": [
+        "offer",
+        "shop",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "valentine-bouquet",
+      "name": "Valentine's Day: Bouquet",
+      "revision": 1,
+      "description": "Flower or gift shop offer.",
+      "file": "valentine-bouquet.json",
+      "sha256": "dafe895e3515bd47b88f2b03ac69b983a0ffa1a2f3adf1861ce61da5fbbab2f5",
+      "tags": [
+        "offer",
+        "shop",
+        "flowers",
+        "gifts",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "valentine-candlelit",
+      "name": "Valentine's Day: Candlelit",
+      "revision": 1,
+      "description": "Hotel or getaway.",
+      "file": "valentine-candlelit.json",
+      "sha256": "728261ff0c27b6fab966fb0be0a6e2fc81a3464a040b35ac0215303d09fba201",
+      "tags": [
+        "offer",
+        "business",
+        "grown-ups",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "valentine-cherries",
+      "name": "Valentine's Day: Cherries",
+      "revision": 1,
+      "description": "For friends, or a two-for-one.",
+      "file": "valentine-cherries.json",
+      "sha256": "39ef94b7809642235e173834c0150442b6010466663887c40e716049fe42ccdf",
+      "tags": [
+        "greeting",
+        "offer",
+        "personal",
+        "shop",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "valentine-chocolates",
+      "name": "Valentine's Day: Chocolate box",
+      "revision": 1,
+      "description": "Restaurant or dinner booking.",
+      "file": "valentine-chocolates.json",
+      "sha256": "5919fe80d7e7fc2ddf64f9a0327e744a91dffe73e932b5f65483c573a470a1a8",
+      "tags": [
+        "invitation",
+        "offer",
+        "restaurant",
+        "food",
+        "gifts",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "valentine-dachshund",
+      "name": "Valentine's Day: Puppy love",
+      "revision": 1,
+      "description": "Pet shop, vet or shelter.",
+      "file": "valentine-dachshund.json",
+      "sha256": "e34c12ce2a2d4c860a8a27e8794a1d9963dce3cb687573f85a7ff5d62eb9809b",
+      "tags": [
+        "announcement",
+        "offer",
+        "shop",
+        "charity",
+        "animals",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "valentine-letter",
+      "name": "Valentine's Day: Love letter",
+      "revision": 1,
+      "description": "Personal note.",
+      "file": "valentine-letter.json",
+      "sha256": "87706c71ffcc8d814147adf5508d959068ba1cdb5e378746fffcb4dd67f5bb0c",
+      "tags": [
+        "letter",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "red"
+      ]
+    },
+    {
+      "id": "valentine-lovebirds",
+      "name": "Valentine's Day: Lovebirds",
+      "revision": 1,
+      "description": "Anniversary or wedding date.",
+      "file": "valentine-lovebirds.json",
+      "sha256": "640ecbd7f06408a30b93105183e81732694db6c48072ec99ab6d67b725ddc79d",
+      "tags": [
+        "greeting",
+        "letter",
+        "personal",
+        "animals",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "valentine-macarons",
+      "name": "Valentine's Day: Macarons",
+      "revision": 1,
+      "description": "Bakery or cafe.",
+      "file": "valentine-macarons.json",
+      "sha256": "56f25aadd65148b58ed7457ad8cf28c00095794b7e8d727ca7ca0cd4cfb07e8e",
+      "tags": [
+        "offer",
+        "shop",
+        "restaurant",
+        "food",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "valentine-ring",
+      "name": "Valentine's Day: Ring box",
+      "revision": 1,
+      "description": "Jewellery or big question.",
+      "file": "valentine-ring.json",
+      "sha256": "25a870648c6fb7461b265f0fde0992d2b8e454b56613fcffb6b6b02d4d3117ba",
+      "tags": [
+        "offer",
+        "shop",
+        "gifts",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "valentine-strawberries",
+      "name": "Valentine's Day: Dipped strawberries",
+      "revision": 1,
+      "description": "Recipe or cooking class.",
+      "file": "valentine-strawberries.json",
+      "sha256": "107680975930bd2fc28f16cfad1e01a4af341b03efb9f4d2c1e9ccff7669926e",
+      "tags": [
+        "invitation",
+        "guide",
+        "personal",
+        "restaurant",
+        "food",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "valentine-teddy",
+      "name": "Valentine's Day: Teddy bear",
+      "revision": 1,
+      "description": "School or children's event.",
+      "file": "valentine-teddy.json",
+      "sha256": "38c1a930a72b735f007dbb1c838e14dbbc778be091335fb19921d603e9a7fdbd",
+      "tags": [
+        "invitation",
+        "school",
+        "kids",
+        "gifts",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "wedding-arch",
+      "name": "Wedding: Flower arch",
+      "revision": 1,
+      "description": "Wedding invitation.",
+      "file": "wedding-arch.json",
+      "sha256": "d06d9d17ca01d82a6ba67d5402f729b6c6d32a0ddb8d089c86e276e174361091",
+      "tags": [
+        "invitation",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "wedding-beach",
+      "name": "Wedding: By the sea",
+      "revision": 1,
+      "description": "Travel details for guests.",
+      "file": "wedding-beach.json",
+      "sha256": "9f6ffcaab4d05978fcc64c4ece95cfbb0660d0407093e38239115b7aa0533628",
+      "tags": [
+        "guide",
+        "notice",
+        "personal",
+        "nature",
+        "illustrated",
+        "playful",
+        "light",
+        "green"
+      ]
+    },
+    {
+      "id": "wedding-bouquet",
+      "name": "Wedding: Bridal bouquet",
+      "revision": 1,
+      "description": "Thank you card after the wedding.",
+      "file": "wedding-bouquet.json",
+      "sha256": "59976169196e4fb737c41d5137f086e7ca191411b33711e25090a9887a079dae",
+      "tags": [
+        "thank-you",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "white"
+      ]
+    },
+    {
+      "id": "wedding-boutonniere",
+      "name": "Wedding: Buttonhole",
+      "revision": 1,
+      "description": "Asking a best man or bridesmaid.",
+      "file": "wedding-boutonniere.json",
+      "sha256": "5a83e863b646e983f13cd520207a71cf7b88bb668062bcee02072db9aa2566a7",
+      "tags": [
+        "invitation",
+        "letter",
+        "personal",
+        "flowers",
+        "illustrated",
+        "elegant",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "wedding-cake",
+      "name": "Wedding: Three tiers",
+      "revision": 1,
+      "description": "Menu choice before the day.",
+      "file": "wedding-cake.json",
+      "sha256": "15c67d0748e7f3b088705de8b0696c7c7fa75ca1841e786cf37bbfe96930c345",
+      "tags": [
+        "reminder",
+        "personal",
+        "food",
+        "illustrated",
+        "elegant",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "wedding-car",
+      "name": "Wedding: Just married",
+      "revision": 1,
+      "description": "Wedding announcement.",
+      "file": "wedding-car.json",
+      "sha256": "71d14fdd5ea807c7d98c6c5222d84c7de5e4f5402dacefd3e5adabca99d0efb5",
+      "tags": [
+        "announcement",
+        "personal",
+        "flowers",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "blue"
+      ]
+    },
+    {
+      "id": "wedding-doves",
+      "name": "Wedding: Two doves",
+      "revision": 1,
+      "description": "Congratulations to the couple.",
+      "file": "wedding-doves.json",
+      "sha256": "85250626b5781b60e7a96f6be2af81ef6812a005885a4c31a4ba9b663e1ede1b",
+      "tags": [
+        "greeting",
+        "congratulations",
+        "personal",
+        "animals",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
+    },
+    {
+      "id": "wedding-envelope",
+      "name": "Wedding: Wax seal",
+      "revision": 1,
+      "description": "RSVP reminder.",
+      "file": "wedding-envelope.json",
+      "sha256": "ca18c9f9d23ef79c1b555bc7533b6fce3881f8aa1370a2250006dab7f7b3264b",
+      "tags": [
+        "reminder",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "light",
+        "yellow"
+      ]
+    },
+    {
+      "id": "wedding-lanterns",
+      "name": "Wedding: Lanterns",
+      "revision": 1,
+      "description": "Evening before, or rehearsal dinner.",
+      "file": "wedding-lanterns.json",
+      "sha256": "4cd162af9b6071784dd93f18f2059420c8c61cfc6cd9c173606195e131ed1289",
+      "tags": [
+        "invitation",
+        "personal",
+        "lights",
+        "illustrated",
+        "elegant",
+        "dark",
+        "purple"
+      ]
+    },
+    {
+      "id": "wedding-rings",
+      "name": "Wedding: Two rings",
+      "revision": 1,
+      "description": "Save the date.",
+      "file": "wedding-rings.json",
+      "sha256": "a839ecefb0b5579e0e5d2009a9bc35b9f7b70bec0871e007b97bcc94786120f1",
+      "tags": [
+        "announcement",
+        "reminder",
+        "personal",
+        "objects",
+        "illustrated",
+        "elegant",
+        "dark",
+        "green"
+      ]
+    },
+    {
+      "id": "wedding-shoes",
+      "name": "Wedding: Satin shoes",
+      "revision": 1,
+      "description": "Bridal shower or hen party.",
+      "file": "wedding-shoes.json",
+      "sha256": "c148f66405f4357f11e9e32ca1a316243fd7e2b902b45097afb2aa50a8aac1eb",
+      "tags": [
+        "invitation",
+        "personal",
+        "grown-ups",
+        "objects",
+        "illustrated",
+        "playful",
+        "light",
+        "pink"
+      ]
+    },
+    {
+      "id": "wedding-tower",
+      "name": "Wedding: Champagne tower",
+      "revision": 1,
+      "description": "Venue or planner open day.",
+      "file": "wedding-tower.json",
+      "sha256": "a9d8b49baf1095e088f6a22df3f61cac429694e3759bfa61cda07343dc32dec5",
+      "tags": [
+        "invitation",
+        "offer",
+        "business",
+        "drinks",
+        "illustrated",
+        "elegant",
+        "dark",
+        "blue"
+      ]
     }
   ]
 }

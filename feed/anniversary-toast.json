@@ -1,0 +1,66 @@
+{
+  "name": "Anniversary: A toast for two",
+  "description": "Restaurant or hotel offer.",
+  "version": 1,
+  "subject": "Your anniversary table is ready",
+  "theme": {
+    "accent": "#8d1c3a",
+    "text": "#4a1118",
+    "muted": "#7a3d42",
+    "bg": "#f6c9c4",
+    "canvas": "#f6c9c4",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-coupes-866.png",
+        "alt": "Two champagne glasses among rose petals",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Your anniversary table is ready",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Tell us the date and we will keep the corner table, chill two glasses and pretend not to notice if you hold hands. The first glass is on the house.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Choose your evening",
+        "href": "https://example.com/table",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-roses-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

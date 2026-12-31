@@ -1,0 +1,63 @@
+{
+  "name": "Wedding: Two doves",
+  "description": "Congratulations to the couple.",
+  "version": 1,
+  "subject": "Congratulations to you both",
+  "theme": {
+    "accent": "#b03a6a",
+    "text": "#ffffff",
+    "muted": "#cfcdee",
+    "bg": "#33306b",
+    "canvas": "#33306b",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-doves-440.png",
+        "alt": "Two white doves carrying a ribbon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Congratulations to you both",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "May the arguments be short, the holidays long and the dishwasher always loaded the way each of you believes is right.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "With love from the whole office",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-peonies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

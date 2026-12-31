@@ -1,0 +1,65 @@
+{
+  "name": "Chinese New Year: Plum blossom",
+  "description": "Personal greeting.",
+  "version": 1,
+  "subject": "Wishing you a bright new year",
+  "theme": {
+    "accent": "#a81f3d",
+    "text": "#123f36",
+    "muted": "#3a6a5f",
+    "bg": "#d5ebe3",
+    "canvas": "#d5ebe3",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-blossom-536.png",
+        "alt": "A branch of pink plum blossom",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Wishing you a bright new year",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "The plum tree always flowers before anyone is ready for spring, which is why we like it. May this year surprise you in the same way.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Come by during the holiday. There will be tangerines, and you will not be allowed to leave without some.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "signature",
+        "name": "The Lin family",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-tangerines-270.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

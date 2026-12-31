@@ -1,0 +1,73 @@
+{
+  "name": "Anniversary: Rosette",
+  "description": "Work anniversary of a colleague.",
+  "version": 1,
+  "subject": "Hana has been here ten years",
+  "theme": {
+    "accent": "#1f4fa3",
+    "text": "#36230a",
+    "muted": "#604417",
+    "bg": "#ffcf5c",
+    "canvas": "#ffcf5c",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Hana has been here ten years",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-rosette-300.png",
+        "alt": "A blue satin prize rosette",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Drinks in the canteen, Thursday at 4 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "She has outlasted three coffee machines, two logos and the open plan experiment. She also taught half of us our jobs. Come and say so out loud.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Add a line to her card",
+        "href": "https://example.com/card",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-streamers-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

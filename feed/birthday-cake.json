@@ -1,0 +1,63 @@
+{
+  "name": "Birthday: Drip cake",
+  "description": "Birthday wish to a friend.",
+  "version": 1,
+  "subject": "Happy birthday",
+  "theme": {
+    "accent": "#b0184f",
+    "text": "#4a1024",
+    "muted": "#7d3f54",
+    "bg": "#ffd9e4",
+    "canvas": "#ffd9e4",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-confetti-cake-866.png",
+        "alt": "A chocolate drip cake with lit candles",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Happy birthday, you",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Another year of being right about restaurants and wrong about shortcuts. Eat the first slice, keep the corner with the most icing, and answer no emails today. This one does not count.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "With love from the whole table",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-candles-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

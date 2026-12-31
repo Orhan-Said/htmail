@@ -1,0 +1,73 @@
+{
+  "name": "School: Science fair",
+  "description": "Science fair or open lab.",
+  "version": 1,
+  "subject": "Something will fizz",
+  "theme": {
+    "accent": "#7b2c93",
+    "text": "#0b3a30",
+    "muted": "#355f55",
+    "bg": "#bdeedd",
+    "canvas": "#bdeedd",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-science-430.png",
+        "alt": "Glass flasks with bubbling coloured liquids",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Something will fizz",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Thursday 18 March, 3 to 6 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Forty projects by people aged seven to twelve. Vote for the best question, not the biggest bang. Goggles at the door, towels by the sink.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Enter a project",
+        "href": "https://example.com/fair",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-planes-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

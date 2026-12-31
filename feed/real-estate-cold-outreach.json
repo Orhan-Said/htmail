@@ -1,0 +1,83 @@
+{
+  "name": "Real estate: Letter to a homeowner",
+  "description": "Cold outreach to a possible seller.",
+  "version": 1,
+  "subject": "A question about your house on Mill Lane",
+  "theme": {
+    "accent": "#8f2d12",
+    "text": "#3d1509",
+    "muted": "#6b3423",
+    "bg": "#f8cfc0",
+    "canvas": "#f8cfc0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-mailbox-280.png",
+        "alt": "A mailbox on a post with a letter sticking out",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Have you ever thought about selling?",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We have not met. I sell homes on your side of town, and yours is one I would be glad to look after.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "If the answer is no, that is fine, and you can stop reading here. If it is maybe, I will come by, tell you what I think it is worth and show you how I got there. It costs nothing and you owe me nothing.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Pick a time to talk",
+        "href": "https://example.com/call",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Nora Lindqvist",
+        "title": "Agent, licence 0123456",
+        "company": "Alder and Pine Realty"
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-houses-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f9",
+        "type": "smallprint",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. This is the only letter I will send unless you answer. [Do not write to me again](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

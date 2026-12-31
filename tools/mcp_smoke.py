@@ -4,7 +4,7 @@
 
 Speaks to the server the way an MCP host does: a subprocess on stdin and
 stdout, over both protocol generations. Checks that every tool is listed,
-the ten built-in presets load, and a preview renders. Sends nothing.
+the nineteen built-in presets load, and a preview renders. Sends nothing.
 Exits non-zero, saying what was wrong, on any failure.
 """
 import json
@@ -33,9 +33,9 @@ async def check(command: str, mode: str) -> None:
         presets = _json(await client.call_tool("list_presets", {}),
                         "list_presets")["presets"]
         builtin = [p for p in presets if p["source"] == "builtin"]
-        if len(builtin) != 10:
+        if len(builtin) != 19:
             raise SystemExit(f"[{mode}] {len(builtin)} built-in presets, "
-                             "expected 10")
+                             "expected 19")
         document = _json(await client.call_tool(
             "get_preset", {"preset_id": "builtin:newsletter"}),
             "get_preset")["document"]

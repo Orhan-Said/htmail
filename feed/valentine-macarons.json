@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Macarons",
+  "description": "Bakery or cafe.",
+  "version": 1,
+  "subject": "Heart-shaped, for one week only",
+  "theme": {
+    "accent": "#b0245a",
+    "text": "#17402f",
+    "muted": "#446b5a",
+    "bg": "#d5f0e2",
+    "canvas": "#d5f0e2",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Heart-shaped, for one week",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-macarons-400.png",
+        "alt": "A stack of heart-shaped macarons",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Raspberry, rose and salted vanilla, in a box of six. We bake until noon and stop when they run out, which last year was about eleven.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Reserve a box",
+        "href": "https://example.com/macarons",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-candy-hearts-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Real estate: Just listed",
+  "description": "New listing announcement.",
+  "version": 1,
+  "subject": "New on the market: 14 Alder Street",
+  "theme": {
+    "accent": "#9c2f12",
+    "text": "#0b2c42",
+    "muted": "#2f5169",
+    "bg": "#bfe3f7",
+    "canvas": "#bfe3f7",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-house-480.png",
+        "alt": "A blue wooden house with a white porch and a small garden",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "New today: 14 Alder Street",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "$485,000",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "3 bedrooms and 2 bathrooms",
+          "1,640 square feet on two floors",
+          "New roof in 2024",
+          "Nine minutes on foot to the station"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See all the photos",
+        "href": "https://example.com/14-alder-street",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-hedge-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

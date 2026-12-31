@@ -1,0 +1,73 @@
+{
+  "name": "Anniversary: Wood, five years",
+  "description": "Fifth wedding anniversary party.",
+  "version": 1,
+  "subject": "Five years, and the table we built still stands",
+  "theme": {
+    "accent": "#8b3f14",
+    "text": "#2b3713",
+    "muted": "#55633a",
+    "bg": "#dfe8c8",
+    "canvas": "#dfe8c8",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-wood-360.png",
+        "alt": "A heart carved from a slice of a tree",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Five years, and the table still stands",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 6 June, lunch in the garden",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We built that table in our first month of marriage and nearly did not make it to the second. Come and eat at it. It wobbles, we do not.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "We will come",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-eucalyptus-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Bringing children? [Tell us how many](https://example.com/kids) and we will find small chairs.",
+        "align": "center"
+      }
+    ]
+  }
+}

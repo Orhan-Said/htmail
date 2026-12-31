@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Heart balloons",
+  "description": "Sale for any shop.",
+  "version": 1,
+  "subject": "14% off for the 14th",
+  "theme": {
+    "accent": "#c2143a",
+    "text": "#3d0a18",
+    "muted": "#75404e",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-balloons-370.png",
+        "alt": "Red, pink and white heart balloons",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "14% off for the 14th",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "For partners, parents, neighbours and yourself. The discount is already in the price until midnight on Sunday 14 February.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Find a gift",
+        "href": "https://example.com/gifts",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-ribbon-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

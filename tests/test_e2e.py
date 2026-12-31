@@ -79,10 +79,10 @@ def test_loads_with_a_preset_and_a_rendered_preview(page):
     assert page.errors == []
 
 
-def test_all_ten_builtins_are_listed(page):
+def test_all_nineteen_builtins_are_listed(page):
     count = page.evaluate(
         "htmail.presets.filter(p => p.source === 'builtin').length")
-    assert count == 10
+    assert count == 19
 
 
 def test_switching_preset_changes_the_preview(page):

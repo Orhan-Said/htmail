@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: The house on the hill",
+  "description": "Haunted tour or escape room.",
+  "version": 1,
+  "subject": "You have sixty minutes to leave",
+  "theme": {
+    "accent": "#b5480f",
+    "text": "#ffffff",
+    "muted": "#c3cde6",
+    "bg": "#1a2a4f",
+    "canvas": "#1a2a4f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-bats-manor-936.png",
+        "alt": "A crooked haunted house with lit windows and bats",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "You have sixty minutes to leave",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Every night, 22 to 31 October",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Four rooms, eleven locks and a butler who was not on the payroll. Groups of two to six. It is frightening on purpose, so nobody under sixteen.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book your hour",
+        "href": "https://example.com/book",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkin-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

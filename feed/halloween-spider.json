@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Fuzzy spider",
+  "description": "Craft workshop.",
+  "version": 1,
+  "subject": "Eight legs, one afternoon",
+  "theme": {
+    "accent": "#8a2c78",
+    "text": "#0f3440",
+    "muted": "#365d69",
+    "bg": "#b8e4ec",
+    "canvas": "#b8e4ec",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-spider-380.png",
+        "alt": "A fluffy toy spider with big eyes",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Eight legs, one afternoon",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 24 October, 2 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Pipe cleaners, pom-poms and googly eyes. Every child goes home with a spider and a web for the window. Glue is ours, sleeves are yours.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a spot",
+        "href": "https://example.com/workshop",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-bats-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

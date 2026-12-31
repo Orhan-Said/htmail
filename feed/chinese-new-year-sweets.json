@@ -1,0 +1,66 @@
+{
+  "name": "Chinese New Year: Sweet tray",
+  "description": "Gift boxes or hampers.",
+  "version": 1,
+  "subject": "Something sweet for every door",
+  "theme": {
+    "accent": "#0f4a3c",
+    "text": "#ffffff",
+    "muted": "#f6cdc8",
+    "bg": "#8c1120",
+    "canvas": "#8c1120",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Something sweet for every door",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-sweets-430.png",
+        "alt": "A red lacquer tray of candied fruit",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Eight compartments, eight kinds of luck. Our new year trays are packed by hand and arrive ready to put on the table. Order by Monday 1 February.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Order a tray",
+        "href": "https://example.com/trays",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-gold-envelopes-330.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

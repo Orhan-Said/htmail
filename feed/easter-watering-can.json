@@ -1,0 +1,66 @@
+{
+  "name": "Easter: Watering can",
+  "description": "Garden centre or plant shop.",
+  "version": 1,
+  "subject": "The ground is finally warm enough",
+  "theme": {
+    "accent": "#7a1a4c",
+    "text": "#4a0f2c",
+    "muted": "#7a3f5a",
+    "bg": "#f7c1d5",
+    "canvas": "#f7c1d5",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "The ground is warm enough",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-watering-can-420.png",
+        "alt": "A watering can full of spring flowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Plant now and you will have colour by May. This week every tray of six is priced as five, and we will tell you honestly which ones survive a shady balcony.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Pick your plants",
+        "href": "https://example.com/plants",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-tulips-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

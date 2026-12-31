@@ -1,0 +1,73 @@
+{
+  "name": "Nowruz: Shekerbura and pakhlava",
+  "description": "Bakery or sweet shop.",
+  "version": 1,
+  "subject": "Order your holiday tray by 17 March",
+  "theme": {
+    "accent": "#8a1f2b",
+    "text": "#43230a",
+    "muted": "#6b430f",
+    "bg": "#f7c548",
+    "canvas": "#f7c548",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Your holiday tray, already pinched",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-sweets-470.png",
+        "alt": "A copper tray of shekerbura and pakhlava",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Order by Wednesday 17 March",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Shekerbura, pakhlava and goghal, made by people who have opinions about cardamom. Trays for six, twelve or a whole staircase of neighbours.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Order a tray",
+        "href": "https://example.com/trays",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-nuts-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -4,6 +4,56 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Added
+
+- 174 illustrated presets in 16 groups: Christmas, New Year, Chinese New
+  Year, Valentine's Day, Nowruz, Easter, Mother's Day, Fourth of July,
+  Halloween, Thanksgiving, birthdays, weddings, anniversaries, new babies,
+  school and real estate. Nine of them ship with the app, and the rest are in
+  Get more.
+- A search box over the preset list and in Get more. It looks in names,
+  occasions, descriptions and tags, and does not mind capitals or accents:
+  "sekerbura" finds "Şəkərbura".
+- Tags on presets, such as Invitation, Kids, Flowers or Dark, and filters
+  made of them. Each choice shows how many presets it would leave.
+- Favorites. The star beside a preset keeps it in a section at the top of the
+  list, and works in Get more before the preset is downloaded.
+- Tags of your own, on any preset in the list, to search and filter by.
+- `list_presets` in `htmail-mcp` returns each preset's tags and whether it is
+  a favorite, and can search, filter by tag and list only favorites. Called
+  with nothing, it still lists every preset.
+- `feed/tags.toml` gives the presets of a feed their tags. `build_feed.py`
+  checks it and writes them into the manifest, so preset files stay readable
+  by htmail 0.1.0.
+- Presets from the feed are grouped by occasion, in Get more and in the
+  preset list. The occasion is the part of the name before the colon, so
+  "Christmas: Garland" is listed as Garland under Christmas.
+- A tick box on each group in Get more selects or clears all of it, and the
+  install button says how many presets are selected.
+- `tools/publish_feed.py --art` publishes the pictures presets use, and
+  previews show them. A picture that is missing, broken or different from the
+  one already published under its name is refused.
+
+### Changed
+
+- New presets start unticked in Get more. Updates still start ticked.
+- Get more, and the presets you downloaded, are listed by name.
+- Checking for presets again keeps what you ticked in Get more.
+- The notice about new presets counts only those you have not seen in Get
+  more yet. Updates are always counted.
+- A long preset list scrolls on its own, with Save and Get more always in
+  view, instead of squeezing the Elements list.
+
+### Fixed
+
+- A preset can be deleted from the keyboard. Delete was not a button, so it
+  could only be clicked. When deleting fails, the app now says so.
+- A name over 200 characters or a description over 1,000 in a feed is cut, so
+  a hostile feed cannot fill the page with one.
+- Switching off the automatic check for presets holds when a check is running
+  at that moment or another htmail window is open.
+- Get more offers a downloaded preset again as soon as you delete it.
+
 ## [0.1.0] - 2026-12-31
 
 The first public release.

@@ -72,9 +72,9 @@ class TestRender:
 
 
 class TestPresets:
-    def test_listing_includes_the_ten_builtins(self, client):
+    def test_listing_includes_the_nineteen_builtins(self, client):
         entries = client.get("/api/presets", headers=headers()).get_json()["presets"]
-        assert len([e for e in entries if e["source"] == "builtin"]) == 10
+        assert len([e for e in entries if e["source"] == "builtin"]) == 19
 
     def test_loading_a_builtin(self, client):
         r = client.get("/api/presets/builtin:newsletter", headers=headers())

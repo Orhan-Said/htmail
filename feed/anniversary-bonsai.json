@@ -1,0 +1,72 @@
+{
+  "name": "Anniversary: Twenty rings",
+  "description": "Company anniversary.",
+  "version": 1,
+  "subject": "Twenty years, grown slowly",
+  "theme": {
+    "accent": "#8c3a12",
+    "text": "#143522",
+    "muted": "#3f6250",
+    "bg": "#cfe5d4",
+    "canvas": "#cfe5d4",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-bonsai-420.png",
+        "alt": "A bonsai tree in a shallow clay pot",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Twenty years, grown slowly",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We started in 2007 with one desk, one client and a plant nobody expected to live. All three are still with us.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Thank you for the work, the patience and the honest feedback. We have written down what we learned, including the parts we would rather forget.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Read our twenty lessons",
+        "href": "https://example.com/twenty",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-clover-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

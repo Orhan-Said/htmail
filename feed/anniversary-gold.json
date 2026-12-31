@@ -1,0 +1,73 @@
+{
+  "name": "Anniversary: Gold, 50 years",
+  "description": "Golden wedding celebration.",
+  "version": 1,
+  "subject": "Fifty years together, one afternoon to celebrate",
+  "theme": {
+    "accent": "#94601a",
+    "text": "#ffffff",
+    "muted": "#efc8c8",
+    "bg": "#5a1020",
+    "canvas": "#5a1020",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-gold-380.png",
+        "alt": "A wreath of golden laurel leaves",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Fifty years, one afternoon",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 2 October, 3 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Grandma and Grandpa met on a bus that was going the wrong way. Fifty years later they are still not in a hurry to get off. Come for coffee, cake and the full version of the story.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Tell us you are coming",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "No presents, please. Reply with a memory instead.",
+        "align": "center"
+      }
+    ]
+  }
+}

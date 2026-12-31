@@ -1,0 +1,73 @@
+{
+  "name": "Easter: Basket",
+  "description": "Brunch invitation.",
+  "version": 1,
+  "subject": "Easter brunch at ours",
+  "theme": {
+    "accent": "#a82a63",
+    "text": "#113b50",
+    "muted": "#3a6579",
+    "bg": "#b9e0f2",
+    "canvas": "#b9e0f2",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Easter brunch at ours",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-basket-bee-clover-846.png",
+        "alt": "A basket of painted eggs with a ribbon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 28 March, 11 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Eggs three ways, hot cross buns, and coffee for whoever hid the eggs at six in the morning.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "We are coming",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-butterflies-380.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Need directions? [Here is the map](https://example.com/map).",
+        "align": "center"
+      }
+    ]
+  }
+}

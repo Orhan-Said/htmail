@@ -1,0 +1,66 @@
+{
+  "name": "New baby: Mobile",
+  "description": "Baby shop or gift list.",
+  "version": 1,
+  "subject": "What new parents really use",
+  "theme": {
+    "accent": "#b04a2a",
+    "text": "#ffffff",
+    "muted": "#c8d6ec",
+    "bg": "#24406b",
+    "canvas": "#24406b",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-mobile-380.png",
+        "alt": "A cot mobile with felt stars, a moon and clouds",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "What new parents really use",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We asked three hundred of them. The answers were muslins, a dim lamp, snacks you can eat with one hand and exactly one toy.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See the short list",
+        "href": "https://example.com/list",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

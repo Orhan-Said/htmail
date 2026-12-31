@@ -1,0 +1,81 @@
+{
+  "name": "Nowruz: Haft-sin table",
+  "description": "Greeting from a business.",
+  "revision": 1,
+  "tags": [
+    "greeting",
+    "business",
+    "food",
+    "nature",
+    "illustrated",
+    "elegant",
+    "dark",
+    "blue"
+  ],
+  "version": 1,
+  "subject": "Happy Nowruz",
+  "theme": {
+    "accent": "#b3322c",
+    "text": "#ffffff",
+    "muted": "#bfdcdb",
+    "bg": "#0f4a4f",
+    "canvas": "#0f4a4f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-haftsin-seven-536.png",
+        "alt": "A haft-sin table with sprouts, garlic, apples, a mirror and candles",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Happy Nowruz",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Seven things on the table, everybody we like around it. Thank you for the year that is ending. May the new one be green, sweet and generous to you.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We are closed from 20 to 24 March.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-wheat-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

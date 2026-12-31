@@ -1,0 +1,63 @@
+{
+  "name": "School: Apple for the teacher",
+  "description": "Thank a teacher.",
+  "version": 1,
+  "subject": "Thank you, Mr Okafor",
+  "theme": {
+    "accent": "#a3202b",
+    "text": "#17381b",
+    "muted": "#436248",
+    "bg": "#d3ecd0",
+    "canvas": "#d3ecd0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-apple-340.png",
+        "alt": "A red apple on a stack of books",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thank you, Mr Okafor",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You explained fractions four times without sighing. You noticed when somebody was quiet. You laughed at the volcano, even after the ceiling.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "From everyone in 5B, and their parents",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-pencils-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

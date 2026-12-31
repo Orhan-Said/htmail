@@ -1,0 +1,73 @@
+{
+  "name": "Easter: White lilies",
+  "description": "Church service or formal greeting.",
+  "version": 1,
+  "subject": "Easter services at St Mark's",
+  "theme": {
+    "accent": "#b0306a",
+    "text": "#ffffff",
+    "muted": "#d5cff0",
+    "bg": "#45378a",
+    "canvas": "#45378a",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-lilies-380.png",
+        "alt": "White Easter lilies in bloom",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "You are welcome at Easter",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 28 March, 8 am and 10:30 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The early service is quiet and by candlelight. The later one has the choir, the children and a very long breakfast.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See all the times",
+        "href": "https://example.com/times",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-pansies-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you need a lift, and somebody will call you.",
+        "align": "center"
+      }
+    ]
+  }
+}

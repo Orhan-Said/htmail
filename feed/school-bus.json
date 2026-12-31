@@ -1,0 +1,81 @@
+{
+  "name": "School: Yellow bus",
+  "description": "Trip and permission slip.",
+  "version": 1,
+  "subject": "Museum trip: we need your yes",
+  "theme": {
+    "accent": "#a13d0c",
+    "text": "#12304f",
+    "muted": "#40607f",
+    "bg": "#cfe6fb",
+    "canvas": "#cfe6fb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-bus-450.png",
+        "alt": "A yellow toy school bus",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "We need your yes",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Museum trip, Tuesday 20 April",
+        "level": 2,
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The bus leaves at nine and is back by three.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "list",
+        "items": [
+          "Packed lunch, no nuts",
+          "A coat, whatever the forecast says",
+          "No phones, the dinosaurs do not have them either"
+        ]
+      },
+      {
+        "id": "b6",
+        "type": "button",
+        "label": "Sign the slip",
+        "href": "https://example.com/permission",
+        "align": "center"
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-pencils-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

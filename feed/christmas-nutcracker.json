@@ -1,0 +1,73 @@
+{
+  "name": "Christmas: Nutcracker",
+  "description": "Show or concert tickets.",
+  "version": 1,
+  "subject": "The Nutcracker, 10 to 23 December",
+  "theme": {
+    "accent": "#b3202a",
+    "text": "#ffffff",
+    "muted": "#c9d2f0",
+    "bg": "#1b2f70",
+    "canvas": "#1b2f70",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-stars-nutcracker-866.png",
+        "alt": "Three painted wooden nutcrackers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The Nutcracker is back",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "10 to 23 December, evenings at 7",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Forty dancers, a live orchestra and one very large mouse. Matinees on both Saturdays for anyone with an early bedtime.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Choose your seats",
+        "href": "https://example.com/tickets",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-toys-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

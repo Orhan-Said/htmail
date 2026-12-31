@@ -1,0 +1,73 @@
+{
+  "name": "Christmas: Hot cocoa",
+  "description": "Movie night invitation.",
+  "version": 1,
+  "subject": "Cocoa and a film on Friday",
+  "theme": {
+    "accent": "#8c1f1f",
+    "text": "#431a0c",
+    "muted": "#74402c",
+    "bg": "#f6c8ad",
+    "canvas": "#f6c8ad",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Cocoa and a film",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-cocoa-430.png",
+        "alt": "A red mug of cocoa piled with marshmallows",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 17 December, 7 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "You vote on the film, we handle the marshmallows. Pyjamas are not required but they are respected.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Vote for a film",
+        "href": "https://example.com/vote",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-candy-canes-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Bringing the kids? [Tell us](https://example.com/kids) and we will start with a short one.",
+        "align": "center"
+      }
+    ]
+  }
+}

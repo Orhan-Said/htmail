@@ -1,0 +1,66 @@
+{
+  "name": "New Year: Sparkler cake",
+  "description": "Anniversary or milestone.",
+  "version": 1,
+  "subject": "We are ten years old today",
+  "theme": {
+    "accent": "#a81f62",
+    "text": "#0f3b36",
+    "muted": "#3a645e",
+    "bg": "#c3e6de",
+    "canvas": "#c3e6de",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-cake-290.png",
+        "alt": "A white cake with three lit sparklers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "We are ten years old today",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "On 1 January ten years ago we sold our first order to somebody who was not a relative. To say thank you, delivery is free for everyone this week.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Celebrate with us",
+        "href": "https://example.com/ten",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-streamers-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

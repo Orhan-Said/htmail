@@ -1,0 +1,73 @@
+{
+  "name": "School: Graduation cap",
+  "description": "Graduation ceremony.",
+  "version": 1,
+  "subject": "You are invited to graduation",
+  "theme": {
+    "accent": "#a8481a",
+    "text": "#ffffff",
+    "muted": "#c3cfea",
+    "bg": "#1b2f5e",
+    "canvas": "#1b2f5e",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-cap-420.png",
+        "alt": "A graduation cap with a rolled diploma",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "They made it, and so did you",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 11 June, 4 pm, main hall",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Two hundred names, one handshake each, and a reception on the lawn. Families may bring four guests. Please hold the air horns until the last name.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Reserve your seats",
+        "href": "https://example.com/graduation",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if somebody in your family needs step-free seating.",
+        "align": "center"
+      }
+    ]
+  }
+}

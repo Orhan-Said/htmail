@@ -1,0 +1,70 @@
+{
+  "name": "New baby: Bunny and blanket",
+  "description": "Thank you for the gift.",
+  "version": 1,
+  "subject": "Thank you for the bunny",
+  "theme": {
+    "accent": "#93316f",
+    "text": "#2f1f55",
+    "muted": "#5d4c84",
+    "bg": "#e5dbf7",
+    "canvas": "#e5dbf7",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-bunny-360.png",
+        "alt": "A plush bunny on a folded blanket",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thank you for the bunny",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear Aunt Jo,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "It has been chewed, dragged, washed twice and slept on. That is the highest honour in this house. Thank you for thinking of us, and for the lasagne, which the grown-ups got to first.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "signature",
+        "name": "Imani, Ben and the baby",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-blocks-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

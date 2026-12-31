@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Masquerade",
+  "description": "Formal party or charity ball.",
+  "version": 1,
+  "subject": "Come as somebody else",
+  "theme": {
+    "accent": "#8a5a14",
+    "text": "#ffffff",
+    "muted": "#f0c5c5",
+    "bg": "#6b0f1f",
+    "canvas": "#6b0f1f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-mask-440.png",
+        "alt": "A black and gold masquerade mask with feathers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Come as somebody else",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 29 October, 8 pm, the old theatre",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Black tie and a mask. At midnight they come off, and you find out who you have been telling your secrets to. All ticket money goes to the night shelter.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Buy a ticket",
+        "href": "https://example.com/tickets",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: Turntable",
+  "description": "Grown-up party, 40th or 50th.",
+  "version": 1,
+  "subject": "Forty, and still knows all the words",
+  "theme": {
+    "accent": "#4a1230",
+    "text": "#2a0d02",
+    "muted": "#2f1005",
+    "bg": "#e8622c",
+    "canvas": "#e8622c",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-record-430.png",
+        "alt": "A turntable playing a vinyl record",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Forty, and still knows the words",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 8 October, from 8 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "One room, one turntable and a box of records from the year I was born. Bring one you would defend in an argument. No speeches, one toast.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Put me on the list",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Presents are not needed. Dancing is.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -83,8 +83,8 @@ fi
 count="$(curl -sf -H "X-HTMail-Token: $token" "$base/api/presets" \
   | "$venv/bin/python" -c 'import json, sys
 print(len(json.load(sys.stdin)["presets"]))')"
-if [ "$count" != "10" ]; then
-  echo "expected 10 built-in presets, got $count" >&2
+if [ "$count" != "19" ]; then
+  echo "expected 19 built-in presets, got $count" >&2
   exit 1
 fi
 

@@ -1,0 +1,63 @@
+{
+  "name": "Mother's Day: Peonies",
+  "description": "Personal card.",
+  "version": 1,
+  "subject": "For everything I did not say",
+  "theme": {
+    "accent": "#97204f",
+    "text": "#4b1228",
+    "muted": "#7a3d53",
+    "bg": "#f9cfd9",
+    "canvas": "#f9cfd9",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-peonies-360.png",
+        "alt": "Pink peonies in a glass vase",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "For everything I did not say",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You drove me to every practice and never told me how bad I was. You kept the drawings. You still ask if I have eaten.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "I have, Mum. Thank you. Happy Mother's Day.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-butterflies-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

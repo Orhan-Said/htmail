@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Bouquet",
+  "description": "Flower or gift shop offer.",
+  "version": 1,
+  "subject": "Order flowers by 12 February",
+  "theme": {
+    "accent": "#a8123a",
+    "text": "#4d0c22",
+    "muted": "#84394f",
+    "bg": "#fcd5da",
+    "canvas": "#fcd5da",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-bouquet-986.png",
+        "alt": "A loose bouquet of roses and ranunculus",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Say it with something that opens",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Our Valentine's bouquets are cut the same morning they are delivered. Order by Friday 12 February and pick the hour they arrive.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Send flowers",
+        "href": "https://example.com/flowers",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

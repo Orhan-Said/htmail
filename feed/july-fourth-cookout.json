@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Cookout",
+  "description": "Backyard party invitation.",
+  "version": 1,
+  "subject": "Cookout on the Fourth, our backyard",
+  "theme": {
+    "accent": "#b5172b",
+    "text": "#13294f",
+    "muted": "#435c86",
+    "bg": "#d3e8f8",
+    "canvas": "#d3e8f8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "The grill is on at noon",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-cookout-bunting-966.png",
+        "alt": "A cheeseburger, corn and watermelon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 4 July, our backyard",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Burgers, corn and more watermelon than is reasonable. Bring a chair, a side dish or just yourself.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Save me a burger",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-watermelon-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Vegetarian? [Tell us](https://example.com/food) and there will be a second grill.",
+        "align": "center"
+      }
+    ]
+  }
+}

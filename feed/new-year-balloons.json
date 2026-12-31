@@ -1,0 +1,73 @@
+{
+  "name": "New Year: Balloons",
+  "description": "Team party or staff thank you.",
+  "version": 1,
+  "subject": "We made it. Let us celebrate",
+  "theme": {
+    "accent": "#8a1248",
+    "text": "#3f0a21",
+    "muted": "#74364d",
+    "bg": "#f6bccb",
+    "canvas": "#f6bccb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-balloons-896.png",
+        "alt": "Gold, white and burgundy balloons",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "We made it",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Team party, Friday 8 January at 6",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Two launches, one office move and a printer that finally works. Come and be thanked properly, with food.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Add my name",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Allergies or a plus one? [Let us know](https://example.com/notes).",
+        "align": "center"
+      }
+    ]
+  }
+}

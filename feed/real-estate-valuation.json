@@ -1,0 +1,66 @@
+{
+  "name": "Real estate: What is it worth?",
+  "description": "Home valuation offer.",
+  "version": 1,
+  "subject": "What is your home worth this spring?",
+  "theme": {
+    "accent": "#b4530a",
+    "text": "#ffffff",
+    "muted": "#bcd9d6",
+    "bg": "#123c3a",
+    "canvas": "#123c3a",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-scale-440.png",
+        "alt": "A brass balance scale with a tiny house on one side",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "What is your home worth?",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "A website guesses from the outside. I look at the kitchen, the roof and what sold nearby in the last ninety days, then I write it down on one page for you to keep.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Ask for a valuation",
+        "href": "https://example.com/valuation",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-houses-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

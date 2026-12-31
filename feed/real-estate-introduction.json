@@ -1,0 +1,86 @@
+{
+  "name": "Real estate: Meet your agent",
+  "description": "Agent introduction.",
+  "version": 1,
+  "subject": "Hello from your agent",
+  "theme": {
+    "accent": "#7a2e0e",
+    "text": "#0f3319",
+    "muted": "#33593c",
+    "bg": "#bfe5c4",
+    "canvas": "#bfe5c4",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-desk-400.png",
+        "alt": "A cup of coffee, a notebook and a set of house keys",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Hello, I am Nora",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You asked about buying in Springfield, and I am the person who will answer your calls. Here is how I work.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "You tell me what you need, and what you can live without",
+          "I send only homes that fit, never a list of forty",
+          "We go and see them, and I tell you what is wrong with each one"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Choose a time for a first call",
+        "href": "https://example.com/call",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Nora Lindqvist",
+        "title": "Agent, licence 0123456",
+        "company": "Alder and Pine Realty"
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-houses-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f9",
+        "type": "smallprint",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

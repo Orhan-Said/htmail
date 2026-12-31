@@ -1,0 +1,73 @@
+{
+  "name": "Nowruz: Painted eggs",
+  "description": "Children's workshop.",
+  "version": 1,
+  "subject": "Paint an egg, win the battle",
+  "theme": {
+    "accent": "#a11d4a",
+    "text": "#4b1522",
+    "muted": "#7b3d49",
+    "bg": "#ffd5cc",
+    "canvas": "#ffd5cc",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Paint an egg, win the battle",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-eggs-440.png",
+        "alt": "A bowl of eggs painted with carpet patterns",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 14 March, 11 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We draw carpet patterns with real dye, then knock the eggs together to see whose survives. Ages five and up. Wear something you do not love.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a place",
+        "href": "https://example.com/eggs",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-eggs-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

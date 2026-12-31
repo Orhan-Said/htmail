@@ -1,0 +1,73 @@
+{
+  "name": "Chinese New Year: Silk fans",
+  "description": "Performance or gala.",
+  "version": 1,
+  "subject": "An evening of music and dance",
+  "theme": {
+    "accent": "#9c1c24",
+    "text": "#4a1a06",
+    "muted": "#76421f",
+    "bg": "#f7e2a0",
+    "canvas": "#f7e2a0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-fans-470.png",
+        "alt": "Three painted silk fans",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "An evening of music and dance",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 12 February, 7:30 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Erhu, pipa and a fan dance for twelve. The performers will stay afterwards for questions and for cake.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book seats",
+        "href": "https://example.com/tickets",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-peonies-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

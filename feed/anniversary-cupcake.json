@@ -1,0 +1,66 @@
+{
+  "name": "Anniversary: One candle",
+  "description": "Customer or membership anniversary.",
+  "version": 1,
+  "subject": "You have been with us for a year",
+  "theme": {
+    "accent": "#a2246c",
+    "text": "#261a5c",
+    "muted": "#544a86",
+    "bg": "#d9d2fb",
+    "canvas": "#d9d2fb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-cupcake-260.png",
+        "alt": "A cupcake with one lit candle",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "You have been with us a year",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Twelve months, 31 orders and one very polite complaint, which was fair. To say thank you, there is a month of free delivery on your account. It has already started.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See your year",
+        "href": "https://example.com/year",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-confetti-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

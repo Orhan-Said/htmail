@@ -1,0 +1,72 @@
+{
+  "name": "Valentine's Day: Lovebirds",
+  "description": "Anniversary or wedding date.",
+  "version": 1,
+  "subject": "Save the date",
+  "theme": {
+    "accent": "#a31a3a",
+    "text": "#17391b",
+    "muted": "#436747",
+    "bg": "#d3efcf",
+    "canvas": "#d3efcf",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-lovebirds-440.png",
+        "alt": "Two lovebirds on a blossoming twig",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Save the date",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 12 June 2027",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We met on Valentine's Day because both our plans fell through. It seemed right to tell you today. The invitation comes later, the party is certain.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Sofia and Marcus",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-roses-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Coming from far away? [Hotels nearby](https://example.com/stay)",
+        "align": "center"
+      }
+    ]
+  }
+}

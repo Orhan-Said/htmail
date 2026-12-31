@@ -1,0 +1,82 @@
+{
+  "name": "Real estate: Market update",
+  "description": "Monthly newsletter.",
+  "version": 1,
+  "subject": "What homes sold for in April",
+  "theme": {
+    "accent": "#4c2a91",
+    "text": "#241248",
+    "muted": "#4d3c78",
+    "bg": "#dcd3f7",
+    "canvas": "#dcd3f7",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-steps-500.png",
+        "alt": "Five small wooden houses, each taller than the one before",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "What homes sold for in April",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Springfield, April 2027",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Median sale price: $452,000, up 2 percent on last April",
+          "Typical time to sell: 19 days, down from 24",
+          "Homes for sale on 1 May: 138"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "In short: well priced homes went quickly, and the ones that started high waited and then came down.",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "button",
+        "label": "Read the full report",
+        "href": "https://example.com/april",
+        "align": "center"
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-houses-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

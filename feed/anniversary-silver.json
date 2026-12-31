@@ -1,0 +1,73 @@
+{
+  "name": "Anniversary: Silver, 25 years",
+  "description": "Silver wedding invitation.",
+  "version": 1,
+  "subject": "Twenty-five years of Ruth and Samuel",
+  "theme": {
+    "accent": "#a63d5c",
+    "text": "#ffffff",
+    "muted": "#c5d0e2",
+    "bg": "#26364f",
+    "canvas": "#26364f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-silver-400.png",
+        "alt": "White roses in a polished silver jug",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Twenty-five years of Ruth and Samuel",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 21 May, 7 pm, the old boathouse",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Our parents will tell you they do not want a fuss. We have booked the fuss. Join us for dinner, a few stories and the song they argued about in 2002.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Reply for your table",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-petals-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply with a photo of them if you have an old one.",
+        "align": "center"
+      }
+    ]
+  }
+}

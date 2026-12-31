@@ -1,0 +1,73 @@
+{
+  "name": "Christmas: Toy train",
+  "description": "Toy shop or family sale.",
+  "version": 1,
+  "subject": "The toy shop is open late",
+  "theme": {
+    "accent": "#a3240f",
+    "text": "#45200a",
+    "muted": "#74451f",
+    "bg": "#ffd596",
+    "canvas": "#ffd596",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "All aboard for the toy shop",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-train-500.png",
+        "alt": "A wooden toy train carrying a tree and presents",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "20% off wooden toys this week",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Trains, blocks, puzzles and a rocking horse that has been tested by three nephews. We are open until nine every evening before Christmas.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Look around",
+        "href": "https://example.com/toys",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-gifts-250.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "School: Sports day",
+  "description": "Sports day.",
+  "version": 1,
+  "subject": "Sports day is on, rain or shine",
+  "theme": {
+    "accent": "#0f4468",
+    "text": "#3d1503",
+    "muted": "#5e2a10",
+    "bg": "#ff9f6b",
+    "canvas": "#ff9f6b",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Sports day, rain or shine",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-sports-420.png",
+        "alt": "A gold trophy with a football and a skipping rope",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Wednesday 16 June, from 9 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Sack race, relay, long jump and the parents' egg and spoon, which has become too serious. Water bottles, hats and proper shoes, please.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Volunteer for an hour",
+        "href": "https://example.com/volunteer",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-confetti-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}
