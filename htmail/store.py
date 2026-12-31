@@ -7,8 +7,9 @@ import pathlib
 import re
 import tempfile
 
-from htmail import config
+from htmail import config, marks, tags
 from htmail.render.document import DocumentError, validate_document
+from htmail.shown import shown
 
 SLUG = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 MAX_SLUG = 64
@@ -27,8 +28,8 @@ def parse_id(preset_id: str) -> tuple[str, str]:
     source, _, slug = preset_id.partition(":")
     if source not in SOURCES:
         raise PresetError(f"unknown preset source {source!r}")
-    if not SLUG.match(slug):
-        raise PresetError(f"{slug!r} is not a valid preset slug")
+    if not SLUG.match(slug) or len(slug) > MAX_SLUG:
+        raise PresetError(f"{shown(slug)} is not a valid preset slug")
     return source, slug
 
 
@@ -156,6 +157,8 @@ def _read(path):
 
 
 def list_presets() -> list[dict]:
+    """Every installed preset, with its tags and whether it is a favorite."""
+    recorded = marks.read()
     entries = []
     for source in SOURCES:
         directory = _dir_for(source)
@@ -175,8 +178,11 @@ def list_presets() -> list[dict]:
                 "description": raw.get("description", ""),
                 "revision": raw.get("revision", 1),
                 "source": source,
+                **marks.of(recorded, source, path.stem),
+                **({"tags": tags.clean(raw.get("tags"))}
+                   if source == "builtin" else {}),
             })
-    return _shadow(entries)
+    return _tagged(_shadow(entries), entries)
 
 
 def _shadow(entries: list[dict]) -> list[dict]:
@@ -187,6 +193,20 @@ def _shadow(entries: list[dict]) -> list[dict]:
     remote = {e["slug"] for e in entries if e["source"] == "remote"}
     return [e for e in entries
             if not (e["source"] == "builtin" and e["slug"] in remote)]
+
+
+def _tagged(entries: list[dict], unshadowed: list[dict]) -> list[dict]:
+    """A download with no tags recorded, as htmail 0.1.0 leaves it, has the
+    tags of the built-in preset it stands in for."""
+    shipped = {e["slug"]: e["tags"] for e in unshadowed
+               if e["source"] == "builtin"}
+    return [{**e, "tags": shipped.get(e["slug"], [])
+             if e["tags"] is None and e["source"] == "remote"
+             else e["tags"] or []} for e in entries]
+
+
+def is_installed(preset_id: str) -> bool:
+    return _path_for(*parse_id(preset_id)).exists()
 
 
 def installed_revisions() -> dict:
@@ -222,8 +242,11 @@ def install_remote(entry: dict, document: dict) -> dict:
 def load_preset(preset_id: str) -> dict:
     source, slug = parse_id(preset_id)
     raw = _read(_path_for(source, slug))
-    document = {k: v for k, v in raw.items()
-                if k not in ("name", "description", "revision")}
+    # Only a built-in file may have tags. One among the downloads or the
+    # person's own would be refused by htmail 0.1.0, so it is here too.
+    beside = {"name", "description", "revision",
+              *(["tags"] if source == "builtin" else [])}
+    document = {k: v for k, v in raw.items() if k not in beside}
     try:
         doc = validate_document(document)
     except DocumentError as exc:
@@ -244,8 +267,12 @@ def save_preset(name: str, doc: dict, *, replace: bool = True) -> dict:
     payload = {"name": name.strip(), "description": "", **validated}
     payload.pop("preset", None)
     data = (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode()
+    path = _path_for("user", slug)
+    if not path.exists():
+        # Left by a preset of this name that htmail 0.1.0 deleted.
+        _forget_marks(slug)
     try:
-        _atomic_write_bytes(_path_for("user", slug), data, slug,
+        _atomic_write_bytes(path, data, slug,
                             exclusive=not replace)
     except FileExistsError:
         raise PresetError(
@@ -266,6 +293,21 @@ def delete_preset(preset_id: str) -> None:
     if not path.exists():
         raise PresetError(f"preset not found: {preset_id}")
     path.unlink()
+    if source == "user":
+        _forget_marks(slug)
+
+
+def _forget_marks(slug: str) -> None:
+    """The person's own preset is gone, and its favorite and tags with it.
+
+    Whatever stops that must not stop the delete, or the save, that asked:
+    nothing shows the marks of a preset that is not there, and saving a new
+    one under the name tries again.
+    """
+    try:
+        marks.forget("user", slug)
+    except marks.MarksError:
+        pass
 
 
 def snapshot_remote(slug: str) -> bytes | None:

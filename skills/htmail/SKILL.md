@@ -20,7 +20,7 @@ For an attachment, or a client that cannot show the form, save the email with
 
 | Tool | Required | Optional | Use it to |
 |------|----------|----------|-----------|
-| `list_presets` | none | none | list presets; IDs look like `builtin:newsletter` or `user:my-note` |
+| `list_presets` | none | `search`, `tags`, `favorites_only` | list presets, or only those that match, with their tags and whether the user starred them; IDs look like `builtin:newsletter` or `user:my-note` |
 | `get_preset` | `preset_id` | none | load a preset as an editable document |
 | `list_elements` | none | none | read every block type with its fields and accepted values, the theme, and an example document |
 | `list_accounts` | none | none | find the `account_id` to send from; passwords are never included |
@@ -91,6 +91,9 @@ it, because it is now in the chat history.
 1. Call `list_accounts`. If there is more than one account and the user did
    not name one, ask which to send from.
 2. Call `list_presets`, then `get_preset` for the preset whose shape fits.
+   With many presets installed, narrow the list: `search` takes words,
+   `tags` takes the tags its description lists, and `favorites_only` leaves
+   the ones the user starred.
    To build from nothing, start from the example document that
    `list_elements` returns.
 3. Edit the document. Replace everything the preset ships as a sample: the

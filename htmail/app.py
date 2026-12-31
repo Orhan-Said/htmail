@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 from flask import Flask, jsonify, render_template, request
 
-from htmail import config, feed, store
+from htmail import config, feed, marks, store, tags
 from htmail.mail import accounts, draft_ids, sender
 from htmail.mail.message import MessageError, build_message, message_details
 from htmail.render.document import (
@@ -205,6 +205,43 @@ def _build_from_payload(payload, account):
     return msg
 
 
+def _offers(manifest: dict) -> list[dict]:
+    """What the feed has that is not installed, with the person's marks."""
+    recorded = marks.read()
+    return [{**marks.of(recorded, "remote", entry["id"]), **entry}
+            for entry in feed.pending(manifest, store.installed_revisions())]
+
+
+def _record_tags(entries: list[dict]) -> None:
+    """Keep the tags of downloaded presets. They are only for show, so not
+    being able to is no reason to fail an install or a check."""
+    try:
+        marks.record_tags({e["id"]: e["tags"] for e in entries if e["tags"]})
+    except marks.MarksError:
+        pass
+
+
+def _downloaded(manifest: dict) -> list[dict]:
+    """The manifest's entries for what is downloaded at that revision."""
+    have = {(p["slug"], p["revision"]) for p in store.list_presets()
+            if p["source"] == "remote"}
+    return [e for e in manifest["presets"]
+            if (e["id"], e["revision"]) in have]
+
+
+def _require_preset(preset_id: str, *, offered: bool) -> tuple[str, str]:
+    """The source and slug of a preset that is installed or, with
+    `offered`, that the feed listed when it was last checked."""
+    source, slug = store.parse_id(preset_id)
+    if store.is_installed(preset_id):
+        return source, slug
+    manifest = feed.read_cache()["manifest"] if offered else None
+    if source == "remote" and manifest and any(
+            e["id"] == slug for e in manifest["presets"]):
+        return source, slug
+    raise store.PresetError(f"preset not found: {preset_id}")
+
+
 def create_app() -> Flask:
     app = Flask(__name__, static_folder="static", template_folder="static")
     app.config["MAX_CONTENT_LENGTH"] = MAX_REQUEST_BYTES
@@ -314,7 +351,9 @@ def create_app() -> Flask:
 
     @app.get("/api/presets")
     def list_presets():
-        return jsonify({"presets": store.list_presets()})
+        return jsonify({"presets": store.list_presets(),
+                        "facets": tags.vocabulary(),
+                        "notice": marks.problem()})
 
     @app.get("/api/presets/<path:preset_id>")
     def get_preset(preset_id):
@@ -333,6 +372,26 @@ def create_app() -> Flask:
     def delete_preset(preset_id):
         store.delete_preset(preset_id)
         return jsonify({"deleted": preset_id})
+
+    @app.post("/api/presets/<path:preset_id>/favorite")
+    @guarded
+    def favorite_preset(preset_id):
+        wanted = _json_body().get("favorite")
+        if not isinstance(wanted, bool):
+            return _error("favorite must be true or false")
+        source, slug = _require_preset(preset_id, offered=True)
+        marks.set_favorite(source, slug, wanted)
+        return jsonify({"id": preset_id, "favorite": wanted})
+
+    @app.post("/api/presets/<path:preset_id>/tags")
+    @guarded
+    def tag_preset(preset_id):
+        payload = _json_body()
+        source, slug = _require_preset(preset_id, offered=False)
+        own = marks.change_own_tags(source, slug,
+                                    add=payload.get("add", []),
+                                    remove=payload.get("remove", []))
+        return jsonify({"id": preset_id, "own_tags": own})
 
     @app.post("/api/render")
     @guarded
@@ -403,8 +462,7 @@ def create_app() -> Flask:
     def feed_status():
         cache = feed.read_cache()
         manifest = cache.get("manifest")
-        available = (feed.pending(manifest, store.installed_revisions())
-                     if manifest else [])
+        available = _offers(manifest) if manifest else []
         return jsonify({
             "url": config.feed_url(),
             "last_checked": cache["last_checked"],
@@ -428,8 +486,9 @@ def create_app() -> Flask:
         feed.write_cache(last_checked=int(time.time()))
         manifest = feed.fetch_manifest(opener=FEED_OPENER)
         feed.write_cache(last_checked=int(time.time()), manifest=manifest)
+        _record_tags(_downloaded(manifest))
         return jsonify({
-            "available": feed.pending(manifest, store.installed_revisions()),
+            "available": _offers(manifest),
             "updated": manifest.get("updated", ""),
         })
 
@@ -530,6 +589,7 @@ def create_app() -> Flask:
             raise
 
         feed.write_cache(ever_installed=True)
+        _record_tags([entry for entry, _ in staged])
         return jsonify({"installed": installed})
 
     @app.post("/api/message/details")

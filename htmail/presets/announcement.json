@@ -2,6 +2,13 @@
   "name": "Announcement",
   "description": "Heading, hero image, and one large call to action. The image and the button carry the message, so the prose stays out of the way.",
   "revision": 1,
+  "tags": [
+    "announcement",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "Introducing something new",
   "theme": {

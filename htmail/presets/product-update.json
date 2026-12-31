@@ -2,6 +2,14 @@
   "name": "Product update",
   "description": "A version heading over a bullet list of changes, with links out to the changelog. The shape a release note wants.",
   "revision": 1,
+  "tags": [
+    "announcement",
+    "newsletter",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "Example 2.4 is out",
   "theme": {

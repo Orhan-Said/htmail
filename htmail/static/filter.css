@@ -1,0 +1,194 @@
+/* htmail: the search and filter bar over a list of presets, in the rail and
+   in Get more. Loaded after style.css, which keeps the colour tokens. */
+
+.filter-line { display: flex; gap: 6px; }
+
+.filter-query { flex: 1; font-size: 13px; padding: 5px 8px; }
+
+.filter-toggle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+}
+
+.filter-toggle[aria-expanded="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-number { font-weight: 600; color: var(--blue); }
+.filter-number:empty { display: none; }
+
+.filter-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+
+.filter-active.is-on { margin-top: 8px; }
+
+.filter-chips { display: contents; }
+
+.filter-found { font-size: 12.5px; color: var(--muted); }
+
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.filter-chip .icon { flex: none; width: 9px; height: 9px; }
+.filter-chip:hover { text-decoration: line-through; }
+
+.text-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.empty > .empty-text { display: block; margin-bottom: 4px; }
+
+/* ---------- the panel ---------- */
+
+.filter-panel { overflow-y: auto; font-size: 12.5px; }
+
+.facet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.facet legend { padding: 0; margin-bottom: 5px; color: var(--muted); }
+
+.choice {
+  position: relative;          /* for the box, which is out of sight */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  cursor: pointer;
+}
+
+.choice:hover { border-color: var(--muted); }
+
+/* Under the words rather than gone, so it can still take the focus. */
+.choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.choice-name { overflow-wrap: anywhere; }
+
+.choice-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-accent);
+}
+
+.choice:has(input:checked) .choice-count { color: inherit; }
+
+.choice:has(input:disabled) { opacity: 0.45; cursor: default; }
+.choice:has(input:disabled):hover { border-color: var(--rule); }
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--focus, var(--blue));
+  outline-offset: 1px;
+}
+
+/* ---------- in the rail ---------- */
+
+/* The box around the line would end its stickiness where the box ends. */
+.rail .filter { display: contents; }
+
+.rail .filter-line {
+  position: sticky;
+  top: -14px;                   /* over the section's own top padding */
+  z-index: 1;
+  margin: 2px 0 0;
+  padding: 8px 0 4px;
+  background: var(--panel);
+}
+
+/* The active filters take a line or two. In a short window that would leave
+   no room for what they found. */
+.rail-section:has(.filter-active.is-on) + .rail-grow { max-height: 30%; }
+
+.filter-panel.is-floating {
+  position: fixed;
+  z-index: 5;
+  left: calc(var(--rail-w) + 8px);
+  top: 62px;
+  width: 400px;
+  max-height: calc(100vh - 78px);
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 6px 24px var(--backdrop);
+}
+
+/* ---------- in Get more ---------- */
+
+#feed-filter { margin: 12px 0 10px; }
+
+#feed-dialog { max-width: 760px; }
+
+.feed-main { display: grid; gap: 14px; }
+
+.feed-main.has-panel { grid-template-columns: 250px minmax(0, 1fr); }
+
+.feed-main > .feed-list, .feed-main > .filter-panel {
+  max-height: max(170px, min(calc(100vh - 362px), 520px));
+}
+
+.feed-main > .filter-panel { padding: 1px 2px; }
+
+#feed-hidden { margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .filter-panel.is-floating {
+    position: static;
+    width: auto;
+    max-height: 50vh;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+  .feed-main.has-panel { grid-template-columns: minmax(0, 1fr); }
+  .feed-main > .filter-panel { max-height: 30vh; }
+}

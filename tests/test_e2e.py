@@ -338,6 +338,31 @@ class TestPresetFeed:
         assert "1 update" in text
         assert "1 new" in text
 
+    def test_the_banner_is_for_new_presets_not_yet_seen(self, page):
+        """The feed has far more than anybody installs, so what they have
+        looked at and left would be announced for good."""
+        self._stub(page)
+        page.evaluate("loadFeedStatus()")
+        page.wait_for_selector("#feed-banner:not([hidden])")
+        page.click("#feed-browse")
+        page.keyboard.press("Escape")
+        assert page.inner_text("#feed-banner-text") == "1 update available"
+        page.reload()
+        page.wait_for_function("() => typeof htmail !== 'undefined' "
+                               "&& htmail.doc")
+        self._stub(page)
+        page.evaluate("loadFeedStatus()")
+        page.wait_for_selector("#feed-banner:not([hidden])")
+        assert page.inner_text("#feed-banner-text") == "1 update available"
+
+    def test_with_everything_seen_there_is_no_banner(self, page):
+        self._stub(page, presets=[
+            {"id": "a", "name": "A", "kind": "new", "description": "",
+             "revision": 1, "installed_revision": None}])
+        page.click("#feed-browse")
+        page.wait_for_selector(".feed-row")
+        assert page.is_hidden("#feed-banner")
+
     def test_opening_the_sheet_lists_what_is_available(self, page):
         self._stub(page)
         page.evaluate("loadFeedStatus()")
@@ -364,8 +389,8 @@ class TestPresetFeed:
         page.wait_for_selector("#feed-banner:not([hidden])")
         page.click("#feed-browse")
         page.wait_for_selector(".feed-row input")
-        # untick the first one
-        page.query_selector_all(".feed-row input")[0].uncheck()
+        page.get_by_role("checkbox", name="Newsletter").uncheck()
+        page.get_by_role("checkbox", name="Black Friday").check()
         page.click("#feed-install")
         page.wait_for_function("() => window.__installed.length > 0")
         assert page.evaluate("window.__installed") == ["black-friday"]

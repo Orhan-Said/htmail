@@ -2,6 +2,15 @@
   "name": "Receipt / confirmation",
   "description": "Structured detail lines and a lot of small print. Transactional mail is read for its facts, so the facts get the space.",
   "revision": 1,
+  "tags": [
+    "confirmation",
+    "receipt",
+    "business",
+    "shop",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "Your receipt from Example Co.",
   "theme": {

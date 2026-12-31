@@ -2,6 +2,13 @@
   "name": "Newsletter",
   "description": "Several sections split by dividers, with an unsubscribe line in the footer. The dividers do the work that headings alone cannot.",
   "revision": 1,
+  "tags": [
+    "newsletter",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "What shipped in March",
   "theme": {

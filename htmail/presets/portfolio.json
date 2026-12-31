@@ -2,6 +2,14 @@
   "name": "Portfolio / work sample",
   "description": "Images carrying the argument, with short copy between them and one call to action at the end.",
   "revision": 1,
+  "tags": [
+    "announcement",
+    "outreach",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "A few recent projects",
   "theme": {

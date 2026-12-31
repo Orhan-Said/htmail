@@ -2,6 +2,14 @@
   "name": "Follow-up / reply",
   "description": "Short, quotes the message you are replying to, and threads correctly. Prior two-way engagement is the strongest positive signal a spam filter has.",
   "revision": 1,
+  "tags": [
+    "letter",
+    "follow-up",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "Re: Following up on the SDET role",
   "theme": {
