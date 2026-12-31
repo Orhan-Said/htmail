@@ -56,6 +56,73 @@ def _bounded(value, limit, field):
     return text
 
 
+def _without_quotes_and_comments(text: str) -> str:
+    """text without its quoted strings and (nested) comments.
+
+    An @ or ; inside one is no part of the list. One that never closes is
+    kept, or it would hide the addresses after it from the checks. A single
+    pass, so a long hostile field costs no more than a long honest one.
+    """
+    kept = []
+    quoted, depth, opened, i = False, 0, 0, 0
+    while i < len(text):
+        char = text[i]
+        inside = quoted or depth > 0
+        if char == "\\":
+            # An escaped quote or bracket opens and closes nothing.
+            if not inside:
+                kept.append(text[i:i + 2])
+            i += 2
+            continue
+        if quoted:
+            quoted = char != '"'
+        elif char == "(":
+            opened = opened if depth else i
+            depth += 1
+        elif depth:
+            depth -= char == ")"
+        elif char == '"':
+            quoted, opened = True, i
+        else:
+            kept.append(char)
+        i += 1
+    if quoted or depth:
+        kept.append(text[opened:])
+    return "".join(kept)
+
+
+def _recipients(value: str, field: str) -> str:
+    """value, unless mail software would drop one of the addresses in it.
+
+    a@x.com; b@x.com is read as a@x.com alone, and the send then reports
+    success, so the list is read back the way envelope() will read it.
+    """
+    refusal = f"{field} would lose an address; separate addresses with commas"
+    bare = _without_quotes_and_comments(value)
+    in_group = False
+    for char in bare:
+        if char == ":":
+            in_group = True
+        elif char == ";":
+            # The only ; that means anything ends a group. Any other was
+            # typed to separate addresses.
+            if not in_group:
+                raise MessageError(refusal)
+            in_group = False
+    probe = EmailMessage()
+    try:
+        probe["To"] = value
+        read_back = getaddresses([str(probe["To"])])
+    except (AttributeError, IndexError, RecursionError, UnboundLocalError,
+            email_errors.MessageError):
+        # On malformed lists the header parser fails with whatever its bug
+        # happens to raise. A line break is a ValueError and stays one.
+        raise MessageError(refusal) from None
+    if bare.count("@") != sum("@" in address for _, address in read_back):
+        raise MessageError(refusal)
+    return value
+
+
 def bracket_id(message_id: str) -> str:
     """A Message-ID in the form a message carries it: trimmed, bracketed."""
     mid = message_id.strip()
@@ -239,11 +306,11 @@ def build_message(doc, options, inline_images=(), attachments=()):
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = _message_id(options.get("message_id"), from_addr)
     msg["From"] = sender
-    msg["To"] = to
-    if options.get("cc"):
-        msg["Cc"] = _bounded(options["cc"], MAX_ADDRESS_FIELD, "cc")
-    if options.get("bcc"):
-        msg["Bcc"] = _bounded(options["bcc"], MAX_ADDRESS_FIELD, "bcc")
+    msg["To"] = _recipients(to, "the recipient list")
+    for name, key in (("Cc", "cc"), ("Bcc", "bcc")):
+        if options.get(key):
+            msg[name] = _recipients(
+                _bounded(options[key], MAX_ADDRESS_FIELD, key), key)
     msg["Subject"] = _bounded(options.get("subject", ""), MAX_SUBJECT,
                               "the subject")
     # The one caller-supplied header the bounds were written for and missed.

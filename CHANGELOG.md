@@ -4,6 +4,13 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Fixed
+
+- A To, Cc or Bcc such as `a@x.com; b@x.com`, or two addresses with only a
+  space between them, was sent to the first address and reported as sent.
+  htmail now refuses a list that would lose an address and asks for commas
+  between addresses.
+
 ## [0.1.0] - 2026-12-31
 
 The first public release.

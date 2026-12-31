@@ -1,6 +1,11 @@
 import pytest
 
-from htmail.mail.message import MessageError, build_message, message_details
+from htmail.mail.message import (
+    MessageError,
+    build_message,
+    envelope,
+    message_details,
+)
 from htmail.render.document import validate_document
 
 
@@ -433,3 +438,39 @@ class TestSuppliedIdDomain:
         minted = build_message(a_doc(), o)["Message-ID"]
         again = build_message(a_doc(), {**o, "message_id": minted})
         assert again["Message-ID"] == minted
+
+
+@pytest.mark.parametrize("field", ["to", "cc", "bcc"])
+@pytest.mark.parametrize("typed", [
+    "a@x.com; b@x.com", "Ann <a@x.com>; Bob <b@x.com>", "a@x.com; bob",
+    "a@x.com b@x.com", "<a@x.com><b@x.com>", "a@x.com/b@x.com",
+    "j@work <j@x.com>"])
+def test_a_list_that_would_lose_someone_is_refused(field, typed):
+    options = {"to": "z@x.com", "from_addr": "me@x.com", field: typed}
+    with pytest.raises(MessageError, match="separate addresses with commas"):
+        build_message(a_doc(), options)
+
+
+@pytest.mark.parametrize("typed", [
+    # An unclosed quote or comment, or an escaped one, must not hide the rest.
+    'a@x.com "; b@x.com', "a@x.com (; b@x.com", 'a@x.com \\" ; b@x.com "',
+    "a@x.com \\( b@x.com)",
+    # The standard library's parser raises on these rather than answering.
+    "Team: a@x.com; b@x.com", "a@x.com " + "(" * 1500 + ")" * 1500,
+    "(" * 3999, ":),?=a@[\t"])
+def test_a_list_that_cannot_be_read_back_is_refused(typed):
+    with pytest.raises(MessageError, match="separate addresses with commas"):
+        build_message(a_doc(), {"to": typed, "from_addr": "me@x.com"})
+
+
+@pytest.mark.parametrize("typed, read", [
+    ("a@x.com, b@x.com", ["a@x.com", "b@x.com"]),
+    ("A <a@x.com>, b@x.com,", ["a@x.com", "b@x.com"]),
+    ("Team: a@x.com, b@x.com;", ["a@x.com", "b@x.com"]),
+    ('"Doe, J" <j@x.com>, k@x.com', ["j@x.com", "k@x.com"]),
+    ('"j@work; me" <j@x.com>', ["j@x.com"]),
+    ("Ann (at home; a@b) <a@x.com>", ["a@x.com"]),
+    ('"foo@bar"@x.com', ['"foo@bar"@x.com'])])
+def test_a_list_that_reads_back_whole_is_kept(typed, read):
+    message = build_message(a_doc(), {"to": typed, "from_addr": "me@x.com"})
+    assert envelope(message)[1] == read

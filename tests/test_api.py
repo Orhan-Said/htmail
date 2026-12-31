@@ -399,6 +399,17 @@ class TestSend:
         })
         assert r.status_code == 400
 
+    def test_a_semicolon_list_sends_nothing(self, client, monkeypatch):
+        sent = self._capture(monkeypatch)
+        account = make_account(client, password="pw")
+        r = client.post("/api/send", headers=headers(), json={
+            "document": a_doc(),
+            "account_id": account["id"],
+            "options": {"to": "a@x.com; b@x.com", "subject": "Hi"},
+        })
+        assert r.status_code == 400
+        assert sent == []
+
     def test_send_without_a_password_is_502_with_guidance(self, client):
         account = make_account(client)
         r = client.post("/api/send", headers=headers(), json={
