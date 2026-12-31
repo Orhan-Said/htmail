@@ -26,8 +26,10 @@ run of them becomes one ordinary space. A line break is one of the spaces
 around the whole list, and refused anywhere in it.
 
 In quotes and in (...) a backslash and the character after it belong
-together. In quotes around a whole address a backslash is refused: leaving
-it out, as the escape it would be, makes another address.
+together. Leaving it out, as the escape it would be, is right for a name but
+can make another address. So in quotes around a whole address a backslash is
+refused, and in quotes before the @ it may only stand in front of a quote or
+another backslash, where it is needed.
 """
 import re
 import smtplib
@@ -65,9 +67,9 @@ ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
 LINKS = frozenset({"http", "https", "ftp", "sip", "sips", "xmpp", "im",
                    "acct", "pres", "cid", "mid", "smtp", "skype", "callto",
                    "facetime", "tel", "sms"})
-# Also after other words, as in "Contact mailto:ann@example.com;". The names
-# above are not looked for there: "Team IM" is an ordinary name.
-MAILTO = re.compile(r"\bmailto$")
+# Also at the end of a longer name: "Contact mailto:ann@example.com;". The
+# names above are not looked for there: "Team IM" is an ordinary name.
+MAILTO = "mailto"
 # RFC 5322 2.1.1, in bytes and without the line break.
 MAX_LINE = 998
 # In quotes, or its semicolon would read as part of the sentence.
@@ -246,8 +248,8 @@ def _refuse_link(typed: str, after: str) -> None:
     """A link that ends in a semicolon has the form of a group, and what is
     in it is often no address: mailto:?subject=ann@example.com;"""
     name, sign = typed.lower(), after.lstrip()[:1]
-    if MAILTO.search(name):
-        found = f"{shown(typed[-len('mailto'):] + ':')} starts a link"
+    if name.endswith(MAILTO):
+        found = f"{shown(typed[-len(MAILTO):] + ':')} starts a link"
     elif name in LINKS:
         found = f"{shown(typed + ':')} starts a link"
     elif sign in {"/", "?"}:
@@ -276,12 +278,8 @@ def _person(entry: str) -> Address:
 def _in_brackets(entry: str, start: int, end: int) -> Address:
     typed, after = entry[:start].strip(), entry[end:].strip()
     address = entry[start + 1:end - 1].strip()
-    if "@" in after and entry.count("@") == 1:
-        raise MessageError(
-            f"the address in {shown(entry)} goes between < and >, and the "
-            "name in front of them, as in Ann <ann@example.com>")
     if "@" in after:
-        raise several(entry)
+        raise _address_after(entry, entry[start:end], after)
     if after:
         raise MessageError(f"the <address> comes last; move {shown(after)} "
                            "in front of it")
@@ -293,6 +291,21 @@ def _in_brackets(entry: str, start: int, end: int) -> Address:
     if quoted is not None:
         return mailbox(address, _spaced(quoted))
     return _named(entry, typed, address)
+
+
+def _address_after(entry: str, brackets: str, after: str) -> MessageError:
+    """What is wrong with an @ that stands after the first <...>."""
+    if entry.count("@") > 1:
+        return several(entry)
+    inner = after[1:-1].strip() if ANGLE.fullmatch(after) else after
+    if split(inner):
+        return MessageError(
+            f"the address in {shown(entry)} goes between < and >, and the "
+            "name in front of them, as in Ann <ann@example.com>")
+    return MessageError(
+        f"{shown(brackets)} in {shown(entry)} holds no email address; put "
+        "the address there and the name in front, as in "
+        "Ann <ann@example.com>")
 
 
 def _with_comment(entry: str, start: int) -> Address:

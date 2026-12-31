@@ -24,6 +24,10 @@ REFUSED = [
     # A backslash between those quotes, whatever it stands for.
     '"DOMAIN\\bob@x.com"', '"a\\b@x.com"', '"a\\@x.com"', '"a@x\\.com"',
     '"\\"a b\\"@x.com"', '"\\a@x.com"', 'b@x.com, "a@x.com\\\\"',
+    # Before the @ a backslash that is not needed there.
+    r'"DOMAIN\bob"@x.com', r'Ann <"DOMAIN\bob"@x.com>', r'"a\ b"@x.com',
+    r'"a\@b"@x.com', r'"a\\\b"@x.com', r'Team: "a\.b"@x.com;',
+    r'"a\b"@x.com (Ann)', r'"a\b"@x.com <"a\b"@x.com>', r'"\a"@x.com',
     # Nothing before the @, or dots alone.
     '""@x.com', 'Ann <""@x.com>', ".@x.com", "...@x.com", '"."@x.com',
     '".."@x.com', 'Ann <"..."@x.com>', '".@x.com"', "a@x.com (.@y.com)",
@@ -114,7 +118,8 @@ REFUSED = [
     "Team:?subject=a@x.com;", "Team: ?subject=a@x.com;",
     "Email mailto:?subject=ann@example.com,bob@example.com;",
     "Contact mailto:ann%2Bnews@x.com;", "Contact  MailTo : ann@x.com;",
-    "url=mailto:ann@x.com;",
+    "url=mailto:ann@x.com;", "Contactmailto:ann%2Bnews@x.com;",
+    "_mailto:a@x.com;", "Automailto: a@x.com;",
     # Not an address.
     "a @x.com", "a@ x.com", "a @ x.com", "a@", "@x.com", "@", "a@@x.com",
     "a@b@x.com", "a@x..com", "a@.x.com", "a@x.com.", "a@[1.2.3.4]",
@@ -193,6 +198,20 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ("<Ann> a@x.com", ["'<Ann> a@x.com'", "between < and >", "in front",
                        "Ann <ann@example.com>"]),
     ("<> a@x.com", ["'<> a@x.com'", "between < and >"]),
+    ("Ann <Smith> @annsmith", ["'<Smith>' in 'Ann <Smith> @annsmith'",
+                               "holds no email address",
+                               "Ann <ann@example.com>"]),
+    ("Ann <ann> (see @home)", ["'<ann>' in 'Ann <ann> (see @home)'",
+                               "holds no email address"]),
+    ("<Ann> (a@x.com)", ["'<Ann>' in", "holds no email address"]),
+    ("<Ann> <a@x.com> Lee", ["'<Ann>' in", "holds no email address"]),
+    ("Ann <a@x.com> @home", ["'Ann <a@x.com> @home'", COMMAS]),
+    (r'"DOMAIN\bob"@x.com', ["a backslash in front of 'b'",
+                             r'in "DOMAIN\bob"@x.com;', "type it twice",
+                             "or remove it"]),
+    (r'Ann <"a\"b\ \c"@x.com>', ["a backslash in front of ' '",
+                                 r'in "a\"b\ \c"@x.com;']),
+    (r'"' + "a" * 99 + r'\b"@x.com', ["in front of 'b'", "aaa...;"]),
     ("<Ann> <a@x.com>", ["the address in '<Ann> <a@x.com>' goes between",
                          "the name in front"]),
     ("<a@x.com> b@x.com", ["'<a@x.com> b@x.com'", COMMAS]),
@@ -228,15 +247,30 @@ def test_a_refusal_names_the_entry_and_says_what_to_change(typed, said):
         assert [part for part in said if part not in message] == []
 
 
-@pytest.mark.parametrize("typed, reached", [
+@pytest.mark.parametrize("typed, then", [
     (r'"\"a b\"@x.com"', '"a b"@x.com'),
-    (r'"Ann \"Lee\" <a@x.com>"', "a@x.com"), (r'"DOMAIN\bob@x.com"', None)])
-def test_the_advice_about_outer_quotes_can_be_followed(typed, reached):
+    (r'"Ann \"Lee\" <a@x.com>"', "a@x.com"),
+    (r'"DOMAIN\bob@x.com"', r"'DOMAIN\\bob@x.com' is not one email address"),
+    (r'"\"DOMAIN\bob\"@x.com"', "a backslash in front of 'b'")])
+def test_the_advice_about_outer_quotes_can_be_followed(typed, then):
+    """It reaches the address, or ends in another true refusal."""
     assert "take these outer quotes away" in refusal(to=typed)
     retyped = typed[1:-1].replace(r'\"', '"')
-    if reached is None:   # An address with a backslash is still none.
-        assert "is not one email address" in refusal(to=retyped)
+    if then.endswith("@x.com"):
+        assert envelope(build(to=retyped))[1] == [then]
     else:
+        assert then in refusal(to=retyped)
+
+
+@pytest.mark.parametrize("typed, twice, without", [
+    (r'"DOMAIN\bob"@x.com', r'"DOMAIN\\bob"@x.com', "DOMAINbob@x.com"),
+    (r'"a\ b"@x.com', r'"a\\ b"@x.com', '"a b"@x.com'),
+    (r'"a\@b"@x.com', r'"a\\@b"@x.com', '"a@b"@x.com')])
+def test_the_advice_about_a_backslash_before_the_at_can_be_followed(
+        typed, twice, without):
+    assert "type it twice" in refusal(to=typed)
+    for retyped, reached in ((typed.replace("\\", "\\\\"), twice),
+                             (typed.replace("\\", ""), without)):
         assert envelope(build(to=retyped))[1] == [reached]
 
 

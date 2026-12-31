@@ -97,6 +97,12 @@ ACCEPTED = [
     ('"foo@bar"@x.com', [("", '"foo@bar"@x.com')]),
     ('Foo <"foo> bar"@x.com>', [("Foo", '"foo> bar"@x.com')]),
     ('"a\\"b\\\\c"@x.com', [("", '"a\\"b\\\\c"@x.com')]),
+    (r'"a\"b"@x.com, "a\\b"@x.com, Ann <"DOMAIN\\bob"@x.com>',
+     [("", r'"a\"b"@x.com'), ("", r'"a\\b"@x.com'),
+      ("Ann", r'"DOMAIN\\bob"@x.com')]),
+    # In a name a backslash may stand in front of anything.
+    (r'"Ann \Lee\ " <a@x.com>, b@x.com (\B)', [("Ann Lee", "a@x.com"),
+                                               ("B", "b@x.com")]),
     ('"abc"@x.com', [("", "abc@x.com")]),
     ('"a..b c"@x.com', [("", '"a..b c"@x.com')]),
     # Such mailboxes exist, and the standard wants quotes around them.
@@ -138,6 +144,7 @@ ACCEPTED = [
      [("", "a@x.com"), ("", "b@x.com")]),
     ('"Contact mailto": a@x.com;, "Web":/b@x.com;',
      [("", "a@x.com"), ("", "/b@x.com")]),
+    ('"Automailto": a@x.com;', [("", "a@x.com")]),
     # Only mailto counts at the end of a longer name, and only there.
     ("Team IM: ann@x.com;", [("", "ann@x.com")]),
     ("Mailto list: ann@x.com;", [("", "ann@x.com")]),

@@ -1,10 +1,14 @@
-"""One address, such as ann@example.com or "Ann Lee"@example.com.
+r"""One address, such as ann@example.com or "Ann Lee"@example.com.
 
     address = local "@" domain
     local   = 1*(atext / ".") / quoted string of printable characters
     domain  = label *("." label)
 
 Beyond ASCII a local part and a label may hold letters, marks and numbers.
+In a quoted local part a backslash may only stand in front of a quote or
+another backslash. RFC 5322 allows it in front of anything and leaves it
+out, but whoever types "DOMAIN\bob"@example.com does not mean
+DOMAINbob@example.com.
 """
 import re
 import string
@@ -53,7 +57,11 @@ class Mailbox(Address):
 
 def shown(text: str) -> str:
     # repr, so that an invisible character next to an address can be seen.
-    return repr(text if len(text) <= SHOWN else text[:SHOWN - 3] + "...")
+    return repr(_cut(text))
+
+
+def _cut(text: str) -> str:
+    return text if len(text) <= SHOWN else text[:SHOWN - 3] + "..."
 
 
 def unescaped(text: str) -> str:
@@ -72,6 +80,7 @@ def mailbox(text: str, name: str = "") -> Mailbox:
     if parts is None:
         raise _not_an_address(text)
     address = Mailbox(name, *parts)
+    _check_escapes(text)
     _check_local_part(text, parts[0])
     unseen = UNSEEN.search(text)
     if unseen:
@@ -111,6 +120,17 @@ def _made_of(text: str, ascii_allowed: frozenset) -> bool:
     invisible character but those in UNSEEN."""
     return all(char in ascii_allowed if char.isascii()
                else unicodedata.category(char)[0] in "LMN" for char in text)
+
+
+def _check_escapes(text: str) -> None:
+    quoted = QUOTED.match(text)
+    for escaped in re.findall(r"\\(.)", quoted[1] if quoted else ""):
+        if escaped not in '"\\':
+            # Not shown with repr, which would type each backslash twice.
+            raise MessageError(
+                f"there is a backslash in front of {shown(escaped)} in "
+                f"{_cut(text)}; type it twice if it is part of the address, "
+                "or remove it")
 
 
 def _check_local_part(text: str, local: str) -> None:

@@ -24,9 +24,11 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 - Some lists that 0.1.0 sent to the right people are now refused: a recipient
   without a domain (`bob`), a link such as `mailto:ann@example.com`, text
   after `<address>`, a comment before an address or with another address in it,
-  a backslash in quotes around a whole address, spaces around the `@`, a name
-  in its encoded form (`=?utf-8?...?=`), and a group without its closing
-  semicolon. A name with a comma, semicolon, colon or `@` in it needs quotes:
+  a backslash in quotes around a whole address, a backslash in quotes before
+  the `@` that is not in front of a quote or another backslash
+  (`"DOMAIN\bob"@example.com`), spaces around the `@`, a name in its encoded
+  form (`=?utf-8?...?=`), and a group without its closing semicolon. A name
+  with a comma, semicolon, colon or `@` in it needs quotes:
   `"Doe, John" <john@example.com>`.
 - An address over the limits that email sets is refused before anything is
   sent: one of more than 254 bytes, or with a domain that has a part longer
