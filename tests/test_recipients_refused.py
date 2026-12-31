@@ -142,6 +142,8 @@ def test_a_list_that_is_not_clear_is_refused(field, typed):
     assert recipients.READ_BACK_FAILED not in refusal(**{field: typed})
 
 
+ENCODED = ("which mail software can take for the start of an encoded name; type "
+           "a name as plain text, and use an address without it")
 NAMED = ", as in \"Doe, John\" <john@example.com>"
 
 
@@ -162,8 +164,13 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ("a@x.com (b", ["the (", "'(b'", "never closed"]),
     ("Ann <a@x.com", ["the <", "'<a@x.com'", "never closed"]),
     ("a@x.com)", ["the )", "'a@x.com)'", "closes nothing"]),
-    ("=?utf-8?Q?Doe?= <j@x.com>", ["'=?utf-8?Q?Doe?= <j@x.com>'",
-                                  "encoded form", "plain text"]),
+    # Words that are true for a name and for an address, and the place.
+    ("=?utf-8?Q?Doe?= <j@x.com>", ["there is a =? in", ENCODED,
+                                  "'=?utf-8?Q?Doe?= <j@x.com>'"]),
+    ("a=?b@example.com", ["there is a =? in 'a=?b@example.com'", ENCODED]),
+    ("bob@example.com, " * 40 + '"Ann =\\?x" <ann@example.com>, b=?@x.com',
+     [r"there is a =\? in ", ENCODED,
+      r"""'le.com, bob@example.com, "Ann =\\?x" <ann@example.com>, b=...'"""]),
     ("mailto:a@x.com", ["'mailto:' starts a link", "the address alone"]),
     ("a@x.com, MAILTO : b@x.com;", ["'MAILTO:' starts a link",
                                    "the address alone"]),

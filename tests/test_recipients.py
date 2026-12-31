@@ -69,6 +69,12 @@ ACCEPTED = [
     ('"j@work; me" <j@x.com>', [("j@work; me", "j@x.com")]),
     ('"Ann \\"Bob\\" \\\\ Smith" <a@x.com>', [('Ann "Bob" \\ Smith',
                                                "a@x.com")]),
+    # No =? in it: the backslash belongs to the other one, not to the ?.
+    (r'"a=\\?b" <ann@x.com>, b@x.com (c=\\?d), "e=\\?f"@x.com',
+     [(r"a=\?b", "ann@x.com"), (r"c=\?d", "b@x.com"),
+      ("", r'"e=\\?f"@x.com')]),
+    ("Who = ? <a@x.com>, b?=c@x.com", [("Who = ?", "a@x.com"),
+                                      ("", "b?=c@x.com")]),
     ("Ann [EXT] <a@x.com>", [("Ann [EXT]", "a@x.com")]),
     ("Ann (Acme, London) <a@x.com>", [("Ann (Acme, London)", "a@x.com")]),
     ('Ann "Bob" Smith <a@x.com>', [('Ann "Bob" Smith', "a@x.com")]),

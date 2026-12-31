@@ -63,6 +63,8 @@ UNREADABLE = re.compile(CONTROL.pattern + "|[\u2028\u2029]")
 # an address backwards. U+200E, U+200F and U+061C cannot, and people who write
 # from right to left use them.
 TURNING = re.compile("[\u202a-\u202e\u2066-\u2069]")
+# The start of a name in its encoded form. In quotes =\? stands for it too.
+ENCODED_NAME = re.compile(r"=\\?\?")
 # <...>, which may hold a quoted string.
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
 # RFC 5322 2.1.1, in bytes and without the line break.
@@ -141,14 +143,14 @@ def _refuse_unreadable(text: str) -> None:
             f"there is an invisible character, U+{ord(turning[0]):04X} in "
             "Unicode, that changes the direction of text, in "
             f"{_around(text, turning.start())}; remove it")
-    # Mail programs decode this form, so they would show another name than
-    # the one typed. Looked for without backslashes, because in quotes =\?
-    # stands for =? too.
-    if "=?" in text.replace("\\", ""):
+    # Mail programs decode =?utf-8?...?=, so they would show another name than
+    # the one typed.
+    encoded = ENCODED_NAME.search(text)
+    if encoded:
         raise MessageError(
-            f"there is a =? in {_around(text, max(text.find('=?'), 0))}, "
-            "which starts a name in its encoded form; type the name as "
-            "plain text")
+            f"there is a {encoded[0]} in {_around(text, encoded.start())}, "
+            "which mail software can take for the start of an encoded name; "
+            "type a name as plain text, and use an address without it")
 
 
 # --- the list ---
