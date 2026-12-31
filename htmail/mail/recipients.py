@@ -284,7 +284,8 @@ def _in_brackets(entry: str, start: int, end: int) -> Address:
     quoted = unquoted(typed)
     # Quotes around all of a name say that it is one, whatever is in it.
     if quoted is not None:
-        return mailbox(address, _spaced(quoted))
+        same = _same_address(_without_quotes(quoted.strip()), address)
+        return mailbox(address, "" if same else _spaced(quoted))
     return _named(entry, typed, address)
 
 
@@ -337,14 +338,13 @@ def _in_quotes(entry: str, content: str) -> Address:
 
 def _named(entry: str, typed: str, address: str) -> Address:
     """An address with a name that is not in quotes. An @ in the name may be
-    a second recipient, unless the name is the address again."""
-    person = mailbox(address, _spaced(typed))
-    if "@" not in typed:
-        return person
-    # Some mail programs put an address that is a name in single quotes.
-    name = (typed[1:-1] if len(typed) > 1 and typed[0] == typed[-1]
-            and typed[0] in "'\"" else typed)
-    if _same_address(name, address):
+    a second recipient, unless the name is the address again. That says
+    nothing, and with its spaces collapsed it could be another address, so
+    it is left out here and in quotes."""
+    name = _without_quotes(typed)
+    same = _same_address(name, address)
+    person = mailbox(address, "" if same else _spaced(typed))
+    if same or "@" not in typed:
         return person
     if (_spaced(name).lower() == _spaced(address).lower()
             and len(name) <= MAX_ADDRESS):
@@ -354,6 +354,13 @@ def _named(entry: str, typed: str, address: str) -> Address:
             "differ; if this is one person, write "
             f'"{quoted}" <{address}>')
     raise several(entry)
+
+
+def _without_quotes(name: str) -> str:
+    """name without one pair of quotes around it. Some mail programs put an
+    address that is a name in single quotes."""
+    in_quotes = len(name) > 1 and name[0] == name[-1] and name[0] in "'\""
+    return name[1:-1] if in_quotes else name
 
 
 def _same_address(name: str, address: str) -> bool:
