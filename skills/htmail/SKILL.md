@@ -29,8 +29,10 @@ For an attachment, or a client that cannot show the form, save the email with
 | `save_preset` | `name`, `document` | `replace` | save the document as the user's own preset, `user:<slug>`, which the app lists |
 | `send_email` | `account_id`, `document`, `to` | `cc`, `bcc`, `reply_to`, `in_reply_to`, `references`, `message_id` | show the user a confirmation form, then send one email |
 
-`to`, `cc` and `bcc` are one string each, with addresses separated by
-commas. `references` is a list of Message-IDs.
+`to`, `cc`, `bcc` and `reply_to` are one string each, with addresses separated
+by commas, never semicolons. Write a name as `Ann Lee <ann@example.com>`, and
+put a name with a comma in it in quotes: `"Lee, Ann" <ann@example.com>`.
+`references` is a list of Message-IDs.
 
 ## Setup
 
