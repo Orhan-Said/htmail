@@ -59,6 +59,10 @@ from htmail.mail.links import refuse_code, refuse_link
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 # In a list Unicode's line and paragraph separators are line breaks too.
 UNREADABLE = re.compile(CONTROL.pattern + "|[\u2028\u2029]")
+# These can turn the text after them around, so that the message details show
+# an address backwards. U+200E, U+200F and U+061C cannot, and people who write
+# from right to left use them.
+TURNING = re.compile("[\u202a-\u202e\u2066-\u2069]")
 # <...>, which may hold a quoted string.
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
 # RFC 5322 2.1.1, in bytes and without the line break.
@@ -131,6 +135,12 @@ def _refuse_unreadable(text: str) -> None:
         raise MessageError(
             "there is a character that cannot be sent in "
             f"{_around(text, exc.start)}; remove it") from None
+    turning = TURNING.search(text)
+    if turning:
+        raise MessageError(
+            f"there is an invisible character, U+{ord(turning[0]):04X} in "
+            "Unicode, that changes the direction of text, in "
+            f"{_around(text, turning.start())}; remove it")
     # Mail programs decode this form, so they would show another name than
     # the one typed. Looked for without backslashes, because in quotes =\?
     # stands for =? too.

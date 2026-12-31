@@ -81,6 +81,17 @@ ACCEPTED = [
      [("Zo\u00eb", "zo\u00eb@stra\u00dfe.de"), ("", "B@X.com")]),
     ('"D\u00f6e, J" <j@x.com>', [("D\u00f6e, J", "j@x.com")]),
     ("\U0001f600 Fun <a@x.com>", [("\U0001f600 Fun", "a@x.com")]),
+    # Names written from right to left, one with the mark U+200F that keeps a
+    # full stop on their side, and the marks U+200E and U+061C.
+    ("\u05d3\u05e0\u05d4 \u05db\u05d4\u05df <dana@x.com>, bob@x.com",
+     [("\u05d3\u05e0\u05d4 \u05db\u05d4\u05df", "dana@x.com"),
+      ("", "bob@x.com")]),
+    ("dana@x.com (\u05d3\u05e0\u05d4 \u05db.\u200f)",
+     [("\u05d3\u05e0\u05d4 \u05db.\u200f", "dana@x.com")]),
+    ('"\u0645\u062d\u0645\u062f\u060c \u0639\u0644\u064a\u061c" <ali@x.com>',
+     [("\u0645\u062d\u0645\u062f\u060c \u0639\u0644\u064a\u061c", "ali@x.com")]),
+    ("\u0639\u0644\u064a (IBM\u200e) <ali@x.com>",
+     [("\u0639\u0644\u064a (IBM\u200e)", "ali@x.com")]),
     # The address as its own name, the way mail programs copy a contact.
     ("ann@x.com <ann@x.com>, bob@x.com",
      [("ann@x.com", "ann@x.com"), ("", "bob@x.com")]),

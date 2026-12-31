@@ -294,6 +294,32 @@ def test_no_address_holds_a_character_that_nobody_can_see():
                 recipients.parse_recipients(typed, "to", "To")
 
 
+@pytest.mark.parametrize("field", ["to", "cc", "bcc", "reply_to"])
+@pytest.mark.parametrize("typed", [
+    "Ann{} <ann@x.com>", '"Lee, {}Ann" <ann@x.com>', "ann@x.com (Ann{})",
+    "Te{}am: ann@x.com;", '"Team{}": ann@x.com;', "Team{}:;", "a{}nn@x.com",
+    "ann@x{}.com", "{}ann@x.com", "ann@x.com{}", '"a{}nn"@x.com',
+    "bob@x.com, {}, ann@x.com"])
+def test_no_character_that_changes_the_direction_of_text(field, typed):
+    """With one in a name, the message details showed the address backwards."""
+    for char, number in (
+            ("\u202a", "202A"), ("\u202b", "202B"), ("\u202c", "202C"),
+            ("\u202d", "202D"), ("\u202e", "202E"), ("\u2066", "2066"),
+            ("\u2067", "2067"), ("\u2068", "2068"), ("\u2069", "2069")):
+        message = refusal(**{field: typed.format(char)})
+        assert (f"there is an invisible character, U+{number} in Unicode, "
+                "that changes the direction of text, in ") in message
+        # Its place is shown, and the character itself is not.
+        assert f"\\u{number.lower()}" in message
+        assert char not in message
+        assert message.endswith("; remove it")
+
+
+def test_a_character_that_changes_the_direction_is_found_in_a_long_list():
+    message = refusal(to="bob@x.com, " * 50 + "Ann Lee\u202e <ann@x.com>")
+    assert r"bob@x.com, bob@x.com, Ann Lee\u202e <ann@x.com>'" in message
+
+
 @pytest.mark.parametrize("typed", [
     "John.Smith@x.com <john.smith@x.com>", "ann@x.com (Ann@x.com)",
     '"Ann  Lee"@x.com <"Ann Lee"@x.com>', '\'Ann@x.com\' <ann@x.com>',
