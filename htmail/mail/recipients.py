@@ -297,6 +297,7 @@ def _address_after(entry: str, brackets: str, after: str) -> MessageError:
         return several(entry)
     inner = after[1:-1].strip() if ANGLE.fullmatch(after) else after
     if split(inner):
+        mailbox(inner)      # or the advice would move a bad address
         return MessageError(
             f"the address in {shown(entry)} goes between < and >, and the "
             "name in front of them, as in Ann <ann@example.com>")
@@ -327,9 +328,13 @@ def _in_quotes(entry: str, content: str) -> Address:
             f"there is a backslash in the quotes around {shown(content)}; "
             "take these outer quotes away, and each backslash in front of a "
             "quote")
-    if split(content) or "@" not in content:
+    several_typed = content.count("@") > 1
+    apart = "<>(),;" if several_typed else "<>()"
+    # One word is an address, mistyped or not, and mailbox says how.
+    if (split(content) or "@" not in content
+            or not any(c.isspace() or c in apart for c in content)):
         return mailbox(content)
-    if content.count("@") > 1:
+    if several_typed:
         raise MessageError(
             f"{shown(entry)} has more than one address in one pair of "
             "quotes; take the quotes away and separate addresses with commas")

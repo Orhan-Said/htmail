@@ -64,8 +64,12 @@ class Mailbox(Address):
 
 
 def shown(text: str) -> str:
-    # repr, so that an invisible character next to an address can be seen.
-    return repr(_cut(text))
+    """text in quotes and cut, with a code such as \\u200b in place of each
+    character that nobody can see. repr does that for all but the UNSEEN,
+    which it takes for letters."""
+    return UNSEEN.sub(
+        lambda char: char[0].encode("unicode_escape").decode("ascii"),
+        repr(_cut(text)))
 
 
 def _cut(text: str) -> str:
@@ -88,13 +92,14 @@ def mailbox(text: str, name: str = "") -> Mailbox:
     if parts is None:
         raise _not_an_address(text)
     address = Mailbox(name, *parts, text)
-    _check_escapes(text)
-    _check_local_part(text, parts[0])
+    # First, because the other messages show the address.
     unseen = UNSEEN.search(text)
     if unseen:
         raise MessageError(
             f"there is an invisible character, U+{ord(unseen[0]):04X} in "
             f"Unicode, in {shown(text)}; remove it")
+    _check_escapes(text)
+    _check_local_part(text, parts[0])
     _check_domain(text, parts[1])
     size = len(address.addr_spec.encode())
     if size > MAX_ADDRESS:
@@ -220,7 +225,9 @@ def _not_an_address(text: str) -> MessageError:
             "<john@example.com>")
     if text[0] == "@":
         return _nothing_before_the_at(text)
-    if split(text.split()[-1]):
+    last = text.split()[-1]
+    if split(last):
+        mailbox(last)       # or the advice would move a bad address
         return MessageError(
             f"{said} has text before the address; put the address in angle "
             "brackets, as in Bob Smith <bob@example.com>")

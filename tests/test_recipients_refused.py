@@ -159,7 +159,21 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ("Bob Smith bob@x.com", ["'Bob Smith bob@x.com'", "angle brackets",
                              "Bob Smith <bob@example.com>"]),
     ('"a@x.com, b@x.com"', ["one pair of quotes", COMMAS]),
-    ('"Ann <a@x.com>"', ["quotes", '"Ann" <ann@example.com>']),
+    ('"Ann <a@x.com>"', ["has more than an address in quotes",
+                         '"Ann" <ann@example.com>']),
+    ('"a@x.com (Ann)"', ["has more than an address in quotes"]),
+    ('"Ann a@x.com"', ["has more than an address in quotes"]),
+    ('"<a@x.com>"', ["has more than an address in quotes"]),
+    # Quotes around a mistyped address: what is wrong with the address.
+    ('"@x.com"', ["there is nothing before the @ in '@x.com'"]),
+    ('"a@"', ["'a@' is not one email address"]),
+    ('"a@x..com"', ["'a@x..com' is not one email address"]),
+    ('"a@[1.2.3.4]"', ["'a@[1.2.3.4]' uses a domain literal"]),
+    ('"a@x.com."', ["'a@x.com.' is not one email address"]),
+    ('"a@x.com,"', ["'a@x.com,' is not one email address"]),
+    ('"a@x.com\u200b"', [r"'a@x.com\u200b' is not one email address"]),
+    ('"a@@x.com"', ["'a@@x.com' has more than one @ in it"]),
+    ('"a@x.com;b@x.com"', ["more than one address in one pair of quotes"]),
     ('a@x.com, "b@x.com', ["the \"", "never closed"]),
     ("a@x.com (b", ["the (", "'(b'", "never closed"]),
     ("Ann <a@x.com", ["the <", "'<a@x.com'", "never closed"]),
@@ -192,7 +206,11 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ('"a@x.com": b@x.com', ["a group's name", COMMAS]),
     ("a@[1.2.3.4]", ["'a@[1.2.3.4]'", "domain literal", "a domain name"]),
     ("a@x.com,\nb@x.com", ["line break", r"'a@x.com,\nb@x.com'", "remove"]),
-    ("a\ufe0f@x.com", ["U+FE0F", "'a\ufe0f@x.com'", "remove"]),
+    ("a\ufe0f@x.com", ["U+FE0F", r"'a\ufe0f@x.com'", "remove"]),
+    # The invisible character first: the backslash is not what is in the way.
+    ('"a\\b\u3164"@x.com', ["an invisible character, U+3164 in Unicode",
+                            r"""'"a\\b\u3164"@x.com'"""]),
+    ("Ann\U000e0100 a@x.com", [r"'Ann\U000e0100 a@x.com' has text before"]),
     ("Ann\ufe0f <a@x\U000e0100.com>", ["U+E0100", "remove"]),
     ('"a@x.com\u3164"', ["U+3164", "remove"]),
     ('"a[b"@x.com', ["a [ in", "'\"a[b\"@x.com'", "without it"]),
@@ -221,6 +239,12 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     (r'"' + "a" * 99 + r'\b"@x.com', ["in front of 'b'", "aaa...;"]),
     ("<Ann> <a@x.com>", ["the address in '<Ann> <a@x.com>' goes between",
                          "the name in front"]),
+    # What stands there is no good address: what is wrong with it.
+    ("<Ann> ...@x.com", ["only dots before the @ in '...@x.com'"]),
+    ("<Ann> <a@-x.com>", ["the domain in 'a@-x.com'", "hyphen"]),
+    ("<Ann> //site.example/a@x.com", ["'//site.example/a@x.com' looks like"]),
+    ("Bob Smith ...@x.com", ["only dots before the @ in '...@x.com'"]),
+    ("Bob site.example/a@x.com", ["'site.example/a@x.com' looks like a link"]),
     ("<a@x.com> b@x.com", ["'<a@x.com> b@x.com'", COMMAS]),
     ("<Ann> a@x.com b@x.com", ["'<Ann> a@x.com b@x.com'", COMMAS]),
     ('""@x.com', ["nothing before the @", "'\"\"@x.com'"]),
@@ -289,6 +313,23 @@ def test_no_advice_about_commas_where_it_would_add_someone(typed):
     assert COMMAS not in refusal(to=typed)
 
 
+@pytest.mark.parametrize("address", [
+    "a@x.com", '"a b"@x.com', "a..b@x.com", "...@x.com", "a@-x.com",
+    "a@x-.com", "a\ufe0f@x.com", '"a\\b"@x.com', '"a["@x.com',
+    "//site.example/a@x.com", "a@" + "b" * 64 + ".com", "a@\u0301x.com",
+    "a" * 250 + "@x.com", "a@x..com", "a@[1.2.3.4]", '""@x.com'])
+@pytest.mark.parametrize("typed, says, retyped", [
+    ("<Ann> {}", "goes between < and >", "Ann <{}>"),
+    ("<Ann> <{}>", "goes between < and >", "Ann <{}>"),
+    ("Bob Smith {}", "put the address in angle brackets", "Bob Smith <{}>")])
+def test_an_address_is_only_sent_elsewhere_if_it_is_good(
+        typed, says, retyped, address):
+    if says in refusal(to=typed.format(address)):
+        assert len(envelope(build(to=retyped.format(address)))[1]) == 1
+    else:
+        assert address not in ("a@x.com", "a..b@x.com")
+
+
 def test_no_address_holds_a_character_that_nobody_can_see():
     # They count as letters or marks. All of Unicode that does and has the
     # property Default_Ignorable_Code_Point.
@@ -296,9 +337,14 @@ def test_no_address_holds_a_character_that_nobody_can_see():
               0x180f, 0x3164, *range(0xfe00, 0xfe10), 0xffa0,
               *range(0xe0100, 0xe01f0)]
     for number in unseen:
-        for typed in (f"a{chr(number)}@x.com", f"a@{chr(number)}x.com"):
-            with pytest.raises(MessageError, match=f"U\\+{number:04X} "):
+        for typed in (f"a{chr(number)}@x.com", f"a@{chr(number)}x.com",
+                      f'"a{chr(number)}\\b"@x.com'):
+            with pytest.raises(MessageError, match=f"U\\+{number:04X} ") as said:
                 recipients.parse_recipients(typed, "to", "To")
+            # Shown as its number in the address too.
+            assert chr(number) not in str(said.value)
+            code = f"u{number:04x}" if number < 0x10000 else f"U{number:08x}"
+            assert f"\\{code}" in str(said.value)
 
 
 @pytest.mark.parametrize("field", ["to", "cc", "bcc", "reply_to"])
