@@ -136,6 +136,15 @@ ACCEPTED = [
     ('"mailto": a@x.com;, "Im" : b@x.com;', [("", "a@x.com"), ("", "b@x.com")]),
     ("Mail to: a@x.com;, HTTP team: b@x.com;",
      [("", "a@x.com"), ("", "b@x.com")]),
+    ('"Contact mailto": a@x.com;, "Web":/b@x.com;',
+     [("", "a@x.com"), ("", "/b@x.com")]),
+    # Only mailto counts at the end of a longer name, and only there.
+    ("Team IM: ann@x.com;", [("", "ann@x.com")]),
+    ("Mailto list: ann@x.com;", [("", "ann@x.com")]),
+    # A colon in brackets or quotes is not the group's own.
+    ("Team (see http://wiki/team): ann@example.com, bob@example.com;",
+     [("", "ann@example.com"), ("", "bob@example.com")]),
+    ('Team "a://b": a@x.com;', [("", "a@x.com")]),
     # A line separator and a paragraph separator around the whole list.
     ("\u2028a@x.com, b@x.com\u2029\u2028", [("", "a@x.com"), ("", "b@x.com")]),
 ]

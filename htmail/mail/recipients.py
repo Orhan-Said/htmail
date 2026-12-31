@@ -59,12 +59,15 @@ UNREADABLE = re.compile(CONTROL.pattern + "|[\u2028\u2029]")
 # <...>, which may hold a quoted string.
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
 # What starts a link and could also be typed as the name of a group. Most of
-# these stand before an address or a number without a //, and any other link
-# is known by its //. "news" is left out on purpose, because it is a likely
-# name for a group.
-LINKS = frozenset({"mailto", "http", "https", "ftp", "sip", "sips", "xmpp",
-                   "im", "acct", "pres", "cid", "mid", "smtp", "skype",
-                   "callto", "facetime", "tel", "sms"})
+# these stand before an address or a number, and other links are known by
+# the / or ? after the colon. "news" is left out on purpose, because it is a
+# likely name for a group.
+LINKS = frozenset({"http", "https", "ftp", "sip", "sips", "xmpp", "im",
+                   "acct", "pres", "cid", "mid", "smtp", "skype", "callto",
+                   "facetime", "tel", "sms"})
+# Also after other words, as in "Contact mailto:ann@example.com;". The names
+# above are not looked for there: "Team IM" is an ordinary name.
+MAILTO = re.compile(r"\bmailto$")
 # RFC 5322 2.1.1, in bytes and without the line break.
 MAX_LINE = 998
 # In quotes, or its semicolon would read as part of the sentence.
@@ -199,7 +202,7 @@ def _entries(text: str) -> list[Address | Group]:
                 "separate addresses with commas, and put a name with a "
                 "semicolon in it in quotes")
         if char == ":":
-            group = (_group_name(piece, text[start:], marks[index + 1:]), [])
+            group = (_group_name(piece, text[at + 1:], marks[index + 1:]), [])
         elif piece:
             (entries if group is None else group[1]).append(_person(piece))
         if char == ";" and group is not None:
@@ -213,22 +216,17 @@ def _entries(text: str) -> list[Address | Group]:
     return entries
 
 
-def _group_name(typed: str, rest: str,
+def _group_name(typed: str, after: str,
                 following: list[tuple[str, int]]) -> str:
-    """The name in front of the colon, where rest starts with both."""
+    """The name of a group, checked. after is the text behind its colon."""
     quoted = unquoted(typed)
     name = _spaced(typed if quoted is None else quoted)
     if not name:
-        raise MessageError(f"the colon in {shown(rest.strip())} needs the "
+        raise MessageError(f"the colon in {shown(':' + after)} needs the "
                            "name of a group before it, as in "
                            f"{GROUP_EXAMPLE}")
-    # A link that ends in a semicolon has the form of a group, and what is
-    # in it is often no address: mailto:?subject=ann@example.com;
-    if quoted is None and (name.lower() in LINKS or rest.partition(":")[2]
-                           .lstrip().startswith("//")):
-        raise MessageError(
-            f"{shown(typed + ':')} starts a link; type the address alone, as "
-            "in ann@example.com, or put quotes around the name of a group")
+    if quoted is None:
+        _refuse_link(typed, after)
     # In quotes too: "a@x.com": b@x.com; would go to b alone.
     if "@" in name:
         raise MessageError(
@@ -242,6 +240,23 @@ def _group_name(typed: str, rest: str,
             f"group, remove {shown(typed + ':')} or put a name with a colon "
             "in it in quotes")
     return name
+
+
+def _refuse_link(typed: str, after: str) -> None:
+    """A link that ends in a semicolon has the form of a group, and what is
+    in it is often no address: mailto:?subject=ann@example.com;"""
+    name, sign = typed.lower(), after.lstrip()[:1]
+    if MAILTO.search(name):
+        found = f"{shown(typed[-len('mailto'):] + ':')} starts a link"
+    elif name in LINKS:
+        found = f"{shown(typed + ':')} starts a link"
+    elif sign in {"/", "?"}:
+        found = f"there is a {sign} after {shown(typed + ':')}, as in a link"
+    else:
+        return
+    raise MessageError(
+        f"{found}; type the address alone, as in ann@example.com, or put "
+        "quotes around the name of a group")
 
 
 # --- one person ---
@@ -261,6 +276,10 @@ def _person(entry: str) -> Address:
 def _in_brackets(entry: str, start: int, end: int) -> Address:
     typed, after = entry[:start].strip(), entry[end:].strip()
     address = entry[start + 1:end - 1].strip()
+    if "@" in after and entry.count("@") == 1:
+        raise MessageError(
+            f"the address in {shown(entry)} goes between < and >, and the "
+            "name in front of them, as in Ann <ann@example.com>")
     if "@" in after:
         raise several(entry)
     if after:
@@ -295,8 +314,8 @@ def _in_quotes(entry: str, content: str) -> Address:
     if "@" in content and "\\" in content:
         raise MessageError(
             f"there is a backslash in the quotes around {shown(content)}; "
-            "write the address without quotes, and put only a name in them, "
-            'as in "Ann" <ann@example.com>')
+            "take these outer quotes away, and each backslash in front of a "
+            "quote")
     if split(content) or "@" not in content:
         return mailbox(content)
     if content.count("@") > 1:

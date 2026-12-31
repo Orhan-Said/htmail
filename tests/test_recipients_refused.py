@@ -109,6 +109,12 @@ REFUSED = [
     "SMTP:a@x.com;", "skype:a@x.com;", "callto:a@x.com;",
     "facetime:a@x.com;", "tel:+15550100@x.com;", "sms: +15550100@x.com;",
     "Team: b@x.com, mailto:a@x.com;", '"Web"://a@x.com;, mailto:a@x.com;',
+    'Links "x:y"://x.org/alice@example.com;', "Web (a:b): //x.org/a@x.com;",
+    "file:/home/ann@x.org;", "Team:/a@x.com;", "Team: /a@x.com;",
+    "Team:?subject=a@x.com;", "Team: ?subject=a@x.com;",
+    "Email mailto:?subject=ann@example.com,bob@example.com;",
+    "Contact mailto:ann%2Bnews@x.com;", "Contact  MailTo : ann@x.com;",
+    "url=mailto:ann@x.com;",
     # Not an address.
     "a @x.com", "a@ x.com", "a @ x.com", "a@", "@x.com", "@", "a@@x.com",
     "a@b@x.com", "a@x..com", "a@.x.com", "a@x.com.", "a@[1.2.3.4]",
@@ -158,7 +164,14 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
                                    "the address alone"]),
     ("https://x.org/a@x.com;", ["'https:' starts a link",
                                 "the address alone"]),
-    ("Our site: //x.org/a@x.com;", ["'Our site:' starts a link", "quotes"]),
+    ("Our site: //x.org/a@x.com;", ["there is a / after 'Our site:'",
+                                    "as in a link", "the address alone",
+                                    "quotes around the name of a group"]),
+    ("Team:?subject=a@x.com;", ["there is a ? after 'Team:'",
+                                "as in a link", "the address alone",
+                                "quotes around the name of a group"]),
+    ("Contact MailTo:a@x.com;", ["'MailTo:' starts a link",
+                                 "quotes around the name of a group"]),
     ("Sales: a@x.com", ["the colon after 'Sales'", "remove 'Sales:'",
                         'as in "Team: ann@example.com;"; if']),
     ("A: b: a@x.com;", ["the colon after 'A'", "remove 'A:'"]),
@@ -174,9 +187,16 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ("a\ud800@x.com", ["cannot be sent", r"\ud800", "remove"]),
     ("a@x.com\u200b", [r"'a@x.com\u200b'", "is not one email address"]),
     ('"DOMAIN\\bob@x.com"', ["a backslash", r"DOMAIN\\bob@x.com",
-                              "without quotes"]),
-    ('"Ann \\"Lee\\" <a@x.com>"', ["a backslash",
-                                   '"Ann" <ann@example.com>']),
+                              "take these outer quotes away"]),
+    (r'"\"a b\"@x.com"', ["a backslash", "take these outer quotes away",
+                          "backslash in front of a quote"]),
+    ("<Ann> a@x.com", ["'<Ann> a@x.com'", "between < and >", "in front",
+                       "Ann <ann@example.com>"]),
+    ("<> a@x.com", ["'<> a@x.com'", "between < and >"]),
+    ("<Ann> <a@x.com>", ["the address in '<Ann> <a@x.com>' goes between",
+                         "the name in front"]),
+    ("<a@x.com> b@x.com", ["'<a@x.com> b@x.com'", COMMAS]),
+    ("<Ann> a@x.com b@x.com", ["'<Ann> a@x.com b@x.com'", COMMAS]),
     ('""@x.com', ["nothing before the @", "'\"\"@x.com'"]),
     ("@x.com", ["nothing before the @", "'@x.com'"]),
     ("Ann <..@x.com>", ["only dots before the @", "'..@x.com'"]),
@@ -208,10 +228,22 @@ def test_a_refusal_names_the_entry_and_says_what_to_change(typed, said):
         assert [part for part in said if part not in message] == []
 
 
+@pytest.mark.parametrize("typed, reached", [
+    (r'"\"a b\"@x.com"', '"a b"@x.com'),
+    (r'"Ann \"Lee\" <a@x.com>"', "a@x.com"), (r'"DOMAIN\bob@x.com"', None)])
+def test_the_advice_about_outer_quotes_can_be_followed(typed, reached):
+    assert "take these outer quotes away" in refusal(to=typed)
+    retyped = typed[1:-1].replace(r'\"', '"')
+    if reached is None:   # An address with a backslash is still none.
+        assert "is not one email address" in refusal(to=retyped)
+    else:
+        assert envelope(build(to=retyped))[1] == [reached]
+
+
 @pytest.mark.parametrize("typed", [
     "Doe, John <j@x.com>", "Bob Smith bob@x.com", "mailto:a@x.com",
     "a@x.com bob", "a@[1.2.3.4]", "a @x.com", '"john smith"',
-    "Ann@x.com <ann@x.com>", "(a@x.com)", "a@x.com <Ann>"])
+    "Ann@x.com <ann@x.com>", "(a@x.com)", "a@x.com <Ann>", "<Ann> a@x.com"])
 def test_no_advice_about_commas_where_it_would_add_someone(typed):
     assert COMMAS not in refusal(to=typed)
 
