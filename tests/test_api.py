@@ -3,6 +3,7 @@ from typing import ClassVar
 import pytest
 
 from htmail import app as app_module
+from htmail.mail.message import envelope
 
 
 @pytest.fixture
@@ -425,6 +426,24 @@ class TestSend:
         assert r.status_code == 400
         assert r.get_json()["error"].startswith("reply-to: ")
         assert sent == []
+
+    def test_nobody_in_a_comment_gets_the_message(self, client, monkeypatch):
+        """The \\) ends no comment, so bob is part of one, and once got
+        the message."""
+        sent = self._capture(monkeypatch)
+        account = make_account(client, password="pw")
+        for comment, reached in (
+                ("(old \\), bob (b \\())", ["ann@x.com", "jane@x.com"]),
+                ("(old \\), bob@x.com (b \\())", None)):
+            r = client.post("/api/send", headers=headers(), json={
+                "document": a_doc(),
+                "account_id": account["id"],
+                "options": {"to": f"ann@x.com {comment}, jane@x.com"},
+            })
+            assert r.status_code == (200 if reached else 400)
+            assert [envelope(msg)[1] for msg in sent] == (
+                [reached] if reached else [])
+            sent.clear()
 
     def test_send_without_a_password_is_502_with_guidance(self, client):
         account = make_account(client)

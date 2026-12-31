@@ -1,13 +1,14 @@
 """Random and hostile lists: each reaches everyone typed or is refused, and
 is answered quickly."""
 import random
+import re
 import time
 
 import pytest
 
 from htmail.mail import recipients
 from htmail.mail.message import MAX_ADDRESS_FIELD, MessageError
-from tests.recipient_lists import as_read, build, people
+from tests.recipient_lists import build
 
 # --- random lists ---
 
@@ -19,7 +20,7 @@ from tests.recipient_lists import as_read, build, people
 SEPARATORS = [",", ";", ":"]
 SPACES = [" ", "\t", "\u00a0"]
 WORDS = ["Bob", "Zo\u00eb", "J.", "x.com", "\\w", "'", "/", "|", "=", "-", "."]
-ODD = ["(", ")", "<", ">", "[", "]", '"', "\u200b", "\uff0c", *SPACES,
+ODD = ["(", ")", "<", ">", "[", "]", '"', "\\", "\u200b", "\uff0c", *SPACES,
        *SEPARATORS, *WORDS]
 # Next to one of these a piece ends. Any other two pieces get a space
 # between them, or u1@x.com and Bob would be typed as the address u1@x.comBob.
@@ -35,7 +36,8 @@ class Pieces:
         text = self.rng.choice([
             "u{}@x.com", "u{}@x.com", "\u00e9{}@b\u00fccher.de", '"u {}"@x.com',
             "u..{}@localhost"]).format(self.made)
-        return text, [text]
+        # Stray dots get the quotes that the standard wants.
+        return text, [re.sub(r"^(u\.\.\d+)@", r'"\1"@', text)]
 
     def copied(self):
         text, addresses = self.address()
@@ -66,6 +68,7 @@ class Pieces:
             lambda: [self.word(), self.word(), *angle],
             lambda: [self.quoted(), *angle], lambda: [self.copied()],
             lambda: [self.address(), ("(Bob, x)", [])],
+            lambda: [self.address(), ("(\\), Bob (\\()", [])],
             lambda: [self.quoted()], lambda: [self.wrapped("<", ">")],
             lambda: [self.address(), self.wrapped("(", ")")]])()
 
@@ -121,8 +124,7 @@ def test_random_lists_reach_everyone_typed_or_are_refused():
         try:
             entries = recipients.parse_recipients(typed, "to", "To")
         except MessageError as exc:
-            # The rules refuse, not the guard: what is left for it are
-            # groups without an address, where a long header folds.
+            # The rules refuse, not the guard: nothing is left for it.
             assert recipients.READ_BACK_FAILED not in str(exc), typed
             continue
         reached = [address.addr_spec for entry in entries
@@ -130,27 +132,6 @@ def test_random_lists_reach_everyone_typed_or_are_refused():
         assert reached == must_reach(made), typed
         accepted += len(reached) > 1
     assert accepted > 600
-
-
-def test_a_group_that_python_folds_wrongly_is_never_sent():
-    """Python writes an empty group whose name is not ASCII as one encoded
-    word, with its colon and semicolon, if it lands on a fold. A reader
-    then finds one more address."""
-    for length in range(1, 80):
-        local = "a" * length
-        msg = build(to=f"J. Bob <{local}@x.com>, Zo\u00eb:;")
-        assert people(as_read(msg, "To")) == [("J. Bob", f"{local}@x.com")]
-    sent = 0
-    for length in range(1, 80):
-        # Without an address in the field the groups are written.
-        try:
-            msg = build(cc=f"{'a' * length}:;, Zo\u00eb:;")
-        except MessageError as exc:
-            assert recipients.READ_BACK_FAILED in str(exc)
-        else:
-            assert people(as_read(msg, "Cc")) == []
-            sent += 1
-    assert sent > 40
 
 
 # --- size ---

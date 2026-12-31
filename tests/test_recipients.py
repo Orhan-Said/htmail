@@ -8,6 +8,7 @@ from tests.recipient_lists import (
     build,
     people,
     raw_value,
+    read_people,
     refusal,
 )
 
@@ -21,6 +22,21 @@ ACCEPTED = [
     ("a@x.com (Ann)", [("Ann", "a@x.com")]),
     ("a@x.com(Ann (at home; now))", [("Ann (at home; now)", "a@x.com")]),
     ("a@x.com ()", [("", "a@x.com")]),
+    # In a comment a backslash belongs to the character after it, so \) does
+    # not end one, and what follows is no recipient.
+    ("ann@example.com (old \\), bob (backup \\()), jane@example.com",
+     [("old ), bob (backup ()", "ann@example.com"),
+      ("", "jane@example.com")]),
+    ("Team: ann@example.com (old \\), bob (backup \\()), jane@example.com;",
+     [("old ), bob (backup ()", "ann@example.com"),
+      ("", "jane@example.com")]),
+    ("a@x.com (Ann \\) Smith)", [("Ann ) Smith", "a@x.com")]),
+    ("a@x.com (Ann \\(Bob\\)), b@x.com",
+     [("Ann (Bob)", "a@x.com"), ("", "b@x.com")]),
+    ("a@x.com (Ann \\\\), b@x.com", [("Ann \\", "a@x.com"), ("", "b@x.com")]),
+    ("a@x.com (\\A(\\\\\\)\\\\n))", [("A(\\)\\n)", "a@x.com")]),
+    ("Team: a@x.com (old \\);, bob (backup \\()), b@x.com;",
+     [("old );, bob (backup ()", "a@x.com"), ("", "b@x.com")]),
     ('"" <a@x.com>', [("", "a@x.com")]),
     # Lists.
     ("a@x.com, b@x.com", [("", "a@x.com"), ("", "b@x.com")]),
@@ -69,24 +85,32 @@ ACCEPTED = [
     ("ann@x.com <ann@x.com>, bob@x.com",
      [("ann@x.com", "ann@x.com"), ("", "bob@x.com")]),
     ("ann@X.com <ann@x.com>", [("ann@X.com", "ann@x.com")]),
-    ("Ann@X.com <ann@x.com>", [("Ann@X.com", "ann@x.com")]),
+    ("Ann@X.com <Ann@x.com>", [("Ann@X.com", "Ann@x.com")]),
+    ('"Ann@X.com" <ann@x.com>', [("Ann@X.com", "ann@x.com")]),
+    ('"Ann  Lee"@x.com <"Ann  Lee"@X.com>',
+     [('"Ann Lee"@x.com', '"Ann  Lee"@X.com')]),
     ("'ann@x.com' <ann@x.com>", [("'ann@x.com'", "ann@x.com")]),
     ('"ann@x.com" <ann@x.com>', [("ann@x.com", "ann@x.com")]),
     ("ann@x.com (ann@x.com)", [("ann@x.com", "ann@x.com")]),
-    ('ann@x.com ("Ann@x.com")', [('"Ann@x.com"', "ann@x.com")]),
+    ('ann@x.com ("ann@X.com")', [('"ann@X.com"', "ann@x.com")]),
     # Local parts.
     ('"foo@bar"@x.com', [("", '"foo@bar"@x.com')]),
     ('Foo <"foo> bar"@x.com>', [("Foo", '"foo> bar"@x.com')]),
     ('"a\\"b\\\\c"@x.com', [("", '"a\\"b\\\\c"@x.com')]),
     ('"abc"@x.com', [("", "abc@x.com")]),
-    # The space keeps these quotes on, so the stray dots are safe in them.
     ('"a..b c"@x.com', [("", '"a..b c"@x.com')]),
+    # Such mailboxes exist, and the standard wants quotes around them.
     ("a..b@x.com, .c@x.com, d.@x.com",
-     [("", "a..b@x.com"), ("", ".c@x.com"), ("", "d.@x.com")]),
+     [("", '"a..b"@x.com'), ("", '".c"@x.com'), ("", '"d."@x.com')]),
+    ('"a..b"@x.com, ".c"@x.com, Dan <"d."@x.com>',
+     [("", '"a..b"@x.com'), ("", '".c"@x.com'), ("Dan", '"d."@x.com')]),
+    ('"a..b@x.com", .\u00e9@x.com',
+     [("", '"a..b"@x.com'), ("", '".\u00e9"@x.com')]),
     ("a!#$%&'*+-/?=^_`{|}~b@x.com", [("", "a!#$%&'*+-/?=^_`{|}~b@x.com")]),
     # Domains.
     ("me@localhost", [("", "me@localhost")]),
     ("a@my_host-1.x.com", [("", "a@my_host-1.x.com")]),
+    ("a@_a.x--y_.com", [("", "a@_a.x--y_.com")]),
     ("\u00e9@x.com, Zo\u00eb <z@b\u00fccher.de>",
      [("", "\u00e9@x.com"), ("Zo\u00eb", "z@b\u00fccher.de")]),
     # A combining accent and a vowel sign: letters to their readers.
@@ -104,6 +128,14 @@ ACCEPTED = [
      [("", "a@x.com"), ("", "b@x.com")]),
     ("Undisclosed:;, a@x.com", [("", "a@x.com")]),
     ("\u00c9quipe: a@x.com;", [("", "a@x.com")]),
+    ("\u00c9quipe:;, a@x.com", [("", "a@x.com")]),
+    ("Team:a@x.com;", [("", "a@x.com")]),
+    # In quotes it is a name, even one that a link could start with.
+    ('"mailto": a@x.com;, "Im" : b@x.com;', [("", "a@x.com"), ("", "b@x.com")]),
+    ("Mail to: a@x.com;, HTTP team: b@x.com;",
+     [("", "a@x.com"), ("", "b@x.com")]),
+    # A line separator and a paragraph separator around the whole list.
+    ("\u2028a@x.com, b@x.com\u2029\u2028", [("", "a@x.com"), ("", "b@x.com")]),
 ]
 
 
@@ -121,18 +153,18 @@ def test_an_accepted_list_reaches_exactly_the_people_typed(
         assert as_read(msg, "Bcc") is None
         assert not any(a.encode() in wire_bytes(msg) for a in addresses)
     else:
-        assert people(as_read(msg, HEADERS[field])) == expected
+        assert read_people(msg, HEADERS[field]) == expected
 
 
 @pytest.mark.parametrize("typed, expected", ACCEPTED)
 def test_an_accepted_reply_to_names_the_same_people(typed, expected):
     msg = build(reply_to=typed)
-    assert people(as_read(msg, "Reply-To")) == expected
+    assert read_people(msg, "Reply-To") == expected
     assert envelope(msg)[1] == ["first@y.example"]
 
 
-# Written as groups, these two put their ; on a new line, encoded, FIVE from
-# Python 3.15 on. Other mail programs then lost or invented someone.
+# Python wrote these two as groups with the ; on a new line, encoded, FIVE
+# from 3.15 on. Other mail programs then lost or invented someone.
 TWO = [("Carol Jones", "carol@example.com"),
        ("Zo\u00eb Martin", "zo@example.com")]
 FIVE = [("Carol", "carol@example.com"), ("Dave", "dave@example.com"),
@@ -154,7 +186,7 @@ def a_team(members) -> str:
 def test_the_members_of_a_group_are_written_as_a_plain_list(
         field, typed, expected):
     msg = build(**{field: typed})
-    assert people(as_read(msg, HEADERS[field])) == expected
+    assert read_people(msg, HEADERS[field]) == expected
     sent = raw_value(msg, HEADERS[field])
     assert [mark for mark in (":", ";", "=3B", "=3A", "Team", "Nobody",
                               "quipe") if mark in sent] == []
@@ -162,10 +194,27 @@ def test_the_members_of_a_group_are_written_as_a_plain_list(
 
 @pytest.mark.parametrize("typed, names", [
     ("undisclosed-recipients:;", ["undisclosed-recipients"]),
-    ('"Sales, EU":;, Dev  Team:,;', ["Sales, EU", "Dev Team"])])
+    ('"Sales, EU":;, Dev  Team:,;', ["Sales, EU", "Dev Team"]),
+    ('"a \\"b\\" \\\\c":;, J. Bob:;, "x: y;":;',
+     ['a "b" \\c', "J. Bob", "x: y;"]),
+    ('"mailto":;', ["mailto"]),
+    ("a:;," * 900, ["a"] * 900),
+    ("Team " * 199 + ":;", [("Team " * 199).strip()])])
 def test_groups_without_any_address_keep_their_names(typed, names):
     msg = build(to=typed, bcc="hidden@x.com")
     assert [g.display_name for g in as_read(msg, "To").groups] == names
+    assert as_read(msg, "To").addresses == ()
+
+
+def test_groups_without_any_address_of_every_length_are_sent():
+    """Python wrote the ; of such a group as an encoded word where a line
+    folds, and other programs then found an address."""
+    for length in range(1, 80):
+        name = "a" * length
+        msg = build(cc=f"{name}:;, {name} b:;")
+        assert [g.display_name for g in as_read(msg, "Cc").groups] == [
+            name, f"{name} b"]
+        assert read_people(msg, "Cc") == []
 
 
 def test_an_empty_group_in_to_with_the_real_people_in_bcc():

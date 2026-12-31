@@ -26,6 +26,7 @@ from email.parser import BytesParser
 from email.policy import default as default_policy
 from email.utils import formatdate, getaddresses
 
+from htmail.mail.address_header import AddressPolicy
 from htmail.mail.recipients import CONTROL, MessageError, parse_recipients
 from htmail.render.document import render_document
 from htmail.render.text import render_text
@@ -320,11 +321,13 @@ def wire_bytes(msg) -> bytes:
 
     Mirrors smtplib.SMTP.send_message, which the transport no longer calls,
     so that details, the size report and the socket all read one value.
+    AddressPolicy also writes To, Cc and Reply-To in the read back of a typed
+    list, so what is checked there is what is sent.
     """
     stripped = copy.copy(msg)   # __delitem__ rebinds _headers; msg is intact
     del stripped["Bcc"]
     del stripped["Resent-Bcc"]
-    policy = msg.policy.clone(utf8=True) if needs_smtputf8(msg) else msg.policy
+    policy = AddressPolicy(utf8=needs_smtputf8(msg))
     with io.BytesIO() as buffer:
         BytesGenerator(buffer, policy=policy).flatten(stripped,
                                                       linesep="\r\n")

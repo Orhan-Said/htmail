@@ -2,7 +2,7 @@
 back before anything is sent."""
 import smtplib
 from email import errors
-from email.headerregistry import AddressHeader
+from email.headerregistry import AddressHeader, BaseHeader
 from email.message import EmailMessage
 from email.utils import getaddresses
 
@@ -11,7 +11,7 @@ import pytest
 from htmail.mail import recipients
 from htmail.mail.message import envelope, needs_smtputf8, wire_bytes
 from htmail.mail.sender import SMTPTransport
-from tests.recipient_lists import as_read, build, people, refusal
+from tests.recipient_lists import build, read_people, refusal
 
 # --- the commands sent ---
 
@@ -73,6 +73,20 @@ def test_the_commands_name_each_recipient_and_nothing_else(commands):
             "RCPT TO:<b@x.com>", "RCPT TO:<c@x.com>"]
 
 
+def test_quotes_that_stray_dots_need_are_in_the_commands(commands):
+    assert commands(to='a..b@x.com, Ann <"c."@x.com>', bcc=".d@x.com") == [
+        "MAIL FROM:<me@sender.example>", 'RCPT TO:<"a..b"@x.com>',
+        'RCPT TO:<"c."@x.com>', 'RCPT TO:<".d"@x.com>']
+
+
+@pytest.mark.parametrize("field", ["to", "cc", "bcc"])
+def test_nobody_in_a_comment_is_in_the_commands(commands, field):
+    lines = commands(**{"to": "first@y.example", field:
+                        "ann@x.com (old \\), bob (b \\()), jane@x.com"})
+    assert lines[-2:] == ["RCPT TO:<ann@x.com>", "RCPT TO:<jane@x.com>"]
+    assert "bob" not in "".join(lines)
+
+
 @pytest.mark.parametrize("reply_to", ["zo\u00eb@x.com", "z@b\u00fccher.de"])
 def test_a_non_ascii_reply_to_asks_the_server_for_smtputf8(
         commands, reply_to):
@@ -105,6 +119,24 @@ def test_the_read_back_refuses_when_the_header_parser_disagrees(monkeypatch):
     assert recipients.READ_BACK_FAILED in refusal(to="a@x.com, b@x.com")
 
 
+def test_the_read_back_refuses_a_header_with_a_defect(monkeypatch):
+    whole = BaseHeader.defects.fget
+    found = [errors.NonASCIILocalPartDefect("allowed")]
+    monkeypatch.setattr(BaseHeader, "defects",
+                        property(lambda header: (*whole(header), *found)))
+    assert envelope(build(to="a@x.com"))[1] == ["a@x.com"]
+    found.append(errors.InvalidHeaderDefect("anything else"))
+    assert recipients.READ_BACK_FAILED in refusal(to="a@x.com")
+
+
+@pytest.mark.parametrize("sent", [b"One:;", b"Two:;, One:;", b"one:;, Two:;"])
+def test_the_read_back_refuses_other_groups(monkeypatch, sent):
+    whole = EmailMessage.as_bytes
+    monkeypatch.setattr(EmailMessage, "as_bytes", lambda *args, **kwargs: whole(
+        *args, **kwargs).replace(b"One:;, Two:;", sent))
+    assert recipients.READ_BACK_FAILED in refusal(cc="One:;, Two:;")
+
+
 def test_the_read_back_refuses_an_address_smtplib_would_change(monkeypatch):
     monkeypatch.setattr(smtplib, "quoteaddr", lambda _: "<other@x.com>")
     assert recipients.READ_BACK_FAILED in refusal(to="a@x.com")
@@ -112,8 +144,8 @@ def test_the_read_back_refuses_an_address_smtplib_would_change(monkeypatch):
 
 @pytest.mark.parametrize("broken", range(4))
 def test_each_of_the_four_readings_counts(monkeypatch, broken):
-    """In both modes getaddresses reads the header as Python's modern parser
-    gives it back, and as it is sent."""
+    """In both modes getaddresses reads the header as the user is shown it,
+    and as it is sent."""
     readings = []
 
     def loses_b_once(values):
@@ -128,7 +160,7 @@ def test_a_quoted_name_longer_than_a_line_is_read_back():
     # Folded inside its quotes, where getaddresses would stop reading.
     name = "Doe, " + "John " * 30 + "Jr."
     msg = build(to=f'"{name}" <j@x.com>, b@x.com')
-    assert people(as_read(msg, "To")) == [(name, "j@x.com"), ("", "b@x.com")]
+    assert read_people(msg, "To") == [(name, "j@x.com"), ("", "b@x.com")]
     assert b'"Doe, John' in wire_bytes(msg)
 
 

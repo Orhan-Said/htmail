@@ -12,7 +12,7 @@ a sentence that says what to change:
             / name "<" address ">"
             / address "(" name ")"
             / DQUOTE address DQUOTE
-    address = local "@" domain
+    address = see htmail.mail.addresses
 
 The header is written from what was read here, never from the typed text,
 and the SMTP recipients are the header's own addresses. Passing the typed
@@ -24,41 +24,50 @@ A space is whatever str.isspace says, a no-break space included. Spaces may
 stand between any two of these parts, but not around the @. In a name each
 run of them becomes one ordinary space. A line break is one of the spaces
 around the whole list, and refused anywhere in it.
+
+In quotes and in (...) a backslash and the character after it belong
+together. In quotes around a whole address a backslash is refused: leaving
+it out, as the escape it would be, makes another address.
 """
 import re
 import smtplib
-import string
-import unicodedata
+from email.errors import NonASCIILocalPartDefect
 from email.headerregistry import Address, Group
 from email.message import EmailMessage
 from email.parser import Parser
-from email.policy import SMTP, default
+from email.policy import default
 from email.utils import getaddresses
+
+from htmail.mail.address_header import AddressPolicy
+from htmail.mail.addresses import (
+    MAX_ADDRESS,
+    QUOTED,
+    SHOWN,
+    MessageError,
+    mailbox,
+    several,
+    shown,
+    split,
+    unescaped,
+    unquoted,
+)
 
 # C0, DEL and C1: Unicode category Cc.
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
-# The ASCII characters of an address: RFC 5322 atext, and what host names use.
-ATEXT = frozenset(string.ascii_letters + string.digits + "!#$%&'*+-/=?^_`{|}~")
-DOMAIN_TEXT = frozenset(string.ascii_letters + string.digits + "-_")
-PRINTABLE = frozenset(map(chr, range(0x20, 0x7f)))
-# A quoted string, where a backslash escapes, and <...>, which may hold one.
-QUOTED = re.compile(r'"((?:[^"\\]|\\.)*)"')
+# In a list Unicode's line and paragraph separators are line breaks too.
+UNREADABLE = re.compile(CONTROL.pattern + "|[\u2028\u2029]")
+# <...>, which may hold a quoted string.
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
-# What nobody can see and Unicode still counts as a letter or a mark: its
-# property Default_Ignorable_Code_Point, which Python has no table for.
-UNSEEN = re.compile(
-    "[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180d\u180f\u3164"
-    "\ufe00-\ufe0f\uffa0\U000e0100-\U000e01ef]")
-SHOWN = 60
+# What starts a link and could also be typed as the name of a group.
+LINKS = frozenset({"mailto", "http", "https", "ftp", "sip", "sips", "xmpp",
+                   "im", "acct"})
+# RFC 5322 2.1.1, in bytes and without the line break.
+MAX_LINE = 998
 # In quotes, or its semicolon would read as part of the sentence.
 GROUP_EXAMPLE = '"Team: ann@example.com;"'
 READ_BACK_FAILED = (
     "mail software would not read this list as it is typed; use simpler "
     "names, or the addresses alone, without quotes")
-
-
-class MessageError(ValueError):
-    pass
 
 
 def parse_recipients(text: str, field: str,
@@ -87,25 +96,31 @@ def _people(entries: list[Address | Group]) -> list[Address]:
 def _as_written(entries: list[Address | Group]) -> list[Address | Group]:
     """The members of the groups as a plain list, without the groups' names.
 
-    Python writes the closing ; of a group as an encoded word where a line
-    folds. Other mail programs do not find the end of the group then, and
-    a reply to all loses or invents someone. Groups with no one in them,
-    such as undisclosed-recipients:; are written if nothing else is typed.
+    Many mail programs show or answer a group wrongly, and a reply to all
+    then loses or invents someone. Groups with nobody in them, such as
+    undisclosed-recipients:; are written if nothing else is typed. Their
+    names have to be ASCII: a header has no form for any other that all
+    programs read, and Python's own makes one name of several groups.
     """
-    return _people(entries) or entries
-
-
-def _shown(text: str) -> str:
-    # repr, so that an invisible character next to an address can be seen.
-    return repr(text if len(text) <= SHOWN else text[:SHOWN - 3] + "...")
+    people = _people(entries)
+    if people:
+        return people
+    for group in entries:
+        if not (group.display_name.isascii()
+                and group.display_name.isprintable()):
+            raise MessageError(
+                f"the group {shown(group.display_name)} has nobody in it, so "
+                "its name is all that is sent; use only ASCII characters in "
+                'it, as in "undisclosed-recipients:;"')
+    return entries
 
 
 def _around(text: str, at: int) -> str:
-    return _shown(text[max(0, at - SHOWN // 2):])
+    return shown(text[max(0, at - SHOWN // 2):])
 
 
 def _refuse_unreadable(text: str) -> None:
-    control = CONTROL.search(text.replace("\t", " "))
+    control = UNREADABLE.search(text.replace("\t", " "))
     if control:
         raise MessageError(
             "there is a line break or another control character in "
@@ -150,17 +165,18 @@ def _top_level(text: str) -> list[tuple[str, int, int]]:
 def _closed_at(text: str, start: int) -> int:
     """Where the quoted string, (...) or <...> that opens at start ends."""
     if text[start] == "(":
-        depth = 0
-        for at in range(start, len(text)):
+        depth, at = 0, start
+        while at < len(text):
             depth += {"(": 1, ")": -1}.get(text[at], 0)
+            at += 2 if text[at] == "\\" else 1
             if depth == 0:
-                return at + 1
+                return at
     else:
         whole = (QUOTED if text[start] == '"' else ANGLE).match(text, start)
         if whole:
             return whole.end()
     raise MessageError(f"the {text[start]} at the start of "
-                       f"{_shown(text[start:])} is never closed; close it or "
+                       f"{shown(text[start:])} is never closed; close it or "
                        "remove it")
 
 
@@ -175,13 +191,13 @@ def _entries(text: str) -> list[Address | Group]:
         # Python's parser drops whoever comes after it.
         if (after_group or after_list) and piece:
             raise MessageError(
-                f"there is a semicolon before {_shown(text[start:].strip())}; "
+                f"there is a semicolon before {shown(text[start:].strip())}; "
                 "separate addresses with commas, and put a name with a "
                 "semicolon in it in quotes")
         if char == ":":
             group = (_group_name(piece, text[start:], marks[index + 1:]), [])
         elif piece:
-            (entries if group is None else group[1]).append(_mailbox(piece))
+            (entries if group is None else group[1]).append(_person(piece))
         if char == ";" and group is not None:
             entries.append(Group(*group))
             group, after_group = None, True
@@ -195,223 +211,195 @@ def _entries(text: str) -> list[Address | Group]:
 
 def _group_name(typed: str, rest: str,
                 following: list[tuple[str, int]]) -> str:
-    quoted = _unquoted(typed)
+    """The name in front of the colon, where rest starts with both."""
+    quoted = unquoted(typed)
     name = _spaced(typed if quoted is None else quoted)
     if not name:
-        raise MessageError(f"the colon in {_shown(rest.strip())} needs the "
+        raise MessageError(f"the colon in {shown(rest.strip())} needs the "
                            "name of a group before it, as in "
                            f"{GROUP_EXAMPLE}")
+    # A link that ends in a semicolon has the form of a group, and what is
+    # in it is often no address: mailto:?subject=ann@example.com;
+    if quoted is None and (name.lower() in LINKS or rest.partition(":")[2]
+                           .lstrip().startswith("//")):
+        raise MessageError(
+            f"{shown(typed + ':')} starts a link; type the address alone, as "
+            "in ann@example.com, or put quotes around the name of a group")
     # In quotes too: "a@x.com": b@x.com; would go to b alone.
     if "@" in name:
         raise MessageError(
-            f"the colon after {_shown(typed)} makes it a group's name, which "
+            f"the colon after {shown(typed)} makes it a group's name, which "
             "cannot have an @ in it; if it is an address, separate addresses "
             "with commas")
     if next((char for char, _ in following if char != ","), "") != ";":
         raise MessageError(
-            f"the colon after {_shown(typed)} starts a group, and no "
+            f"the colon after {shown(typed)} starts a group, and no "
             f"semicolon ends it, as in {GROUP_EXAMPLE}; if it is not a "
-            f"group, remove {_shown(typed + ':')} or put a name with a colon "
+            f"group, remove {shown(typed + ':')} or put a name with a colon "
             "in it in quotes")
     return name
 
 
 # --- one person ---
 
-def _mailbox(entry: str) -> Address:
+def _person(entry: str) -> Address:
     spans = _top_level(entry)
     for char, start, end in spans:
         if char == "<":
             return _in_brackets(entry, start, end)
-    quoted = _unquoted(entry)
-    if quoted is not None:
-        return _in_quotes(entry, quoted.strip())
+    if QUOTED.fullmatch(entry):
+        return _in_quotes(entry, entry[1:-1].strip())
     if spans and spans[-1][0] == "(" and spans[-1][2] == len(entry):
-        start = spans[-1][1]
-        address = entry[:start].strip()
-        return _address(address, _name(entry, entry[start + 1:-1], address))
-    return _address(entry)
+        return _with_comment(entry, spans[-1][1])
+    return mailbox(entry)
 
 
 def _in_brackets(entry: str, start: int, end: int) -> Address:
     typed, after = entry[:start].strip(), entry[end:].strip()
     address = entry[start + 1:end - 1].strip()
     if "@" in after:
-        raise _several(entry)
+        raise several(entry)
     if after:
-        raise MessageError(f"the <address> comes last; move {_shown(after)} "
+        raise MessageError(f"the <address> comes last; move {shown(after)} "
                            "in front of it")
     if not address:
-        raise MessageError(f"{_shown(entry)} has nothing between < and >; "
+        raise MessageError(f"{shown(entry)} has nothing between < and >; "
                            "put an address there")
-    quoted = _unquoted(typed)
+    quoted = unquoted(typed)
     # Quotes around all of a name say that it is one, whatever is in it.
-    return _address(address, _name(entry, typed, address) if quoted is None
-                    else _spaced(quoted))
+    if quoted is not None:
+        return mailbox(address, _spaced(quoted))
+    return _named(entry, typed, address)
+
+
+def _with_comment(entry: str, start: int) -> Address:
+    """An address and its owner's name in (...) after it."""
+    address = entry[:start].strip()
+    typed = unescaped(entry[start + 1:-1]).strip()
+    if "@" in typed and "@" not in address:
+        raise MessageError(f"the address in {shown(entry)} is in round "
+                           "brackets; use < and > instead, as in "
+                           "Ann <ann@example.com>")
+    if not address:
+        raise MessageError(f"{shown(entry)} is only text in brackets, with "
+                           "no email address; remove it, or put the address "
+                           "in front of it")
+    return _named(entry, typed, address)
 
 
 def _in_quotes(entry: str, content: str) -> Address:
-    if _parts(content) or "@" not in content:
-        return _address(content)
+    if "@" in content and "\\" in content:
+        raise MessageError(
+            f"there is a backslash in the quotes around {shown(content)}; "
+            "write the address without quotes, and put only a name in them, "
+            'as in "Ann" <ann@example.com>')
+    if split(content) or "@" not in content:
+        return mailbox(content)
     if content.count("@") > 1:
         raise MessageError(
-            f"{_shown(entry)} has more than one address in one pair of "
+            f"{shown(entry)} has more than one address in one pair of "
             "quotes; take the quotes away and separate addresses with commas")
     raise MessageError(
-        f"{_shown(entry)} has more than an address in quotes; only the name "
+        f"{shown(entry)} has more than an address in quotes; only the name "
         'goes in quotes, as in "Ann" <ann@example.com>')
 
 
-def _name(entry: str, typed: str, address: str) -> str:
-    """A name that is not in quotes. An @ in it may be a second recipient,
-    unless the name is the address again."""
-    name = _spaced(typed)
-    if "@" in name and not _same_address(name, address):
-        raise _several(entry)
-    return name
+def _named(entry: str, typed: str, address: str) -> Address:
+    """An address with a name that is not in quotes. An @ in the name may be
+    a second recipient, unless the name is the address again."""
+    person = mailbox(address, _spaced(typed))
+    if "@" not in typed:
+        return person
+    # Some mail programs put an address that is a name in single quotes.
+    name = (typed[1:-1] if len(typed) > 1 and typed[0] == typed[-1]
+            and typed[0] in "'\"" else typed)
+    if _same_address(name, address):
+        return person
+    if (_spaced(name).lower() == _spaced(address).lower()
+            and len(name) <= MAX_ADDRESS):
+        quoted = re.sub(r'(["\\])', r"\\\1", name)
+        raise MessageError(
+            f"the name {shown(name)} and the address {shown(address)} "
+            "differ; if this is one person, write "
+            f'"{quoted}" <{address}>')
+    raise several(entry)
 
 
 def _same_address(name: str, address: str) -> bool:
-    if len(name) > 1 and name[0] == name[-1] and name[0] in "'\"":
-        name = name[1:-1]
-    # bytes.lower changes ASCII letters only. casefold and lower make one
-    # address of some that are two, such as strasse.de and its spelling
-    # with a sharp s.
-    return name.encode().lower() == address.encode().lower()
+    """Whether the name is the address to the letter. Only the domain may
+    differ, in the case of its ASCII letters. Beyond ASCII that would make
+    one domain of some that are two, such as strasse.de and its spelling
+    with a sharp s, and so bytes.lower and not str.lower."""
+    (local, _, domain), (same, _, other) = (
+        text.rpartition("@") for text in (name, address))
+    return (local == same
+            and domain.encode().lower() == other.encode().lower())
 
 
 def _spaced(name: str) -> str:
     return " ".join(name.split())
 
 
-def _unquoted(text: str) -> str | None:
-    """What the quotes hold, if all of text is one quoted string."""
-    whole = QUOTED.fullmatch(text)
-    return re.sub(r"\\(.)", r"\1", whole[1]) if whole else None
-
-
-# --- one address ---
-
-def _address(text: str, name: str = "") -> Address:
-    parts = _parts(text)
-    if parts is None:
-        raise _not_an_address(text)
-    address = Address(name, *parts)
-    # Address writes quotes around a local part only for the characters in
-    # it. An empty one and one with stray dots need them too.
-    if (text[0] == '"' and "" in parts[0].split(".")
-            and address.addr_spec[0] != '"'):
-        raise MessageError(f"{_shown(text)} would lose its quotes on the "
-                           "way; try the address without the quotes")
-    # Python's getaddresses finds no address in a header with one of these.
-    if "[" in parts[0]:
-        raise MessageError(f"there is a [ in {_shown(text)}, which mail "
-                           "software misreads; use an address without it")
-    unseen = UNSEEN.search(text)
-    if unseen:
-        raise MessageError(
-            f"there is an invisible character, U+{ord(unseen[0]):04X} in "
-            f"Unicode, in {_shown(text)}; remove it")
-    return address
-
-
-def _parts(text: str) -> tuple[str, str] | None:
-    """The local part, out of its quotes, and the domain, if text is
-    exactly one address. Stray dots in the local part are kept: some old
-    addresses have them, and the mail server decides."""
-    quoted = QUOTED.match(text)
-    end = quoted.end() if quoted else text.find("@")
-    if end < 1 or text[end:end + 1] != "@":
-        return None
-    local, domain = text[:end], text[end + 1:]
-    if quoted:
-        local = _unquoted(local)
-    if not _made_of(local, PRINTABLE if quoted else ATEXT | {"."}):
-        return None
-    if not all(label and _made_of(label, DOMAIN_TEXT)
-               for label in domain.split(".")):
-        return None
-    return local, domain
-
-
-def _made_of(text: str, ascii_allowed: frozenset) -> bool:
-    """Whether text has only these ASCII characters, and beyond ASCII only
-    letters, marks and numbers. That leaves out spaces, signs and every
-    invisible character but those in UNSEEN."""
-    return all(char in ascii_allowed if char.isascii()
-               else unicodedata.category(char)[0] in "LMN" for char in text)
-
-
-def _several(entry: str) -> MessageError:
-    return MessageError(
-        f"{_shown(entry)} has more than one @ in it; for several people, "
-        'separate addresses with commas; for one, write "name" <address>')
-
-
-def _not_an_address(text: str) -> MessageError:
-    shown = _shown(text)
-    if "@[" in text:
-        return MessageError(f"{shown} uses a domain literal; use a domain "
-                            "name")
-    if text.count("@") > 1:
-        return _several(text)
-    if "@" not in text:
-        return MessageError(
-            f"{shown} has no email address; a name with a comma or a "
-            'semicolon in it needs quotes, as in "Doe, John" '
-            "<john@example.com>")
-    if _parts(text.split()[-1]):
-        return MessageError(
-            f"{shown} has text before the address; put the address in angle "
-            "brackets, as in Bob Smith <bob@example.com>")
-    return MessageError(
-        f"{shown} is not one email address; write it as ann@example.com or "
-        "Ann <ann@example.com>")
-
-
 # --- the last guard ---
 
 def _check_read_back(entries: list[Address | Group], header: str) -> None:
-    """Refuse a list that Python would write or read as other addresses.
+    """Refuse a list that would reach a mail program as another one.
 
-    It is here for the faults of Python's own writing and parsing, which
-    differ between versions. One is known: an empty group whose name is not
-    ASCII becomes one encoded word, its colon and semicolon included, where
-    a long header is folded, and that reads as an address.
+    The rules above are meant to leave nothing for this. It is here because
+    a header is read by software that nobody here has seen, and a list that
+    Python's readers disagree about is one that others may misread as well.
     """
     if not entries:
         return
-    expected = [address.addr_spec for address in _people(entries)]
     # A non-ASCII address is only ever sent with utf8 on, see
     # needs_smtputf8. Any other list is sent either way, because another
     # field can turn utf8 on for the whole message.
-    modes = (False, True) if "".join(expected).isascii() else (True,)
-    try:
-        same = (all(found == expected for utf8 in modes
-                    for found in _as_read(entries, header, utf8))
-                and all(smtplib.quoteaddr(address) == f"<{address}>"
-                        for address in expected))
-    except Exception:  # noqa: BLE001 - a bug in the parser raises anything
-        same = False
-    if not same:
-        raise MessageError(READ_BACK_FAILED)
+    ascii_only = all(p.addr_spec.isascii() for p in _people(entries))
+    for utf8 in (False, True) if ascii_only else (True,):
+        try:
+            message = EmailMessage()
+            message[header] = entries
+            sent = message.as_bytes(
+                policy=AddressPolicy(utf8=utf8, linesep="\r\n")).decode()
+            same = _reads_the_same(entries, header, sent,
+                                   str(message[header]))
+        except Exception:  # noqa: BLE001 - a bug in the parser raises anything
+            raise MessageError(READ_BACK_FAILED) from None
+        for line in sent.split("\r\n"):
+            if len(line.encode()) > MAX_LINE:
+                raise MessageError(
+                    f"there is a name in {shown(line.strip())} that is too "
+                    "long for one line of an email; use a shorter one")
+        if not same:
+            raise MessageError(READ_BACK_FAILED)
 
 
-def _as_read(entries: list[Address | Group], header: str,
-             utf8: bool) -> list[list[str]]:
-    """The addresses that each reader finds in the header, once it is
-    written the way wire_bytes writes it.
+def _reads_the_same(entries: list[Address | Group], header: str, sent: str,
+                    displayed: str) -> bool:
+    """Whether each reader finds these people, and the groups with nobody in
+    them, in the header as it is sent.
 
-    The modern parser repairs a header while it reads it, so what it gives
-    back is no proof of what others find. getaddresses therefore reads the
-    raw value too, on one line and with nothing decoded.
+    The modern parser repairs a header while it reads it, so what it finds
+    is no proof of what others find. Its defects are looked at too, and
+    getaddresses reads the raw value, on one line and with nothing decoded.
+    It also reads the text that the user is shown.
     """
-    probe = EmailMessage()
-    probe[header] = entries
-    raw = probe.as_bytes(policy=SMTP.clone(utf8=utf8)).decode("utf-8")
-    read = Parser(policy=default).parsestr(raw)[header]
-    unfolded = re.sub(r"[\r\n]", "", Parser().parsestr(raw)[header])
-    # getaddresses gives an empty address for a group with no one in it.
-    return [[address.addr_spec for address in read.addresses],
-            *([address for _, address in getaddresses([value]) if address]
-              for value in (str(read), unfolded))]
+    people = _people(entries)
+    read = Parser(policy=default).parsestr(sent)[header]
+    unfolded = re.sub(r"[\r\n]", "", Parser().parsestr(sent)[header])
+    addresses = [address.addr_spec for address in people]
+    # Compared in parts: the parser's own addr_spec drops the quotes that
+    # stray dots need.
+    return ([(a.username, a.domain) for a in read.addresses]
+            == [(a.username, a.domain) for a in people]
+            and [group.display_name for group in read.groups
+                 if group.display_name is not None]
+            == [entry.display_name for entry in entries
+                if isinstance(entry, Group)]
+            and all(isinstance(defect, NonASCIILocalPartDefect)
+                    for defect in read.defects)
+            # getaddresses gives an empty address for an empty group.
+            and all([found for _, found in getaddresses([text]) if found]
+                    == addresses for text in (displayed, unfolded))
+            and all(smtplib.quoteaddr(address) == f"<{address}>"
+                    for address in addresses))

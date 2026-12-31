@@ -1,9 +1,16 @@
 """The typed lists that are refused, and what each refusal says."""
+import re
+
 import pytest
 
 from htmail.mail import recipients
-from htmail.mail.message import MAX_ADDRESS_FIELD, MessageError
-from tests.recipient_lists import COMMAS, refusal
+from htmail.mail.message import (
+    MAX_ADDRESS_FIELD,
+    MessageError,
+    envelope,
+    wire_bytes,
+)
+from tests.recipient_lists import COMMAS, build, refusal
 
 # Many of these lists once lost someone, added someone, changed an address or
 # put the user's text into the SMTP command, on some version of Python. The
@@ -14,9 +21,12 @@ REFUSED = [
     '"<a@x.com> NOTIFY=NEVER"', '"a@x.com, b@x.com"', '"a@x.com; b@x.com"',
     'Ann <"a@x.com, b@x.com">', 'Ann <"a@x.com; b@x.com">',
     'Ann <"<a@x.com> NOTIFY=NEVER">', '"Ann <a@x.com>"',
-    # Quotes that the address needs and Python would drop.
-    '"a..b"@x.com', '""@x.com', '".a"@x.com', '"a."@x.com',
-    'Ann <"a..b"@x.com>',
+    # A backslash between those quotes, whatever it stands for.
+    '"DOMAIN\\bob@x.com"', '"a\\b@x.com"', '"a\\@x.com"', '"a@x\\.com"',
+    '"\\"a b\\"@x.com"', '"\\a@x.com"', 'b@x.com, "a@x.com\\\\"',
+    # Nothing before the @, or dots alone.
+    '""@x.com', 'Ann <""@x.com>', ".@x.com", "...@x.com", '"."@x.com',
+    '".."@x.com', 'Ann <"..."@x.com>', '".@x.com"', "a@x.com (.@y.com)",
     # Python's getaddresses finds no one in these.
     '"[a]"@x.com', '"a[b"@x.com', 'b@x.com, Ann <"["@x.com>',
     # Quotes around what no address may hold, dropped or not.
@@ -25,6 +35,8 @@ REFUSED = [
     "a@x.com,\nb@x.com", "a@x.com\n,", ",\r\na@x.com", "Ann\n<a@x.com>",
     '"Ann\nBob" <a@x.com>', "a@x.com\x00", "Ann\x1b <a@x.com>",
     "a@x.com,\x85b@x.com", "a\ud800@x.com", "Ann \udc00 <a@x.com>",
+    "a@x.com,\u2028b@x.com", "a@x.com\u2029,b@x.com", "Ann\u2028<a@x.com>",
+    '"Ann\u2029Bob" <a@x.com>', "a@x.com;\u2028,",
     # Names in their encoded form, also spelled so that unescaping makes one.
     "=?utf-8?Q?Doe=2C_John?= <j@x.com>",
     "=?utf-8?Q?boss=40x.com?= <j@x.com>",
@@ -34,6 +46,8 @@ REFUSED = [
     # An entry without an address.
     "Doe, John <j@x.com>", "'Doe, John' <j@x.com>", "bob", "a@x.com, bob",
     "Ann <>", "<>", "Ann <bob>", "a@x.com, (bye)", "(a@x.com)", '""',
+    "()", "(<a@x.com>)", "a@x.com, (b@x.com), c@x.com", "Ann (a@x.com)",
+    "a@x.com <Ann>",
     # A semicolon between addresses.
     "a@x.com; b@x.com", "Ann <a@x.com>; Bob <b@x.com>", "a@x.com; bob",
     'a@x.com; "bob@x.com"', "; a@x.com", "a@x.com;, b@x.com",
@@ -49,9 +63,19 @@ REFUSED = [
     "ann@x.com and bob@y.com <ann@x.com>", '"ann@x.com" Bob <b@x.com>',
     'Bob "ann@x.com" <b@x.com>', "Bob (ann@x.com) <b@x.com>",
     "a@x.com (b@y.com)", 'a@x.com ("b@y.com")', "a@x.com (Bob, b@y.com)",
+    "ann@example.com (old \\), bob@example.com (backup \\()), jane@example.com",
+    ("Team: ann@example.com (old \\), bob@example.com (backup \\()), "
+    "jane@example.com;"),
+    "a@x.com (b\\@y.com)", "a@x.com (a\\@x.com, b@x.com)",
+    # The name is the address, but for a letter's case or a space.
+    "Ann@x.com <ann@x.com>", "Sales@x.com <sales@x.com>",
+    "ann@x.com (Ann@x.com)", 'ann@x.com ("Ann@x.com")',
+    '"Ann  Lee"@x.com <"Ann Lee"@x.com>', '"Ann Lee"@x.com <"Ann  Lee"@x.com>',
+    '"Ann\u00a0Lee"@x.com <"Ann Lee"@x.com>', "\u00e9@x.com <\u00c9@x.com>",
     "''ann@x.com'' <ann@x.com>",
     # Two domains, though casefold() takes them for one.
     "ann@stra\u00dfe.de <ann@strasse.de>", "\u212aim@x.com <kim@x.com>",
+    "a@\u212aim.com <a@kim.com>", "a@M\u00dcLLER.de <a@m\u00fcller.de>",
     "\u00c9@x.com <\u00e9@x.com>",
     # A name or other text next to an address without angle brackets.
     "Bob Smith bob@x.com", "a@x.com bob", '"Bob"bob@x.com',
@@ -63,17 +87,37 @@ REFUSED = [
     'a@x.com "; b@x.com', "a@x.com (; b@x.com", "Ann <a@x.com",
     'a@x.com, "b@x.com', '"Ann\\" <a@x.com>', "a@x.com, (b@x.com",
     'a@x.com \\" ; b@x.com "', "a@x.com \\( b@x.com)", "a@x.com)",
+    # The \) belongs to the comment, which nothing else closes.
+    "a@x.com (Ann \\), b@x.com", "a@x.com (Ann \\)", "a@x.com (Ann \\\\\\)",
+    "a@x.com (b \\", "Team: a@x.com (b \\);, c@x.com;",
+    "a@x.com (a (b \\)), c@x.com",
     "a@x.com>", "<<a@x.com>>", "Ann :) <a@x.com>", 'Ann <"a>@x.com>',
     # Colons.
     "mailto:a@x.com", '"a@x.com": b@x.com', "Team: a@x.com, b@x.com",
     "Team: Sub: a@x.com;;", "mailto:a@x.com, mailto:b@x.com;",
     ": a@x.com;", '"": a@x.com;', "a@x.com: b@x.com;",
     '"a@x.com": b@x.com;', '"Sales @ Acme": b@x.com;', ":),?=a@[\t",
+    # Links, also with a ; at the end, which makes a group of any other.
+    "mailto:a@x.com;", "MAILTO:a%2Bb@x.com;", "mailto : a@x.com ;",
+    "mailto:?subject=ann@example.com;", "mailto:?subject=a@x.com,b@x.com;",
+    "a@x.com, MailTo:b@x.com;", "mailto:;", "mailto:a@x.com;, b@x.com",
+    "https://example.org/alice@example.com;", "http://a@x.com;",
+    "http:a@x.com;", "HTTPS:a@x.com;", "ftp://a@x.com;", "sip:a@x.com;",
+    "sips:a@x.com;", "xmpp:a@x.com;", "im:a@x.com;", "IM: a@x.com;",
+    "acct:a@x.com;", "ssh://a@x.com;", "Our site: //x.org/a@x.com;",
+    "Team: b@x.com, mailto:a@x.com;", '"Web"://a@x.com;, mailto:a@x.com;',
     # Not an address.
     "a @x.com", "a@ x.com", "a @ x.com", "a@", "@x.com", "@", "a@@x.com",
     "a@b@x.com", "a@x..com", "a@.x.com", "a@x.com.", "a@[1.2.3.4]",
     "Ann <a@[IPv6:::1]>", "a@x.com\u200b", "\ufeffa@x.com", "a\\b@x.com",
     "a[b]@x.com", "a@x!.com", "a@x\u3002com", "\U0001f600@x.com",
+    # A part of a domain with a hyphen at either end, or that starts with a
+    # mark which belongs on the letter before it.
+    "a@-x.com", "a@x-.com", "a@x.com-", "a@x.-", "a@y.-x.com",
+    "a@\u0301x.com", "a@x.\u0301com", "a@\u0902\u0939.com",
+    # A group's name that would have to be encoded, with nobody in it.
+    "Zo\u00eb:;", "Zo\u00eb:;, \u00c9quipe:;", 'Team:;, "Sales \u2013 EU":,;',
+    "\U0001f600:;;",
 ]
 
 
@@ -106,7 +150,13 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ("a@x.com)", ["the )", "'a@x.com)'", "closes nothing"]),
     ("=?utf-8?Q?Doe?= <j@x.com>", ["'=?utf-8?Q?Doe?= <j@x.com>'",
                                   "encoded form", "plain text"]),
-    ("mailto:a@x.com", ["the colon after 'mailto'", "remove 'mailto:'",
+    ("mailto:a@x.com", ["'mailto:' starts a link", "the address alone"]),
+    ("a@x.com, MAILTO : b@x.com;", ["'MAILTO:' starts a link",
+                                   "the address alone"]),
+    ("https://x.org/a@x.com;", ["'https:' starts a link",
+                                "the address alone"]),
+    ("Our site: //x.org/a@x.com;", ["'Our site:' starts a link", "quotes"]),
+    ("Sales: a@x.com", ["the colon after 'Sales'", "remove 'Sales:'",
                         'as in "Team: ann@example.com;"; if']),
     ("A: b: a@x.com;", ["the colon after 'A'", "remove 'A:'"]),
     (": a@x.com;", ["the colon in ': a@x.com;'", "needs the name of a group",
@@ -120,7 +170,31 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ('"a[b"@x.com', ["a [ in", "'\"a[b\"@x.com'", "without it"]),
     ("a\ud800@x.com", ["cannot be sent", r"\ud800", "remove"]),
     ("a@x.com\u200b", [r"'a@x.com\u200b'", "is not one email address"]),
-    ('"a..b"@x.com', ["without the quotes"]),
+    ('"DOMAIN\\bob@x.com"', ["a backslash", r"DOMAIN\\bob@x.com",
+                              "without quotes"]),
+    ('"Ann \\"Lee\\" <a@x.com>"', ["a backslash",
+                                   '"Ann" <ann@example.com>']),
+    ('""@x.com', ["nothing before the @", "'\"\"@x.com'"]),
+    ("@x.com", ["nothing before the @", "'@x.com'"]),
+    ("Ann <..@x.com>", ["only dots before the @", "'..@x.com'"]),
+    ('"."@x.com', ["only dots before the @", "'\".\"@x.com'"]),
+    ("John.Smith@x.com <john.smith@x.com>",
+     ["the name 'John.Smith@x.com'", "the address 'john.smith@x.com'",
+      "differ", '"John.Smith@x.com" <john.smith@x.com>']),
+    ("ann@x.com (Ann@x.com)", ['"Ann@x.com" <ann@x.com>']),
+    ('"Ann  Lee"@x.com <"Ann Lee"@x.com>',
+     ["differ", r'"\"Ann  Lee\"@x.com" <"Ann Lee"@x.com>']),
+    ("Team:;, Zo\u00eb:;", ["the group 'Zo\u00eb'", "nobody", "ASCII",
+                            '"undisclosed-recipients:;"']),
+    ("(a@x.com)", ["'(a@x.com)'", "round brackets", "<ann@example.com>"]),
+    ("(<a@x.com>)", ["'(<a@x.com>)'", "round brackets"]),
+    ("Ann (a@x.com)", ["'Ann (a@x.com)'", "round brackets"]),
+    ("a@x.com, (bye)", ["'(bye)'", "only text in brackets"]),
+    ("()", ["'()'", "only text in brackets"]),
+    ("a@x.com <Ann>", ["'Ann' has no email address"]),
+    ("a@x.com,\u2028b@x.com", ["line break", r"\u2028", "remove"]),
+    ("a@x-.com", ["'a@x-.com'", "hyphen"]),
+    ("a@x.\u0301com", ["U+0301", "remove"]),
     ("Ann <a@x.com> (work)", ["'(work)'", "in front of it"]),
     ("Ann <>", ["'Ann <>'", "between < and >"])])
 def test_a_refusal_names_the_entry_and_says_what_to_change(typed, said):
@@ -133,7 +207,8 @@ def test_a_refusal_names_the_entry_and_says_what_to_change(typed, said):
 
 @pytest.mark.parametrize("typed", [
     "Doe, John <j@x.com>", "Bob Smith bob@x.com", "mailto:a@x.com",
-    "a@x.com bob", "a@[1.2.3.4]", "a @x.com", '"john smith"'])
+    "a@x.com bob", "a@[1.2.3.4]", "a @x.com", '"john smith"',
+    "Ann@x.com <ann@x.com>", "(a@x.com)", "a@x.com <Ann>"])
 def test_no_advice_about_commas_where_it_would_add_someone(typed):
     assert COMMAS not in refusal(to=typed)
 
@@ -148,6 +223,79 @@ def test_no_address_holds_a_character_that_nobody_can_see():
         for typed in (f"a{chr(number)}@x.com", f"a@{chr(number)}x.com"):
             with pytest.raises(MessageError, match=f"U\\+{number:04X} "):
                 recipients.parse_recipients(typed, "to", "To")
+
+
+@pytest.mark.parametrize("typed", [
+    "John.Smith@x.com <john.smith@x.com>", "ann@x.com (Ann@x.com)",
+    '"Ann  Lee"@x.com <"Ann Lee"@x.com>', '\'Ann@x.com\' <ann@x.com>',
+    '"a\\"\\\\B"@x.com <"a\\"\\\\b"@x.com>'])
+def test_the_advice_for_a_name_that_differs_can_be_typed(typed):
+    """Reaches the address, and nobody else."""
+    address = re.search(r"<(.*)>|^(\S+) \(", typed)
+    said = refusal(to=typed).partition("write ")[2]
+    assert envelope(build(to=said))[1] == [address[1] or address[2]]
+
+
+# 63 letters are the most in one part of a domain.
+LABEL = "b" * 63
+
+
+@pytest.mark.parametrize("typed, said", [
+    ("a" * 242 + "@example.com", None),
+    ("a" * 243 + "@example.com", "255 bytes long, over the 254"),
+    # The quotes that it is sent with count, and so does each byte.
+    ("a." + "." + "a" * 237 + "@example.com", None),
+    ("a." + "." + "a" * 238 + "@example.com", "255 bytes long, over the 254"),
+    ("\u00e9" * 121 + "@example.com", None),
+    ("\u00e9" * 121 + "a@example.com", "255 bytes long, over the 254"),
+    # Longer than 64 before the @, as reply addresses of websites are.
+    (f"reply+{'A1' * 40}@reply.example.com", None),
+    (f"a@{LABEL}.com", None), (f"a@{LABEL}b.com", "64 characters, over the 63"),
+    ("a@" + "\u00e9" * 63 + ".com", None),
+    ("a@" + "\u00e9" * 64 + ".com", "64 characters, over the 63"),
+    (f"a@{LABEL}.{LABEL}.{LABEL}.{'c' * 60}", None),
+    (f"a@{LABEL}.{LABEL}.{LABEL}.{'c' * 61}", "255 bytes long, over the 254"),
+    (f"a@{LABEL}.{LABEL}.{LABEL}.{'c' * 62}",
+     "a domain of 254 bytes, over the 253"),
+    (f"a@{LABEL}.{LABEL}.{LABEL}." + "\u00e9" * 31,
+     "a domain of 254 bytes, over the 253"),
+])
+def test_the_length_of_an_address(typed, said):
+    for text in (typed, f"Ann <{typed}>"):
+        if said is None:
+            assert len(envelope(build(to=text))[1]) == 1
+        else:
+            message = refusal(to=text)
+            assert said in message
+            assert len(message) < 200
+
+
+@pytest.mark.parametrize("typed, fits", [
+    # On a line of its own, after one space: 998 bytes and the line break.
+    ("x" * 997 + " <a@x.com>", True), ("x" * 998 + " <a@x.com>", False),
+    ("a@x.com (" + "x" * 998 + ")", False),
+    # With the quotes, and every backslash that is added in them.
+    ('"' + "x" * 994 + ',"<a@x.com>', True),
+    ('"' + "x" * 995 + ',"<a@x.com>', False),
+    ('"' + "\\\\" * 498 + '"<a@x.com>', False),
+    # Two bytes for each: this name is one line only if the server takes
+    # UTF-8, and another field decides that.
+    ("\u00e9" * 498 + " <a@x.com>", True),
+    ("\u00e9" * 499 + " <a@x.com>", False),
+    # Spaces let it be folded, as many as it takes.
+    ("John " * 790 + "<a@x.com>", True),
+    ("x" * 995 + ":;", True), ("x" * 996 + ":;", False),
+])
+def test_the_length_of_a_line(typed, fits):
+    if fits:
+        for more in ({}, {"bcc": "\u00e9@x.com"}):
+            raw = wire_bytes(build(cc=typed, **more))
+            lines = raw.partition(b"\r\n\r\n")[0].split(b"\r\n")
+            assert max(map(len, lines)) <= 998
+    else:
+        message = refusal(cc=typed)
+        assert "too long for one line of an email" in message
+        assert len(message) < 250
 
 
 def test_a_refusal_cuts_a_long_entry():
