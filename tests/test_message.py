@@ -1,11 +1,6 @@
 import pytest
 
-from htmail.mail.message import (
-    MessageError,
-    build_message,
-    envelope,
-    message_details,
-)
+from htmail.mail.message import MessageError, build_message, message_details
 from htmail.render.document import validate_document
 
 
@@ -438,77 +433,3 @@ class TestSuppliedIdDomain:
         minted = build_message(a_doc(), o)["Message-ID"]
         again = build_message(a_doc(), {**o, "message_id": minted})
         assert again["Message-ID"] == minted
-
-
-@pytest.mark.parametrize("field", ["to", "cc", "bcc"])
-@pytest.mark.parametrize("typed", [
-    "a@x.com; b@x.com", "Ann <a@x.com>; Bob <b@x.com>", "a@x.com; bob",
-    "a@x.com b@x.com", "<a@x.com><b@x.com>", "a@x.com/b@x.com",
-    "j@work <j@x.com>",
-    # An address typed in quotes must not stand in for a lost one.
-    '"ann@x.com", bob@x.com cat@x.com', '"ann@x.com", bob@x.com <cat@x.com>',
-    '"ann@x.com", bob@x.com "c d"@z.com', '"ann@x.com", bob@x.com"c"@z.com',
-    '"ann@x.com", ann@y.com bob @x.com', 'a@x.com; "bob@x.com"',
-    # Read as "Bob Smith bob"@x.com, so bob@x.com would get nothing.
-    "Bob Smith bob@x.com, ann@x.com",
-    # Read as one mailbox, "Bobbob"@x.com or "Doe, Jj"@x.com.
-    '"Bob"bob@x.com', '"Doe, J"j@x.com', '"Doe, J".j@x.com',
-    # An address typed in quotes is a recipient too.
-    'a@x.com "b@x.com"', '<a@x.com> "b@x.com"', 'a@x.com "b@x.com";',
-    '"a@x.com" "b@x.com"', 'a@x.com, "b@x.com" "c@x.com"',
-    '"a@x.com" bob, d@x.com', '"a@x.com""b@x.com"', "a@x.com bob",
-    # A name before <address> must not hide a second address.
-    "ann@x.com bob@y.com <ann@x.com>", "ann@x.com bob@y.com <bob@y.com>",
-    "ann@x.com and bob@y.com <ann@x.com>"])
-def test_a_list_that_would_lose_someone_is_refused(field, typed):
-    options = {"to": "z@x.com", "from_addr": "me@x.com", field: typed}
-    with pytest.raises(MessageError, match="separate addresses with commas"):
-        build_message(a_doc(), options)
-
-
-@pytest.mark.parametrize("typed", [
-    # An unclosed quote or comment, or an escaped one, must not hide the rest.
-    'a@x.com "; b@x.com', "a@x.com (; b@x.com", 'a@x.com \\" ; b@x.com "',
-    "a@x.com \\( b@x.com)",
-    # The standard library's parser raises on these rather than answering.
-    "Team: a@x.com; b@x.com", "a@x.com " + "(" * 1500 + ")" * 1500,
-    "(" * 3999, ":),?=a@[\t"])
-def test_a_list_that_cannot_be_read_back_is_refused(typed):
-    with pytest.raises(MessageError, match="separate addresses with commas"):
-        build_message(a_doc(), {"to": typed, "from_addr": "me@x.com"})
-
-
-@pytest.mark.parametrize("typed, read", [
-    ("a@x.com, b@x.com", ["a@x.com", "b@x.com"]),
-    ("A <a@x.com>, b@x.com,", ["a@x.com", "b@x.com"]),
-    ("Team: a@x.com, b@x.com;", ["a@x.com", "b@x.com"]),
-    ('"Doe, J" <j@x.com>, k@x.com', ["j@x.com", "k@x.com"]),
-    ('"j@work; me" <j@x.com>', ["j@x.com"]),
-    ("Ann (at home; a@b) <a@x.com>", ["a@x.com"]),
-    ('"foo@bar"@x.com', ['"foo@bar"@x.com']),
-    ('"abc"@x.com', ["abc@x.com"]),
-    ('"Doe, J"<j@x.com>,"Roe, K"<k@x.com>', ["j@x.com", "k@x.com"]),
-    ("(Jo)j@x.com", ["j@x.com"]),
-    # A no-break space is a space here too, so this ; still ends the list.
-    ("a@x.com;\u00a0,", ["a@x.com"]),
-    ("a@x.com ,b@x.com", ["a@x.com", "b@x.com"]),
-    ("O'Brien <o'brien@x.com>", ["o'brien@x.com"]),
-    ("Zo\u00eb <zo\u00eb@stra\u00dfe.de>, B@X.com",
-     ["zo\u00eb@stra\u00dfe.de", "B@X.com"]),
-    # How some mail programs copy a contact: the address as its own name.
-    ("ann@x.com <ann@x.com>", ["ann@x.com"]),
-    ("ann@x.com <ann@x.com>, bob@x.com", ["ann@x.com", "bob@x.com"]),
-    ('"a@x.com", b@x.com', ["a@x.com", "b@x.com"]),
-    ('"a@x.com"', ["a@x.com"]),
-    ('"ann@x.com", "bob@x.com"', ["ann@x.com", "bob@x.com"]),
-    ("a@x.com;", ["a@x.com"]),
-    ("a@x.com, b@x.com;", ["a@x.com", "b@x.com"]),
-    ("a@x.com ;, ; (bye)", ["a@x.com"]),
-    ("a@x.com, a@x.com", ["a@x.com", "a@x.com"]),
-    ("Ann@X.com, ann@x.com", ["Ann@X.com", "ann@x.com"]),
-    ("<a@x.com>", ["a@x.com"]),
-    ("\u00e9@x.com, Zo\u00eb <z@b\u00fccher.de>",
-     ["\u00e9@x.com", "z@b\u00fccher.de"])])
-def test_a_list_that_reads_back_whole_is_kept(typed, read):
-    message = build_message(a_doc(), {"to": typed, "from_addr": "me@x.com"})
-    assert envelope(message)[1] == read

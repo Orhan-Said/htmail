@@ -26,6 +26,7 @@ from email.parser import BytesParser
 from email.policy import default as default_policy
 from email.utils import formatdate, getaddresses
 
+from htmail.mail.recipients import CONTROL, MessageError, parse_recipients
 from htmail.render.document import render_document
 from htmail.render.text import render_text
 
@@ -38,23 +39,9 @@ MAX_MESSAGE_ID = 250
 # RFC 5322 msg-id, restricted to printable ASCII with no angle brackets, no
 # whitespace and exactly one @. Strict on purpose: it goes into a header.
 MESSAGE_ID = re.compile(r"\A<[!-;=?A-~]+@[!-;=?A-~]+>\Z")
-# The patterns below read a masked recipient list, see
-# _mask_quotes_and_comments, where "___" stands for one quoted string.
-# A space, in them and in the code that goes with them, is whatever
-# str.isspace says, a no-break space included; \s is the same set.
-# One address: local@domain, or a word or a quoted string on its own.
-ONE_ADDRESS = re.compile(
-    r'("_*"|[^\s()<>\[\]:;,@\\"]+)'
-    r'(?:\s*(@)\s*(\[[^\]]*\]|[^\s()<>\[\]:;,@\\"]+))?')
-# A name, if any, then <address> at the end.
-NAME_AND_ADDRESS = re.compile(r"([^<>]*)<([^<>]*)>")
-GROUP_NAME = re.compile(r"[^:<>@\[\]]*:")
-# C0, DEL and C1: Unicode category Cc.
-CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
-
-
-class MessageError(ValueError):
-    pass
+# Each header that holds a typed list: its option, and its name in messages.
+LISTS = {"To": ("to", "the recipient list"), "Cc": ("cc", "cc"),
+         "Bcc": ("bcc", "bcc"), "Reply-To": ("reply_to", "reply-to")}
 
 
 def _bounded(value, limit, field):
@@ -65,146 +52,6 @@ def _bounded(value, limit, field):
         raise MessageError(
             f"{field} is {len(text):,} characters, over the {limit:,} limit")
     return text
-
-
-def _mask_quotes_and_comments(text: str) -> str:
-    """text, same length, with quoted strings and comments blanked out.
-
-    A quoted string becomes "___" and a (nested) comment a run of spaces,
-    so nothing inside either counts as part of the list's punctuation, and a
-    place in the result is the same place in text. One that never closes is
-    left as typed, or it would hide the addresses after it from the checks.
-    """
-    masked = list(text)
-    quoted, depth, opened, i = False, 0, 0, 0
-    while i < len(text):
-        char = text[i]
-        if char == "\\":
-            # An escaped quote or bracket opens and closes nothing.
-            i += 2
-            continue
-        if quoted:
-            if char == '"':
-                quoted = False
-                masked[opened:i + 1] = '"' + "_" * (i - opened - 1) + '"'
-        elif char == "(":
-            opened = opened if depth else i
-            depth += 1
-        elif depth:
-            if char == ")":
-                depth -= 1
-                if not depth:
-                    masked[opened:i + 1] = " " * (i + 1 - opened)
-        elif char == '"':
-            quoted, opened = True, i
-        i += 1
-    return "".join(masked)
-
-
-def _has_stray_semicolon(masked: str) -> bool:
-    """Whether a ; separates addresses, where it would cut the list short."""
-    # A ; after the last address separates nothing and so loses no one.
-    end = len(masked)
-    while end and (masked[end - 1].isspace() or masked[end - 1] in ",;"):
-        end -= 1
-    in_group = False
-    for index, char in enumerate(masked):
-        if char == ":":
-            in_group = True
-        elif char == ";":
-            # Elsewhere the only ; that means anything ends a group.
-            if not in_group and index < end:
-                return True
-            in_group = False
-    return False
-
-
-def _trimmed(masked: str, start: int, end: int) -> tuple[int, int]:
-    """The span without the spaces around it or a group's closing ;."""
-    while start < end and masked[start].isspace():
-        start += 1
-    while start < end and (masked[end - 1].isspace() or masked[end - 1] == ";"):
-        end -= 1
-    return start, end
-
-
-def _item_spans(masked: str):
-    """Where each comma-separated item is, group names and blanks left out."""
-    offset = 0
-    for piece in masked.split(","):
-        start, end = offset, offset + len(piece)
-        offset = end + 1
-        name = GROUP_NAME.match(masked, start, end)
-        start, end = _trimmed(masked, name.end() if name else start, end)
-        if start < end:
-            yield start, end
-
-
-def _one_address(text: str, masked: str, start: int, end: int) -> str | None:
-    """The span as one address, if that is all it is."""
-    start, end = _trimmed(masked, start, end)
-    found = ONE_ADDRESS.fullmatch(masked, start, end)
-    if not found:
-        return None
-    # Taken from text, without any spaces around the @.
-    return "".join(text[found.start(part):found.end(part)]
-                   for part in (1, 2, 3) if found.group(part))
-
-
-def _item_address(text: str, masked: str, start: int, end: int) -> str | None:
-    """The one address an item of the list stands for, if it is one."""
-    bracketed = NAME_AND_ADDRESS.fullmatch(masked, start, end)
-    if not bracketed:
-        return _one_address(text, masked, start, end)
-    address = _one_address(text, masked, *bracketed.span(2))
-    # An @ in the name may be a second recipient, unless the whole name is
-    # the address again.
-    if "@" in bracketed.group(1):
-        name = _one_address(text, masked, *bracketed.span(1))
-        if (name is None or address is None
-                or _unquoted(name) != _unquoted(address)):
-            return None
-    return address
-
-
-def _unquoted(address: str) -> str:
-    # The header drops quotes a local part did not need, so compare without.
-    return re.sub(r'\\(.)|"', lambda m: m.group(1) or "", address)
-
-
-def _read_back(value: str) -> list[str] | None:
-    """The addresses mail software finds in value, or None if it gives up."""
-    probe = EmailMessage()
-    try:
-        probe["To"] = value
-        found = getaddresses([str(probe["To"])])
-    except (AttributeError, IndexError, RecursionError, UnboundLocalError,
-            email_errors.MessageError):
-        # On malformed lists the header parser fails with whatever its bug
-        # happens to raise. A line break is a ValueError and stays one.
-        return None
-    return [address for _, address in found if address]
-
-
-def _recipients(value: str, field: str) -> str:
-    """value, unless mail software would read other recipients from it.
-
-    The rule: one item between commas is one recipient, and what is read back
-    must be exactly those recipients, in order. An item is one address, or a
-    name followed by one <address>. Such a name has no @ outside quotes and
-    comments unless all of it is that same address. A group's name and its
-    closing ; belong to no item. Without this, a@x.com; b@x.com and
-    a@x.com "b@x.com" would go to a@x.com alone and be reported as sent.
-    """
-    masked = _mask_quotes_and_comments(value)
-    typed = [_item_address(value, masked, start, end)
-             for start, end in _item_spans(masked)]
-    read_back = _read_back(value)
-    if (_has_stray_semicolon(masked) or None in typed or read_back is None
-            or list(map(_unquoted, typed)) != list(map(_unquoted, read_back))):
-        raise MessageError(
-            f"{field} would lose an address; separate addresses with commas")
-    return value
 
 
 def bracket_id(message_id: str) -> str:
@@ -369,12 +216,16 @@ def _seal_boundaries(msg) -> None:
         part.set_boundary(f"htmail-{token}")
 
 
+def _typed_lists(options) -> dict[str, list]:
+    return {header: parse_recipients(
+                _bounded(options.get(key), MAX_ADDRESS_FIELD, field),
+                field, header)
+            for header, (key, field) in LISTS.items()}
+
+
 def build_message(doc, options, inline_images=(), attachments=()):
-    # Bounded before .strip(), not after: a non-string recipient reached
-    # .strip() first and came back as an unhandled 500 instead of a 400.
-    to = _bounded(options.get("to"), MAX_ADDRESS_FIELD,
-                  "the recipient list").strip()
-    if not to:
+    lists = _typed_lists(options)
+    if not lists["To"]:
         raise MessageError("a recipient is required")
 
     from_addr = _bounded(options.get("from_addr"), MAX_ADDRESS_FIELD,
@@ -390,16 +241,15 @@ def build_message(doc, options, inline_images=(), attachments=()):
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = _message_id(options.get("message_id"), from_addr)
     msg["From"] = sender
-    msg["To"] = _recipients(to, "the recipient list")
-    for name, key in (("Cc", "cc"), ("Bcc", "bcc")):
-        if options.get(key):
-            msg[name] = _recipients(
-                _bounded(options[key], MAX_ADDRESS_FIELD, key), key)
+    for name in ("To", "Cc", "Bcc"):
+        if lists[name]:
+            msg[name] = lists[name]
+    # undisclosed-recipients:; is a To, but someone has to get the message.
+    if not envelope(msg)[1]:
+        raise MessageError("a recipient is required")
     msg["Subject"] = _bounded(options.get("subject", ""), MAX_SUBJECT,
                               "the subject")
-    # The one caller-supplied header the bounds were written for and missed.
-    msg["Reply-To"] = _bounded(options.get("reply_to"), MAX_ADDRESS_FIELD,
-                               "reply-to").strip() or from_addr
+    msg["Reply-To"] = lists["Reply-To"] or from_addr
 
     parent = _bounded(options.get("in_reply_to", ""), MAX_ADDRESS_FIELD,
                       "the message id").strip()
@@ -440,20 +290,29 @@ def build_message(doc, options, inline_images=(), attachments=()):
     return msg
 
 
+def _addresses(msg, *names) -> list[str]:
+    return [address.addr_spec for name in names
+            for header in msg.get_all(name, [])
+            for address in header.addresses]
+
+
 def envelope(msg) -> tuple[str, list[str]]:
-    """SMTP MAIL FROM and RCPT TO, worked out the way smtplib does it.
+    """SMTP MAIL FROM and RCPT TO. The recipients are the addresses that the
+    headers were written from, not found again in their text.
 
     Bcc lives here and nowhere else: it is a recipient, not a header.
     """
     sender = getaddresses([str(msg["Sender"] or msg["From"])])[0][1]
-    fields = [str(v) for name in ("To", "Cc", "Bcc")
-              for v in msg.get_all(name, [])]
-    return sender, [addr for _, addr in getaddresses(fields) if addr]
+    return sender, _addresses(msg, "To", "Cc", "Bcc")
 
 
 def needs_smtputf8(msg) -> bool:
+    """Whether an address in the message is not ASCII. Reply-To counts too:
+    without SMTPUTF8 there is no way to write such an address in a header,
+    and Python writes a broken one or, from 3.15 on, fails."""
     sender, recipients = envelope(msg)
-    return not "".join([sender, *recipients]).isascii()
+    replies = _addresses(msg, "Reply-To")
+    return not "".join([sender, *recipients, *replies]).isascii()
 
 
 def wire_bytes(msg) -> bytes:

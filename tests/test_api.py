@@ -411,6 +411,21 @@ class TestSend:
         assert "separate addresses with commas" in r.get_json()["error"]
         assert sent == []
 
+    @pytest.mark.parametrize("reply_to", [
+        "a@x.com; b@x.com", "Team: a@x.com; b@x.com", ":),?=a@["])
+    def test_an_unclear_reply_to_sends_nothing(
+            self, client, monkeypatch, reply_to):
+        sent = self._capture(monkeypatch)
+        account = make_account(client, password="pw")
+        r = client.post("/api/send", headers=headers(), json={
+            "document": a_doc(),
+            "account_id": account["id"],
+            "options": {"to": "a@x.com", "reply_to": reply_to},
+        })
+        assert r.status_code == 400
+        assert r.get_json()["error"].startswith("reply-to: ")
+        assert sent == []
+
     def test_send_without_a_password_is_502_with_guidance(self, client):
         account = make_account(client)
         r = client.post("/api/send", headers=headers(), json={
@@ -431,6 +446,17 @@ class TestSend:
         body = r.get_json()
         assert body["size"] > 0
         assert "text/html" in body["parts"]
+
+    def test_details_of_a_malformed_list_are_a_400(self, client):
+        account = make_account(client)
+        r = client.post("/api/message/details", headers=headers(), json={
+            "document": a_doc(),
+            "account_id": account["id"],
+            "options": {"to": "a@x.com", "cc": "Doe, John <j@x.com>"},
+        })
+        assert r.status_code == 400
+        assert r.get_json()["error"].startswith(
+            "cc: 'Doe' has no email address")
 
 
 def a_feed_document(subject="From the feed"):

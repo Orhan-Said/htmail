@@ -6,10 +6,22 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ### Fixed
 
-- A To, Cc or Bcc such as `a@x.com; b@x.com`, or two addresses with only a
-  space between them, was sent to the first address and reported as sent.
-  htmail now refuses a list that would lose an address and asks for commas
-  between addresses.
+- To, Cc and Bcc could lose, add or change a recipient and still be reported
+  as sent. `a@x.com; b@x.com` went to the first address only, and
+  `Doe, John <j@x.com>` also went to `Doe`. htmail now sends to exactly the
+  addresses typed, or refuses the list and says what to change. Reply-To
+  follows the same rules.
+- A Reply-To address with non-ASCII characters could be written in a form that
+  mail programs cannot read, when every other address was plain ASCII.
+
+### Changed
+
+- Some lists that 0.1.0 sent to the right people are now refused: a recipient
+  without a domain (`bob`), `mailto:` before an address, text after
+  `<address>`, a comment before an address or with an `@` in it, spaces around
+  the `@`, a name in its encoded form (`=?utf-8?...?=`), a group without its
+  closing semicolon, and a line break before or after the list. A name with a
+  comma, semicolon or `@` in it needs quotes: `"Doe, John" <john@example.com>`.
 
 ## [0.1.0] - 2026-12-31
 
