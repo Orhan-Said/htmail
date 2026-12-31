@@ -46,6 +46,12 @@ SIGNS = [
      a_sign("port and a /", "site.example")),
     ("//localhost:80/@ann.example;", a_sign("port and a /", "//localhost")),
 ]
+# A link without its scheme that has a colon in it, before what is an address.
+STARTS = [(f"{name}:pw@example.com;",
+           [f"'{name}:' looks like the start of a link", IN_A_LINK,
+            QUOTE_THE_NAME])
+          for name in ("//ann", "//site.example/talk", "site.example/talk",
+                       "www.site.example?to")]
 # A character in the way a link writes it, in a group whose name is not in
 # quotes.
 CODES = [
@@ -110,7 +116,7 @@ PATHS = [
 @pytest.mark.parametrize("field, label", [
     ("to", "the recipient list"), ("cc", "cc"), ("bcc", "bcc"),
     ("reply_to", "reply-to")])
-@pytest.mark.parametrize("typed, said", [*SIGNS, *CODES, *NAMES, *PATHS])
+@pytest.mark.parametrize("typed, said", [*SIGNS, *STARTS, *CODES, *NAMES, *PATHS])
 def test_a_link_is_refused_and_named(field, label, typed, said):
     message = refusal(**{field: typed})
     assert message.startswith(f"{label}: ")
@@ -149,6 +155,8 @@ def test_other_links_are_refused_too(typed):
      [("", "ann@example.com"), ("", "bob@example.com")]),
     ("Team (see https:): ann@example.com;", [("", "ann@example.com")]),
     ('Contact "mailto": ann@example.com;', [("", "ann@example.com")]),
+    ("Sales/EU: ann@example.com;, Dr. Lee/Team: bob@example.com;",
+     [("", "ann@example.com"), ("", "bob@example.com")]),
     # Quotes around a group's name turn the rules about groups off.
     ('"data":,ann@example.com;', [("", "ann@example.com")]),
     ('"Team":,/ann@example.com;', [("", "/ann@example.com")]),
@@ -203,6 +211,8 @@ def test_what_is_no_link_is_accepted(typed, expected):
      '"sip (work)": ann@example.com;', "ann@example.com"),
     ("site.example:80/ann@example.com;", QUOTE_THE_NAME,
      '"site.example":80/ann@example.com;', "80/ann@example.com"),
+    ("//ann:pw@example.com;", QUOTE_THE_NAME, '"//ann":pw@example.com;',
+     "pw@example.com"),
     ("Contact sip:ann%2B1@example.com;", "the group's name in quotes",
      '"Contact sip":ann%2B1@example.com;', "ann%2B1@example.com"),
     # The address that the link stands for.

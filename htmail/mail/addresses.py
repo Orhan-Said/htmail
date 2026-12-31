@@ -156,21 +156,21 @@ def _check_local_part(text: str, local: str) -> None:
     if "[" in local:
         raise MessageError(f"there is a [ in {shown(text)}, which mail "
                            "software misreads; use an address without it")
-    if text[0] != '"' and _starts_a_link(local):
+    if text[0] != '"' and starts_a_link(local):
         raise MessageError(
             f"{shown(text)} looks like a link; type the address alone, as in "
             "ann@example.com, or put the part before the @ in quotes if the "
             "address is meant like that")
 
 
-def _starts_a_link(local: str) -> bool:
-    """Whether it starts with // or a host name and what follows one in a
+def starts_a_link(text: str) -> bool:
+    """Whether text starts with // or a host name and what follows one in a
     link. One label alone is no host here, because a/b@example.com and the
     /C=US/O=x/@gateway.example of X.400 are addresses."""
-    host = re.split("[/?]", local, maxsplit=1)[0]
+    host = re.split("[/?]", text, maxsplit=1)[0]
     labels = host.split(".")
-    return local.startswith("//") or (
-        host != local and len(labels) > 1
+    return text.startswith("//") or (
+        host != text and len(labels) > 1
         and all(label and made_of(label, DOMAIN_TEXT) for label in labels))
 
 

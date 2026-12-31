@@ -12,7 +12,13 @@ and is refused with the other rules for an address, see addresses.
 import re
 import string
 
-from htmail.mail.addresses import Mailbox, MessageError, made_of, shown
+from htmail.mail.addresses import (
+    Mailbox,
+    MessageError,
+    made_of,
+    shown,
+    starts_a_link,
+)
 
 # What starts a link and could also be typed as the name of a group. Most of
 # these stand before an address or a number. "news" and "data" are left out
@@ -46,6 +52,9 @@ def refuse_link(typed: str, bare: str, after: str) -> None:
     elif sign:
         what = sign[0] if len(sign[0]) == 1 else "port and a /"
         found = f"there is a {what} after {shown(typed + ':')}, as in a link"
+    # //ann:secret@site.example, with a colon that is not the scheme's.
+    elif starts_a_link(bare):
+        found = f"{shown(typed + ':')} looks like the start of a link"
     else:
         return
     raise MessageError(
