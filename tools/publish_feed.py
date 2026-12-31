@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish the preset pack in feed/ to the directory a website serves.
 
-    python tools/publish_feed.py ../portfolio/public/htmail/presets
+    python tools/publish_feed.py ../portfolio/public/htmail/presets --art DIR
 
 Every client that presses Get more reads what this writes, so it first checks
 the pack the way a client will: the manifest describes its files, every
@@ -9,17 +9,21 @@ digest and size cap holds, and every preset is a valid document, links
 included. Then it compares with what is already published and refuses
 anything that would strand people who installed before: a revision that goes
 down, or a preset edited under a revision they already have, which no client
-would ever download. It renders a preview of each preset, and only once all
-of that has passed does it write.
+would ever download. Pictures from the feed's own art/ folder are checked
+too: each must be in the folder --art names or already published, and one
+that is published may not change. It renders a preview of each preset, and
+only once all of that has passed does it write.
 
 It never deletes a file and never runs git. It ends by saying what to commit.
 """
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
+import feed_art
 from build_feed import UnreadableManifest, drift
 from feed_previews import PreviewError, png_size, screenshots
 
@@ -129,15 +133,29 @@ def check_published(target: Path, manifest: dict, source: Path) -> None:
         raise Refused("\n".join(problems))
 
 
-def render_previews(manifest: dict, files: dict[str, bytes]) -> dict:
-    """{relative path: bytes} for previews/<id>.png and previews.json."""
-    pages = {}
-    for entry in manifest["presets"]:
-        document = feed.preset_document(
-            json.loads(files[entry["file"]].decode("utf-8")))
-        pages[entry["id"]] = render_document(document)
+def documents_of(manifest: dict, files: dict[str, bytes]) -> dict[str, dict]:
+    """{id: document} for a pack load_pack has already validated."""
+    return {entry["id"]: feed.preset_document(
+                json.loads(files[entry["file"]].decode("utf-8")))
+            for entry in manifest["presets"]}
+
+
+def load_art(documents: dict[str, dict], supplied: Path | None,
+             target: Path) -> tuple[dict[str, bytes], set[str]]:
     try:
-        shots = screenshots(pages)
+        return feed_art.collect(documents, supplied, target / feed_art.FOLDER)
+    except feed_art.ArtError as exc:
+        raise Refused(str(exc)) from exc
+
+
+def render_previews(manifest: dict, documents: dict[str, dict],
+                    pictures: dict[str, bytes]) -> dict:
+    """{relative path: bytes} for previews/<id>.png and previews.json."""
+    try:
+        shots = screenshots(
+            {slug: render_document(doc) for slug, doc in documents.items()},
+            {feed_art.ART_URL + name: body
+             for name, body in pictures.items()})
         out, index = {}, {}
         for entry in manifest["presets"]:
             png = shots[entry["id"]]
@@ -155,12 +173,20 @@ def render_previews(manifest: dict, files: dict[str, bytes]) -> dict:
 
 
 def write(target: Path, files: dict[str, bytes]) -> None:
-    # The manifest last: until it is written, clients still see the old
-    # one, and every file it names is already in place.
-    for name in sorted(files, key=lambda n: n == "index.json"):
+    # Pictures first and the manifest last: until it is written, clients
+    # still see the old one, and everything it leads to is already in place.
+    def order(name):
+        return (name == "index.json",
+                not name.startswith(f"{feed_art.FOLDER}/"), name)
+
+    for name in sorted(files, key=order):
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(files[name])
+        # Whole or not at all: half a picture left by a full disk would be
+        # taken for the published one, and the real one then refused.
+        partial = path.with_name(f".{path.name}.part")
+        partial.write_bytes(files[name])
+        os.replace(partial, path)
 
 
 def leftovers(target: Path, written: set[str], skipped_previews: bool):
@@ -182,17 +208,27 @@ def _repository_of(path: Path) -> Path | None:
     return None
 
 
-def _report(target, manifest, files, stale, skipped_previews):
+def _report(target, manifest, pictures, new_pictures, stale,
+            skipped_previews):
     print(f"published {len(manifest['presets'])} presets to {target}")
     for entry in manifest["presets"]:
         print(f"  {entry['id']:24} r{entry['revision']}  "
               f"{entry['sha256'][:12]}...")
+    if pictures:
+        print(f"\npictures: {len(pictures)} in use, {len(new_pictures)} new")
     if skipped_previews:
         print("\npreviews were not regenerated (--skip-previews); a site "
               "that checks them will refuse stale ones")
-    if stale:
+    retired = [name for name in stale
+               if name.startswith(f"{feed_art.FOLDER}/")
+               and name.endswith(".png")]
+    others = [name for name in stale if name not in retired]
+    if others:
         print("\nalready there and not part of this feed (left alone): "
-              + ", ".join(stale))
+              + ", ".join(others))
+    if retired:
+        print("\npictures no preset uses now, but keep these: emails already "
+              "sent may still show them: " + ", ".join(retired))
     repository = _repository_of(target)
     where = target.relative_to(repository) if repository else target
     print("\nnext, commit it in the website's repository:")
@@ -207,6 +243,9 @@ def main():
                              "/htmail/presets/")
     parser.add_argument("--source", type=Path, default=REPO_ROOT / "feed",
                         help="the pack to publish (default: feed/)")
+    parser.add_argument("--art", type=Path, metavar="DIR",
+                        help="a folder of pictures to copy into the target's "
+                             "art/ (only those presets use)")
     parser.add_argument("--skip-previews", action="store_true",
                         help="do not render previews (for tests)")
     args = parser.parse_args()
@@ -220,20 +259,29 @@ def main():
                          "the target is the website's directory")
     if not source.is_dir():
         raise SystemExit(f"error: {source} is not a directory")
+    if args.art is not None and not args.art.is_dir():
+        raise SystemExit(f"error: {args.art} is not a directory")
 
     try:
         manifest, files = load_pack(source)
         check_published(target, manifest, source)
+        documents = documents_of(manifest, files)
+        pictures, new_pictures = load_art(documents, args.art, target)
+        files = {**files, **{f"{feed_art.FOLDER}/{name}": pictures[name]
+                             for name in new_pictures}}
         if not args.skip_previews:
-            files = {**files, **render_previews(manifest, files)}
+            files = {**files,
+                     **render_previews(manifest, documents, pictures)}
     except Refused as exc:
         print(f"error: {exc}", file=sys.stderr)
         print("nothing was written", file=sys.stderr)
         raise SystemExit(1) from None
 
-    stale = leftovers(target, set(files), args.skip_previews)
+    in_use = {f"{feed_art.FOLDER}/{name}" for name in pictures}
+    stale = leftovers(target, set(files) | in_use, args.skip_previews)
     write(target, files)
-    _report(target, manifest, files, stale, args.skip_previews)
+    _report(target, manifest, pictures, new_pictures, stale,
+            args.skip_previews)
 
 
 if __name__ == "__main__":

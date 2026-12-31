@@ -11,14 +11,15 @@ javascript: link.
 """
 import hashlib
 import json
-import os
 import re
 import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
 
-from htmail import config
+from htmail import config, tags
+from htmail.mail.data_lock import DATA_LOCK, LockTimeout
+from htmail.mail.private_file import write_private
 from htmail.render.document import validate_document
 from htmail.shown import shown
 
@@ -37,6 +38,10 @@ SLUG = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 # 300-character id is legal by the pattern and unwritable on every common
 # filesystem, which failed mid-install and left earlier presets on disk.
 MAX_SLUG = 64
+# The page searches and draws these at every start. Longer ones are cut.
+MAX_NAME = 200
+MAX_DESCRIPTION = 1000
+LOCK_TIMEOUT = 10.0
 
 
 class FeedError(RuntimeError):
@@ -190,11 +195,14 @@ def validate_manifest(raw) -> dict:
 
         entries.append({
             "id": slug,
-            "name": name.strip(),
-            "description": str(entry.get("description", "")).strip(),
+            "name": name.strip()[:MAX_NAME],
+            "description": str(
+                entry.get("description", "")).strip()[:MAX_DESCRIPTION],
             "revision": revision,
             "file": filename,
             "sha256": digest.strip().lower(),
+            # Only for show, so a bad one is dropped, never an error.
+            "tags": tags.clean(entry.get("tags")),
         })
 
     return {"schema": SCHEMA, "updated": str(raw.get("updated", "")),
@@ -310,14 +318,22 @@ def read_cache() -> dict:
 
 
 def write_cache(**changes) -> dict:
-    cache = {**read_cache(), **changes}
-    path = config.feed_cache_path()
-    path.write_text(json.dumps(cache, indent=2) + "\n", encoding="utf-8")
+    """Change some of what is recorded and return all of it.
+
+    Under the lock and in one step. A check that read the file before the
+    automatic check was switched off would otherwise write it back on, and a
+    file read half-written counts as missing, which is on as well.
+    """
     try:
-        os.chmod(path, 0o600)
-    except OSError:
-        pass
-    return cache
+        with DATA_LOCK.held(timeout=LOCK_TIMEOUT):
+            cache = {**read_cache(), **changes}
+            write_private(config.feed_cache_path(),
+                          (json.dumps(cache, indent=2) + "\n").encode("utf-8"))
+            return cache
+    except LockTimeout:
+        raise FeedError(
+            "the htmail data directory is busy in another htmail window or "
+            "process; try again in a moment") from None
 
 
 def pending(manifest: dict, installed: dict) -> list[dict]:

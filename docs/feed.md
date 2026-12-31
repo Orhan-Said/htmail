@@ -15,6 +15,7 @@ https://orhansaid.com/htmail. It doubles as a working example of what to host.
   index.json          the manifest
   newsletter.json     a preset document
   black-friday.json   another one
+  art/                pictures the presets show, if you host them here
 ```
 
 ## The manifest
@@ -27,7 +28,8 @@ https://orhansaid.com/htmail. It doubles as a working example of what to host.
     { "id": "black-friday", "name": "Black Friday", "revision": 1,
       "description": "One offer, one day, no urgency theatre.",
       "file": "black-friday.json",
-      "sha256": "15b50df9934b332d3ad6354244d894d211c8e8f142beca6876d72da2ff1100c3" }
+      "sha256": "15b50df9934b332d3ad6354244d894d211c8e8f142beca6876d72da2ff1100c3",
+      "tags": ["offer", "business", "shop", "plain", "light", "gray"] }
   ]
 }
 ```
@@ -39,9 +41,82 @@ https://orhansaid.com/htmail. It doubles as a working example of what to host.
 | `name`, `description` | shown in the picker |
 | `file` | plain filename beside the manifest. No paths. |
 | `sha256` | required. Digest of the preset file. |
+| `tags` | optional. What people can filter by; see [Tags](#tags). |
 
 `revision` is not the same as the `version` field inside a preset document.
 That one is the document schema version and stays at `1`.
+
+## Grouping by occasion
+
+There is no field for a group. When a preset's name has a colon and a space
+in it, the part before the first one is its occasion: `Christmas: Garland` is
+listed as Garland, under Christmas. A name without one, such as
+`Black Friday`, is listed on its own.
+
+htmail 0.1.0 does not group presets. It shows every preset of the feed in one
+list, under its whole name and already ticked, so pressing Install there
+installs them all.
+
+- **Get more** shows one closed group per occasion, in alphabetical order,
+  with a tick box that selects or clears all of it. Updates start ticked. New
+  presets start unticked, so nobody installs one they did not pick.
+- **The preset list** groups downloaded presets the same way. Built-in
+  presets and the person's own are listed by their full names.
+
+Spell an occasion the same way every time, capitals included. `New year: Clock`
+and `New Year: Cake` make two groups.
+
+A preset can ship with the app and be in the feed too. Give both the same id,
+name and revision: Get more then leaves it out, and offers it as an update
+once the feed has a higher revision.
+
+## Tags
+
+Tags are what the filters in the app are made of. They live in `tags.toml`,
+beside the presets, with one line for each:
+
+```toml
+black-friday = ["offer", "business", "shop", "plain", "light", "gray"]
+christmas-garland = ["greeting", "business", "nature", "lights", "illustrated", "elegant", "dark", "green"]
+```
+
+`build_feed.py` copies them into the manifest. The file itself does not have to
+be published. A feed without a `tags.toml` has no tags, and works.
+
+The tags to choose from, which are listed once in `htmail/tags.py`:
+
+| Group | Tags |
+|-------|------|
+| Type | `invitation`, `greeting`, `congratulations`, `thank-you`, `announcement`, `offer`, `newsletter`, `guide`, `reminder`, `notice`, `confirmation`, `letter`, `outreach`, `follow-up`, `receipt` |
+| For | `personal`, `business`, `team`, `shop`, `restaurant`, `charity`, `community`, `school`, `kids`, `grown-ups` |
+| Picture | `flowers`, `food`, `drinks`, `animals`, `nature`, `gifts`, `lights`, `buildings`, `objects` |
+| Style | `illustrated`, `plain`, `elegant`, `playful` |
+| Background | `dark`, `light` |
+| Color | `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `brown`, `gray`, `white` |
+
+Give every preset at least one tag from each group, or it vanishes as soon as
+somebody filters by that group. Picture is the exception: a preset without one
+has no Picture tag. Tag what the sample text is and who would send it, not
+everything the preset could be turned into, so that a filter narrows the list.
+Color is the color of the background. The occasion is a filter too, but needs
+no tag: it comes from the name.
+
+Once `tags.toml` exists it has to be complete. `build_feed.py` refuses
+
+- a preset with no line, or with no tags on it,
+- a line for a preset that is not there,
+- a tag that is not in the table, which is how typos are caught, and
+- the same tag twice, or more than 16 tags, on one preset.
+
+**Tags are not part of a preset file.** htmail 0.1.0 refuses a file with a field
+it does not know, so a `tags` field would make a preset impossible to install
+there. It ignores fields it does not know in the manifest. This also means that
+changing a tag needs no new revision: run `build_feed.py` and publish the
+manifest. People get the new tags the next time their app checks for presets.
+
+An app never refuses a feed over its tags. It drops what is not a tag, keeps at
+most 16 for each preset, and lists a tag it does not know, from a feed newer
+than itself, under More.
 
 ## Generating it
 
@@ -53,8 +128,8 @@ python tools/build_feed.py /path/to/presets
 ```
 
 It reads every `*.json` in the directory, lifts `name` and `description` out
-of each preset, carries revisions forward, and writes `index.json` with a
-digest per entry.
+of each preset, adds its tags, carries revisions forward, and writes
+`index.json` with a digest per entry.
 
 Bumping a revision is the one thing it will not decide for you, because only
 you know whether an edit is worth re-downloading. Fixing a typo probably is
@@ -65,15 +140,15 @@ python tools/build_feed.py /path/to/presets --bump    # raise changed presets
 python tools/build_feed.py /path/to/presets --check   # CI: fail on drift
 ```
 
-`--check` writes nothing and exits non-zero if any digest is stale, which
-makes it a useful last step before you upload.
+`--check` writes nothing and exits non-zero if any digest or tag is stale,
+which makes it a useful last step before you upload.
 
 ## Publishing the default feed
 
 The pack in `feed/` is checked by the test suite exactly as a client checks
 it, so a preset a client would refuse fails CI. To add or change one:
 
-1. Add or edit the preset file in `feed/`.
+1. Add or edit the preset file in `feed/`, and its line in `feed/tags.toml`.
 2. Run `python tools/build_feed.py feed`, with `--bump` if people who already
    installed it should get the edit.
 3. Merge that through a pull request.
@@ -83,6 +158,9 @@ it, so a preset a client would refuse fails CI. To add or change one:
    python tools/publish_feed.py ../portfolio/public/htmail/presets
    ```
 
+   If the presets show new pictures, add `--art` and the folder they are in
+   ([Artwork](#artwork)).
+
 5. Commit what it wrote in the website's repository, as it tells you, and
    merge that pull request. The site deploys it.
 
@@ -91,8 +169,41 @@ published there. It refuses a revision that goes down, and an edit that keeps
 a revision already published: clients only download a higher revision, so
 neither would ever reach people who installed the preset. It renders a preview
 of each preset into `previews/` (Playwright's Chromium, with scripts and
-network off), writes the manifest last, never deletes a file and never runs
-git.
+network off, and the feed's own pictures read from disk), writes the manifest
+last, never deletes a file and never runs git.
+
+### Artwork
+
+A preset shows a picture through an ordinary image block, and the URL can lead
+anywhere. The default feed's own pictures are at
+`https://orhansaid.com/htmail/presets/art/<file>.png`. They live only in the
+website's repository, never in this one.
+
+```bash
+python tools/publish_feed.py ../portfolio/public/htmail/presets --art ~/artwork
+```
+
+`--art` names a folder of pictures. The ones presets use are copied into
+`art/` on the website, before the presets and the manifest, and the rest are
+ignored. A picture that is already published does not have to be in the
+folder.
+
+Nothing is written if a preset uses a picture from `art/` that
+
+- is neither in the folder nor already published,
+- is not a whole PNG file, or
+- has a URL that is anything but that address and a plain filename in lower
+  case: no folders, no `?v=2`.
+
+**A published picture never changes.** Email that people have already received
+points at it, so a new drawing under the old name would change what is in
+their inbox. `publish_feed.py` refuses a folder that holds a different picture
+under a published name. Give the new one a new name, point the preset at it
+and bump the preset's revision. For the same reason, keep pictures that no
+preset uses any more. The script lists them and leaves them alone.
+
+Pictures hosted anywhere else are not checked, and a preview shows them as
+missing.
 
 ## What the digest does and does not protect
 
