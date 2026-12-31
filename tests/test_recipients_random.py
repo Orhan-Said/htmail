@@ -147,4 +147,7 @@ def test_a_long_hostile_list_is_answered_quickly(repeated):
         build(cc=typed, bcc=typed, reply_to=typed)
     except MessageError:
         pass
-    assert time.perf_counter() - start < 1
+    # The time grows with the length, and here it is 0.2 s at most. A machine
+    # of GitHub that measures coverage needs up to 1.6 s. The limit is far
+    # above that, and a pattern that runs away does not end within it either.
+    assert time.perf_counter() - start < 10
