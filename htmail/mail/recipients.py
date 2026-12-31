@@ -419,12 +419,14 @@ def _reads_the_same(entries: list[Address | Group], header: str, sent: str,
 
     The modern parser repairs a header while it reads it, so what it finds
     is no proof of what others find. Its defects are looked at too, and
-    getaddresses reads the raw value, on one line and with nothing decoded.
-    It also reads the text that the user is shown.
+    getaddresses reads the raw value, with nothing decoded, both with its
+    line breaks and on one line. It also reads the text that the user is
+    shown.
     """
     people = _people(entries)
     read = Parser(policy=default).parsestr(sent)[header]
-    unfolded = re.sub(r"[\r\n]", "", Parser().parsestr(sent)[header])
+    raw = Parser().parsestr(sent)[header]
+    unfolded = re.sub(r"[\r\n]", "", raw)
     addresses = [address.addr_spec for address in people]
     # Compared in parts: the parser's own addr_spec drops the quotes that
     # stray dots need.
@@ -438,6 +440,6 @@ def _reads_the_same(entries: list[Address | Group], header: str, sent: str,
                     for defect in read.defects)
             # getaddresses gives an empty address for an empty group.
             and all([found for _, found in getaddresses([text]) if found]
-                    == addresses for text in (displayed, unfolded))
+                    == addresses for text in (displayed, raw, unfolded))
             and all(smtplib.quoteaddr(address) == f"<{address}>"
                     for address in addresses))

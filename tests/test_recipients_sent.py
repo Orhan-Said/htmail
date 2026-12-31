@@ -142,10 +142,10 @@ def test_the_read_back_refuses_an_address_smtplib_would_change(monkeypatch):
     assert recipients.READ_BACK_FAILED in refusal(to="a@x.com")
 
 
-@pytest.mark.parametrize("broken", range(4))
-def test_each_of_the_four_readings_counts(monkeypatch, broken):
+@pytest.mark.parametrize("broken", range(6))
+def test_each_of_the_six_readings_counts(monkeypatch, broken):
     """In both modes getaddresses reads the header as the user is shown it,
-    and as it is sent."""
+    and as it is sent, on one line and with its line breaks."""
     readings = []
 
     def loses_b_once(values):
@@ -156,8 +156,16 @@ def test_each_of_the_four_readings_counts(monkeypatch, broken):
     assert recipients.READ_BACK_FAILED in refusal(to="a@x.com, b@x.com")
 
 
+def test_the_read_back_refuses_a_line_break_in_quotes(monkeypatch):
+    """getaddresses finds nobody in it, though on one line it finds both."""
+    whole = EmailMessage.as_bytes
+    monkeypatch.setattr(EmailMessage, "as_bytes", lambda *args, **kwargs: whole(
+        *args, **kwargs).replace(b'"Lee, Ann"', b'"Lee,\r\n Ann"'))
+    assert recipients.READ_BACK_FAILED in refusal(
+        to='"Lee, Ann" <ann@x.com>, bob@x.com')
+
+
 def test_a_quoted_name_longer_than_a_line_is_read_back():
-    # Folded inside its quotes, where getaddresses would stop reading.
     name = "Doe, " + "John " * 30 + "Jr."
     msg = build(to=f'"{name}" <j@x.com>, b@x.com')
     assert read_people(msg, "To") == [(name, "j@x.com"), ("", "b@x.com")]

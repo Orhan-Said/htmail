@@ -8,10 +8,12 @@ the same message can be held to them.
 import base64
 import re
 from email.message import EmailMessage
+from email.parser import BytesParser
+from email.utils import getaddresses
 
 import pytest
 
-from htmail.mail.message import build_message, needs_smtputf8
+from htmail.mail.message import build_message, needs_smtputf8, wire_bytes
 from tests.recipient_lists import DOCUMENT, build, raw_header, read_people
 
 X = "x" * 60
@@ -62,10 +64,27 @@ def test_the_header_as_it_is_sent(typed, lines):
      [f"To: {TWO_PEOPLE}Carol Moss", " <carol@example.com>"]),
     (TWO_PEOPLE + "Caroline Moss <carol@example.com>",
      [f"To: {TWO_PEOPLE}Caroline", " Moss <carol@example.com>"]),
-    (('"Lee, Ann from the Department for International Development and '
-     'Cooperation" <ann@example.com>'),
-     ['To: "Lee, Ann from the Department for International Development and',
-      ' Cooperation" <ann@example.com>']),
+    (("Ann Lee from the Department for International Development and "
+      "Cooperation <ann@example.com>"),
+     ["To: Ann Lee from the Department for International Development and",
+      " Cooperation <ann@example.com>"]),
+    # A quoted string is one word: other programs stop reading at a line
+    # break in it. Two of these lines would have 77 characters, one has 76.
+    (('"Department of International Relations, Development and Cooperation '
+      'of the Region" <ann@example.com>, bob@example.com'),
+     ["To:",
+      (' "Department of International Relations, Development and Cooperation '
+       'of the Region"'),
+      " <ann@example.com>, bob@example.com"]),
+    (('bob@example.com, "Lee, Ann M (Departments for International '
+      'Development)" <ann@example.com>'),
+     ["To: bob@example.com,",
+      (' "Lee, Ann M (Departments for International Development)" '
+       "<ann@example.com>")]),
+    ('"Lee, ' + "x" * 43 + ' Ann" <ann@example.com>',
+     ['To: "Lee, ' + "x" * 43 + ' Ann" <ann@example.com>']),
+    ('"Lee, ' + "x" * 44 + ' Ann" <ann@example.com>',
+     ['To: "Lee, ' + "x" * 44 + ' Ann"', " <ann@example.com>"]),
     # Words of at most 45 bytes, each 75 characters long or less.
     (('"Zo\u00eb Martin (Department for International Development and '
      'Cooperation)" <zoe@example.com>'),
@@ -124,8 +143,43 @@ def test_with_smtputf8_a_line_is_measured_in_bytes():
         assert raw_header(msg, "To") == "\r\n".join(lines) + "\r\n"
 
 
+QUOTED = [(("Department of International Relations, Development and "
+            "Cooperation of the Region"), "ann@example.com"),
+          ("a \"b\" \\c " * 9 + "d", "c@example.com"),
+          ("", "bob@example.com")]
+
+
+@pytest.mark.parametrize("utf8", [False, True])
+def test_long_quoted_names_are_found_in_the_header_as_it_is_sent(utf8):
+    """Folds included, by a program that does not join the lines first."""
+    names = [*QUOTED, ("M\u00fcller, " * 9 + "J", "jm@example.com")]
+    typed = ", ".join(f'{quoted(name)} <{address}>' for name, address in names)
+    msg = build(to=typed, cc=typed, reply_to=typed,
+                bcc="\u00e9@x.com" if utf8 else "")
+    sent = BytesParser().parsebytes(wire_bytes(msg))
+    for header in ("To", "Cc", "Reply-To"):
+        found = getaddresses([sent.get_all(header)[0]])
+        assert [address for _, address in found] == [
+            "ann@example.com", "c@example.com", "bob@example.com",
+            "jm@example.com"]
+        assert found[:3] == QUOTED
+
+
+def quoted(name: str) -> str:
+    return '"' + re.sub(r'(["\\])', r"\\\1", name) + '"'
+
+
 @pytest.mark.parametrize("typed, line", [
     ("undisclosed-recipients:;", "Cc: undisclosed-recipients:;"),
+    # The name of a group is one word too if it is in quotes.
+    (('Nobody in this one:;, "Department of International Relations, Region '
+      'North":;'),
+     ("Cc: Nobody in this one:;,\r\n"
+      ' "Department of International Relations, Region North":;')),
+    (("Nobody in this one:;, Department of International Relations and Region "
+      "North:;"),
+     ("Cc: Nobody in this one:;, Department of International Relations and "
+      "Region\r\n North:;")),
     ('"Sales, EU": ; , "Dev  Team":,;', 'Cc: "Sales, EU":;, Dev Team:;'),
     # Python 3.15 wrote the ; of the last one as a word of its own.
     (", ".join(f"nobody-in-group-{n}:;" for n in range(1, 5)),

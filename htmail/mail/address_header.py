@@ -8,11 +8,14 @@ therefore written here, in the same bytes on every version:
 - A header is a row of words with one space between any two of them. A word
   that does not fit on a line of 76 bytes starts a new one, so a line is
   longer only if one word is.
-- A name in ASCII is written the way Python's Address quotes it, and may be
-  folded at its spaces, in quotes too. An address is one word.
+- A name in ASCII is written the way Python's Address quotes it. Without
+  quotes it may be folded at its spaces. In quotes it is one word, the name
+  of a group too: Python's own getaddresses, for one, stops at a line break
+  between quotes and then finds nobody in the header.
+- An address is one word.
 - Any other name is written in base64 words of at most 45 bytes each (RFC
   2047), all of it, and never with a character in two of them. In a message
-  that needs SMTPUTF8 it is written as it is.
+  that needs SMTPUTF8 it is written like a name in ASCII.
 """
 import base64
 from email.headerregistry import Address, Group
@@ -43,15 +46,19 @@ def address_header(name: str, entries: list[Address | Group],
 
 def _words(entry: Address | Group, utf8: bool) -> list[str]:
     if isinstance(entry, Group):
-        return str(entry).split(" ")
+        return _at_spaces(str(entry))
     if not entry.display_name:
         return [entry.addr_spec]
     address = f"<{entry.addr_spec}>"
     if utf8 or entry.display_name.isascii():
-        name = str(entry).removesuffix(f" {address}").split(" ")
+        name = _at_spaces(str(entry).removesuffix(f" {address}"))
     else:
         name = _encoded(entry.display_name)
     return [*name, address]
+
+
+def _at_spaces(name: str) -> list[str]:
+    return [name] if name.startswith('"') else name.split(" ")
 
 
 def _encoded(name: str) -> list[str]:

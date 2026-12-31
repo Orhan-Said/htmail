@@ -377,8 +377,14 @@ def test_the_length_of_an_address(typed, said):
     # UTF-8, and another field decides that.
     ("\u00e9" * 498 + " <a@x.com>", True),
     ("\u00e9" * 499 + " <a@x.com>", False),
-    # Spaces let it be folded, as many as it takes.
+    # Spaces let it be folded, as many as it takes, but not in quotes.
     ("John " * 790 + "<a@x.com>", True),
+    ('"' + "John, " * 165 + 'Johnn" <a@x.com>', True),
+    ('"' + "John, " * 165 + 'Johnny" <a@x.com>', False),
+    ('"' + "\u00e9, " * 248 + '\u00e9," <a@x.com>', True),
+    ('"' + "\u00e9, " * 248 + '\u00e9,x" <a@x.com>', False),
+    ('"' + "John, " * 164 + 'John Jr..":;', True),
+    ('"' + "John, " * 164 + 'John Jr...":;', False),
     ("x" * 995 + ":;", True), ("x" * 996 + ":;", False),
 ])
 def test_the_length_of_a_line(typed, fits):
