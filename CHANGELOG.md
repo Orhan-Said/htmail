@@ -19,9 +19,12 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 - Some lists that 0.1.0 sent to the right people are now refused: a recipient
   without a domain (`bob`), `mailto:` before an address, text after
   `<address>`, a comment before an address or with an `@` in it, spaces around
-  the `@`, a name in its encoded form (`=?utf-8?...?=`), a group without its
-  closing semicolon, and a line break before or after the list. A name with a
-  comma, semicolon or `@` in it needs quotes: `"Doe, John" <john@example.com>`.
+  the `@`, a name in its encoded form (`=?utf-8?...?=`), and a group without
+  its closing semicolon. A name with a comma, semicolon, colon or `@` in it
+  needs quotes: `"Doe, John" <john@example.com>`.
+- The members of a group such as `Team: ann@example.com, bob@example.com;` are
+  listed one by one in the header, and the group's name is not sent. Mail
+  programs could misread a long group and lose someone in a reply to all.
 
 ## [0.1.0] - 2026-12-31
 

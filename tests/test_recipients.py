@@ -5,6 +5,7 @@ sentence that says what to change, or it reaches exactly the people typed,
 and the SMTP recipients, the header on the wire and message details agree.
 """
 import random
+import re
 import smtplib
 import time
 from email import errors
@@ -12,6 +13,7 @@ from email.headerregistry import AddressHeader
 from email.message import EmailMessage
 from email.parser import Parser
 from email.policy import default
+from email.utils import getaddresses
 
 import pytest
 
@@ -47,10 +49,25 @@ def refusal(**options) -> str:
     return str(caught.value)
 
 
+def raw_value(msg, header) -> str | None:
+    """The header as it is sent, with nothing decoded, on one line."""
+    value = Parser().parsestr(wire_bytes(msg).decode("utf-8"))[header]
+    return value and re.sub(r"[\r\n]", "", value)
+
+
 def as_read(msg, header):
-    """The header as a mail program finds it in the bytes that are sent."""
+    """The header as a mail program finds it in the bytes that are sent.
+
+    Python's modern parser repairs what it reads, so a program that does
+    not has to find the same addresses.
+    """
     sent = wire_bytes(msg).decode("utf-8")
-    return Parser(policy=default).parsestr(sent)[header]
+    read = Parser(policy=default).parsestr(sent)[header]
+    if read is not None:
+        plain = getaddresses([raw_value(msg, header)])
+        assert ([address for _, address in plain if address]
+                == [address.addr_spec for address in read.addresses])
+    return read
 
 
 def people(header) -> list[tuple[str, str]]:
@@ -88,6 +105,10 @@ ACCEPTED = [
     ("\ta@x.com\t,\tb@x.com", [("", "a@x.com"), ("", "b@x.com")]),
     ("Ann < a@x.com >", [("Ann", "a@x.com")]),
     ('" a@x.com "', [("", "a@x.com")]),
+    # A line break around the whole list: a script passes it with its line.
+    ("a@x.com\n", [("", "a@x.com")]),
+    ("\r\n a@x.com, b@x.com;\r\n\n", [("", "a@x.com"), ("", "b@x.com")]),
+    ("a@x.com\x85", [("", "a@x.com")]),
     # Names.
     ('"Doe, J" <j@x.com>, k@x.com', [("Doe, J", "j@x.com"), ("", "k@x.com")]),
     ('"Doe, J"<j@x.com>,"Roe, K"<k@x.com>',
@@ -135,6 +156,10 @@ ACCEPTED = [
     ("e\u0301@x.com, a@\u0939\u093f\u0902.com",
      [("", "e\u0301@x.com"), ("", "a@\u0939\u093f\u0902.com")]),
     ("a\u0663@x.com", [("", "a\u0663@x.com")]),     # an Arabic digit
+    # An invisible mark in a name, and its visible neighbours in an address.
+    ("Ann\ufe0f <a@x.com>", [("Ann\ufe0f", "a@x.com")]),
+    ("\u034e\u0350\u115e\u1161\u17b3\u17b6@x.com",
+     [("", "\u034e\u0350\u115e\u1161\u17b3\u17b6@x.com")]),
     # Groups.
     ("Team: a@x.com, B <b@x.com>;", [("", "a@x.com"), ("B", "b@x.com")]),
     ("Team: a@x.com;, b@x.com", [("", "a@x.com"), ("", "b@x.com")]),
@@ -169,12 +194,39 @@ def test_an_accepted_reply_to_names_the_same_people(typed, expected):
     assert envelope(msg)[1] == ["first@y.example"]
 
 
+# Written as groups, these two put their ; on a new line, encoded, FIVE from
+# Python 3.15 on. Other mail programs then lost or invented someone.
+TWO = [("Carol Jones", "carol@example.com"),
+       ("Zo\u00eb Martin", "zo@example.com")]
+FIVE = [("Carol", "carol@example.com"), ("Dave", "dave@example.com"),
+        ("Erin", "erin@example.com"), ("Frank", "frank@example.com"),
+        ("Grace", "grace@example.com")]
+
+
+def a_team(members) -> str:
+    return f"Team: {', '.join(f'{n} <{a}>' for n, a in members)};"
+
+
+@pytest.mark.parametrize("field", ["to", "cc", "reply_to"])
+@pytest.mark.parametrize("typed, expected", [
+    ("Team: a@x.com, b@x.com;, c@x.com",
+     [("", "a@x.com"), ("", "b@x.com"), ("", "c@x.com")]),
+    ("Nobody:;, a@x.com, \u00c9quipe: B <b@x.com>;",
+     [("", "a@x.com"), ("B", "b@x.com")]),
+    (a_team(TWO), TWO), (a_team(FIVE), FIVE)])
+def test_the_members_of_a_group_are_written_as_a_plain_list(
+        field, typed, expected):
+    msg = build(**{field: typed})
+    assert people(as_read(msg, HEADERS[field])) == expected
+    sent = raw_value(msg, HEADERS[field])
+    assert [mark for mark in (":", ";", "=3B", "=3A", "Team", "Nobody",
+                              "quipe") if mark in sent] == []
+
+
 @pytest.mark.parametrize("typed, names", [
-    ("Team: a@x.com, b@x.com;", ["Team"]),
-    ('"Sales, EU": a@x.com;, Dev  Team: b@x.com;', ["Sales, EU", "Dev Team"]),
-    ("\u00c9quipe Paris: a@x.com;", ["\u00c9quipe Paris"]),
-    ("undisclosed-recipients:;", ["undisclosed-recipients"])])
-def test_a_reader_sees_the_name_of_a_group(typed, names):
+    ("undisclosed-recipients:;", ["undisclosed-recipients"]),
+    ('"Sales, EU":;, Dev  Team:,;', ["Sales, EU", "Dev Team"])])
+def test_groups_without_any_address_keep_their_names(typed, names):
     msg = build(to=typed, bcc="hidden@x.com")
     assert [g.display_name for g in as_read(msg, "To").groups] == names
 
@@ -198,12 +250,14 @@ REFUSED = [
     # Quotes that the address needs and Python would drop.
     '"a..b"@x.com', '""@x.com', '".a"@x.com', '"a."@x.com',
     'Ann <"a..b"@x.com>',
+    # Python's getaddresses finds no one in these.
+    '"[a]"@x.com', '"a[b"@x.com', 'b@x.com, Ann <"["@x.com>',
     # Quotes around what no address may hold, dropped or not.
     '"a\u200bb"@x.com', '"a\u00a0b"@x.com', '"a\tb"@x.com',
     # A line break, another control character, half of a surrogate pair.
-    "a@x.com\n", "a@x.com\r\n", "\na@x.com", "a@x.com,\nb@x.com",
+    "a@x.com,\nb@x.com", "a@x.com\n,", ",\r\na@x.com", "Ann\n<a@x.com>",
     '"Ann\nBob" <a@x.com>', "a@x.com\x00", "Ann\x1b <a@x.com>",
-    "a@x.com\x85", "a\ud800@x.com", "Ann \udc00 <a@x.com>",
+    "a@x.com,\x85b@x.com", "a\ud800@x.com", "Ann \udc00 <a@x.com>",
     # Names in their encoded form, also spelled so that unescaping makes one.
     "=?utf-8?Q?Doe=2C_John?= <j@x.com>",
     "=?utf-8?Q?boss=40x.com?= <j@x.com>",
@@ -263,7 +317,7 @@ def test_a_list_that_is_not_clear_is_refused(field, typed):
     assert recipients.READ_BACK_FAILED not in refusal(**{field: typed})
 
 
-@pytest.mark.parametrize("typed", ["", "  ", "\u00a0", ",", ";", " ,; ,;"])
+@pytest.mark.parametrize("typed", ["", "  ", "\u00a0", ",", ";", " ,; ,;", "\r\n"])
 def test_a_field_without_an_entry(typed):
     msg = build(cc=typed, bcc=typed, reply_to=typed)
     assert (msg["Cc"], msg["Bcc"]) == (None, None)
@@ -300,12 +354,18 @@ NAMED = ", as in \"Doe, John\" <john@example.com>"
     ("a@x.com)", ["the )", "'a@x.com)'", "closes nothing"]),
     ("=?utf-8?Q?Doe?= <j@x.com>", ["'=?utf-8?Q?Doe?= <j@x.com>'",
                                   "encoded form", "plain text"]),
-    ("mailto:a@x.com", ["the colon after 'mailto'", "remove 'mailto:'"]),
+    ("mailto:a@x.com", ["the colon after 'mailto'", "remove 'mailto:'",
+                        'as in "Team: ann@example.com;"; if']),
     ("A: b: a@x.com;", ["the colon after 'A'", "remove 'A:'"]),
-    (": a@x.com;", ["the colon in ': a@x.com;'", "needs the name of a group"]),
+    (": a@x.com;", ["the colon in ': a@x.com;'", "needs the name of a group",
+                      'as in "Team: ann@example.com;"']),
     ('"a@x.com": b@x.com', ["a group's name", COMMAS]),
     ("a@[1.2.3.4]", ["'a@[1.2.3.4]'", "domain literal", "a domain name"]),
-    ("a@x.com\n", ["line break", r"a@x.com\n", "remove"]),
+    ("a@x.com,\nb@x.com", ["line break", r"'a@x.com,\nb@x.com'", "remove"]),
+    ("a\ufe0f@x.com", ["U+FE0F", "'a\ufe0f@x.com'", "remove"]),
+    ("Ann\ufe0f <a@x\U000e0100.com>", ["U+E0100", "remove"]),
+    ('"a@x.com\u3164"', ["U+3164", "remove"]),
+    ('"a[b"@x.com', ["a [ in", "'\"a[b\"@x.com'", "without it"]),
     ("a\ud800@x.com", ["cannot be sent", r"\ud800", "remove"]),
     ("a@x.com\u200b", [r"'a@x.com\u200b'", "is not one email address"]),
     ('"a..b"@x.com', ["without the quotes"]),
@@ -324,6 +384,18 @@ def test_a_refusal_names_the_entry_and_says_what_to_change(typed, said):
     "a@x.com bob", "a@[1.2.3.4]", "a @x.com", '"john smith"'])
 def test_no_advice_about_commas_where_it_would_add_someone(typed):
     assert COMMAS not in refusal(to=typed)
+
+
+def test_no_address_holds_a_character_that_nobody_can_see():
+    # They count as letters or marks. All of Unicode that does and has the
+    # property Default_Ignorable_Code_Point.
+    unseen = [0x34f, 0x115f, 0x1160, 0x17b4, 0x17b5, 0x180b, 0x180c, 0x180d,
+              0x180f, 0x3164, *range(0xfe00, 0xfe10), 0xffa0,
+              *range(0xe0100, 0xe01f0)]
+    for number in unseen:
+        for typed in (f"a{chr(number)}@x.com", f"a@{chr(number)}x.com"):
+            with pytest.raises(MessageError, match=f"U\\+{number:04X} "):
+                recipients.parse_recipients(typed, "to", "To")
 
 
 def test_a_refusal_cuts_a_long_entry():
@@ -427,6 +499,43 @@ def test_the_read_back_refuses_when_the_header_parser_disagrees(monkeypatch):
 def test_the_read_back_refuses_an_address_smtplib_would_change(monkeypatch):
     monkeypatch.setattr(smtplib, "quoteaddr", lambda _: "<other@x.com>")
     assert recipients.READ_BACK_FAILED in refusal(to="a@x.com")
+
+
+@pytest.mark.parametrize("broken", range(4))
+def test_each_of_the_four_readings_counts(monkeypatch, broken):
+    """In both modes getaddresses reads the header as Python's modern parser
+    gives it back, and as it is sent."""
+    readings = []
+
+    def loses_b_once(values):
+        readings.append(values)
+        found = getaddresses(values)
+        return found[:1] if len(readings) == broken + 1 else found
+    monkeypatch.setattr(recipients, "getaddresses", loses_b_once)
+    assert recipients.READ_BACK_FAILED in refusal(to="a@x.com, b@x.com")
+
+
+def test_a_quoted_name_longer_than_a_line_is_read_back():
+    # Folded inside its quotes, where getaddresses would stop reading.
+    name = "Doe, " + "John " * 30 + "Jr."
+    msg = build(to=f'"{name}" <j@x.com>, b@x.com')
+    assert people(as_read(msg, "To")) == [(name, "j@x.com"), ("", "b@x.com")]
+    assert b'"Doe, John' in wire_bytes(msg)
+
+
+def test_the_read_back_reads_the_header_as_it_is_sent(monkeypatch):
+    """Python's modern parser repairs this Cc and finds both people. Any
+    other program finds no one, or b@x.com=?utf-8?q?=3B?=."""
+    whole = EmailMessage.as_bytes
+
+    def as_bytes(self, *args, **kwargs):
+        raw = whole(self, *args, **kwargs)
+        return raw.replace(b"Cc: A <a@x.com>, B <b@x.com>\r\n",
+                           b"Cc: Team: A <a@x.com>, B <b@x.com>\r\n"
+                           b" =?utf-8?q?=3B?=\r\n")
+    monkeypatch.setattr(EmailMessage, "as_bytes", as_bytes)
+    assert recipients.READ_BACK_FAILED in refusal(
+        cc="A <a@x.com>, B <b@x.com>")
 
 
 @pytest.mark.parametrize("fault", [
@@ -583,9 +692,9 @@ def test_random_lists_reach_everyone_typed_or_are_refused():
         try:
             entries = recipients.parse_recipients(typed, "to", "To")
         except MessageError as exc:
-            # Without a group, Python's own faults play no part.
-            if ":" not in typed:
-                assert recipients.READ_BACK_FAILED not in str(exc), typed
+            # The rules refuse, not the guard: what is left for it are
+            # groups without an address, where a long header folds.
+            assert recipients.READ_BACK_FAILED not in str(exc), typed
             continue
         reached = [address.addr_spec for entry in entries
                    for address in getattr(entry, "addresses", (entry,))]
@@ -598,18 +707,21 @@ def test_a_group_that_python_folds_wrongly_is_never_sent():
     """Python writes an empty group whose name is not ASCII as one encoded
     word, with its colon and semicolon, if it lands on a fold. A reader
     then finds one more address."""
-    refused = 0
     for length in range(1, 80):
         local = "a" * length
+        msg = build(to=f"J. Bob <{local}@x.com>, Zo\u00eb:;")
+        assert people(as_read(msg, "To")) == [("J. Bob", f"{local}@x.com")]
+    sent = 0
+    for length in range(1, 80):
+        # Without an address in the field the groups are written.
         try:
-            msg = build(to=f"J. Bob <{local}@x.com>, Zo\u00eb:;")
+            msg = build(cc=f"{'a' * length}:;, Zo\u00eb:;")
         except MessageError as exc:
             assert recipients.READ_BACK_FAILED in str(exc)
-            refused += 1
         else:
-            assert people(as_read(msg, "To")) == [
-                ("J. Bob", f"{local}@x.com")]
-    assert refused < 40
+            assert people(as_read(msg, "Cc")) == []
+            sent += 1
+    assert sent > 40
 
 
 # --- size ---

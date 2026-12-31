@@ -17,11 +17,13 @@ a sentence that says what to change:
 The header is written from what was read here, never from the typed text,
 and the SMTP recipients are the header's own addresses. Passing the typed
 text on let each of Python's three parsers read it in its own way, and they
-lost, joined and invented recipients without a word.
+lost, joined and invented recipients without a word. The members of a group
+are written as a plain list, see _as_written.
 
 A space is whatever str.isspace says, a no-break space included. Spaces may
 stand between any two of these parts, but not around the @. In a name each
-run of them becomes one ordinary space.
+run of them becomes one ordinary space. A line break is one of the spaces
+around the whole list, and refused anywhere in it.
 """
 import re
 import smtplib
@@ -42,10 +44,17 @@ PRINTABLE = frozenset(map(chr, range(0x20, 0x7f)))
 # A quoted string, where a backslash escapes, and <...>, which may hold one.
 QUOTED = re.compile(r'"((?:[^"\\]|\\.)*)"')
 ANGLE = re.compile(r'<(?:[^">]|"(?:[^"\\]|\\.)*")*>')
+# What nobody can see and Unicode still counts as a letter or a mark: its
+# property Default_Ignorable_Code_Point, which Python has no table for.
+UNSEEN = re.compile(
+    "[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180d\u180f\u3164"
+    "\ufe00-\ufe0f\uffa0\U000e0100-\U000e01ef]")
 SHOWN = 60
+# In quotes, or its semicolon would read as part of the sentence.
+GROUP_EXAMPLE = '"Team: ann@example.com;"'
 READ_BACK_FAILED = (
     "mail software would not read this list as it is typed; use simpler "
-    "names, or the addresses alone")
+    "names, or the addresses alone, without quotes")
 
 
 class MessageError(ValueError):
@@ -54,18 +63,36 @@ class MessageError(ValueError):
 
 def parse_recipients(text: str, field: str,
                      header: str) -> list[Address | Group]:
-    """The Address and Group objects that text names, for that header.
+    """The people that text names, as that header is to list them.
 
     An empty list if it names nobody, a MessageError that starts with field
     if it is not clear whom it names.
     """
+    # Scripts pass a line of text together with its line break.
+    text = text.strip()
     try:
         _refuse_unreadable(text)
-        entries = _entries(text)
-        _check_read_back(entries, header)
+        written = _as_written(_entries(text))
+        _check_read_back(written, header)
     except MessageError as exc:
         raise MessageError(f"{field}: {exc}") from None
-    return entries
+    return written
+
+
+def _people(entries: list[Address | Group]) -> list[Address]:
+    return [address for entry in entries
+            for address in getattr(entry, "addresses", (entry,))]
+
+
+def _as_written(entries: list[Address | Group]) -> list[Address | Group]:
+    """The members of the groups as a plain list, without the groups' names.
+
+    Python writes the closing ; of a group as an encoded word where a line
+    folds. Other mail programs do not find the end of the group then, and
+    a reply to all loses or invents someone. Groups with no one in them,
+    such as undisclosed-recipients:; are written if nothing else is typed.
+    """
+    return _people(entries) or entries
 
 
 def _shown(text: str) -> str:
@@ -172,8 +199,8 @@ def _group_name(typed: str, rest: str,
     name = _spaced(typed if quoted is None else quoted)
     if not name:
         raise MessageError(f"the colon in {_shown(rest.strip())} needs the "
-                           "name of a group before it, as in Team: "
-                           "ann@example.com;")
+                           "name of a group before it, as in "
+                           f"{GROUP_EXAMPLE}")
     # In quotes too: "a@x.com": b@x.com; would go to b alone.
     if "@" in name:
         raise MessageError(
@@ -183,7 +210,7 @@ def _group_name(typed: str, rest: str,
     if next((char for char, _ in following if char != ","), "") != ";":
         raise MessageError(
             f"the colon after {_shown(typed)} starts a group, and no "
-            "semicolon ends it, as in Team: ann@example.com; if it is not a "
+            f"semicolon ends it, as in {GROUP_EXAMPLE}; if it is not a "
             f"group, remove {_shown(typed + ':')} or put a name with a colon "
             "in it in quotes")
     return name
@@ -276,6 +303,15 @@ def _address(text: str, name: str = "") -> Address:
             and address.addr_spec[0] != '"'):
         raise MessageError(f"{_shown(text)} would lose its quotes on the "
                            "way; try the address without the quotes")
+    # Python's getaddresses finds no address in a header with one of these.
+    if "[" in parts[0]:
+        raise MessageError(f"there is a [ in {_shown(text)}, which mail "
+                           "software misreads; use an address without it")
+    unseen = UNSEEN.search(text)
+    if unseen:
+        raise MessageError(
+            f"there is an invisible character, U+{ord(unseen[0]):04X} in "
+            f"Unicode, in {_shown(text)}; remove it")
     return address
 
 
@@ -300,8 +336,8 @@ def _parts(text: str) -> tuple[str, str] | None:
 
 def _made_of(text: str, ascii_allowed: frozenset) -> bool:
     """Whether text has only these ASCII characters, and beyond ASCII only
-    letters, marks and numbers. That leaves out spaces, signs and nearly
-    every invisible character; a few, such as U+FE0F, count as marks."""
+    letters, marks and numbers. That leaves out spaces, signs and every
+    invisible character but those in UNSEEN."""
     return all(char in ascii_allowed if char.isascii()
                else unicodedata.category(char)[0] in "LMN" for char in text)
 
@@ -335,18 +371,17 @@ def _not_an_address(text: str) -> MessageError:
 
 # --- the last guard ---
 
-def _check_read_back(entries: list, header: str) -> None:
+def _check_read_back(entries: list[Address | Group], header: str) -> None:
     """Refuse a list that Python would write or read as other addresses.
 
     It is here for the faults of Python's own writing and parsing, which
-    differ between versions. One is known: a group whose name is not ASCII
-    can be written wrongly where a long header is folded. An empty one,
-    name, colon and semicolon together, then becomes one more address.
+    differ between versions. One is known: an empty group whose name is not
+    ASCII becomes one encoded word, its colon and semicolon included, where
+    a long header is folded, and that reads as an address.
     """
     if not entries:
         return
-    expected = [address.addr_spec for entry in entries
-                for address in getattr(entry, "addresses", (entry,))]
+    expected = [address.addr_spec for address in _people(entries)]
     # A non-ASCII address is only ever sent with utf8 on, see
     # needs_smtputf8. Any other list is sent either way, because another
     # field can turn utf8 on for the whole message.
@@ -362,13 +397,21 @@ def _check_read_back(entries: list, header: str) -> None:
         raise MessageError(READ_BACK_FAILED)
 
 
-def _as_read(entries: list, header: str, utf8: bool) -> list[list[str]]:
-    """The addresses each of Python's two parsers finds in the header, once
-    it is written the way wire_bytes writes it."""
+def _as_read(entries: list[Address | Group], header: str,
+             utf8: bool) -> list[list[str]]:
+    """The addresses that each reader finds in the header, once it is
+    written the way wire_bytes writes it.
+
+    The modern parser repairs a header while it reads it, so what it gives
+    back is no proof of what others find. getaddresses therefore reads the
+    raw value too, on one line and with nothing decoded.
+    """
     probe = EmailMessage()
     probe[header] = entries
     raw = probe.as_bytes(policy=SMTP.clone(utf8=utf8)).decode("utf-8")
     read = Parser(policy=default).parsestr(raw)[header]
+    unfolded = re.sub(r"[\r\n]", "", Parser().parsestr(raw)[header])
     # getaddresses gives an empty address for a group with no one in it.
     return [[address.addr_spec for address in read.addresses],
-            [address for _, address in getaddresses([str(read)]) if address]]
+            *([address for _, address in getaddresses([value]) if address]
+              for value in (str(read), unfolded))]
