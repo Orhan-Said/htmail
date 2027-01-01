@@ -33,6 +33,8 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 - `tools/publish_feed.py --art` publishes the pictures presets use, and
   previews show them. A picture that is missing, broken or different from the
   one already published under its name is refused.
+- A release stops before it builds if a picture of a preset that ships with
+  the app is not online. `tools/check_pictures.py` does the same by hand.
 
 ### Changed
 
@@ -51,7 +53,13 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 - A name over 200 characters or a description over 1,000 in a feed is cut, so
   a hostile feed cannot fill the page with one.
 - Switching off the automatic check for presets holds when a check is running
-  at that moment or another htmail window is open.
+  at that moment, or while another htmail window or htmail 0.1.0 is open. If
+  it cannot be saved, the switch goes back and the app says why.
+- Installing presets from two windows at once no longer puts an older revision
+  over a newer one. If an install fails halfway, every preset it touched is
+  put back.
+- When another htmail window is saving, the app says so and asks you to try
+  again, instead of failing with an unexplained error.
 - Get more offers a downloaded preset again as soon as you delete it.
 
 ## [0.1.0] - 2026-12-31

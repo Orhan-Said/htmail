@@ -114,6 +114,11 @@ there. It ignores fields it does not know in the manifest. This also means that
 changing a tag needs no new revision: run `build_feed.py` and publish the
 manifest. People get the new tags the next time their app checks for presets.
 
+That holds for presets people downloaded. A preset that ships with the app
+takes its tags from its own file in `htmail/presets/`, which may have a `tags`
+field, and the feed does not change them. People get those with the next
+release of htmail, so change a preset that is in both places in both.
+
 An app never refuses a feed over its tags. It drops what is not a tag, keeps at
 most 16 for each preset, and lists a tag it does not know, from a feed newer
 than itself, under More.
@@ -169,8 +174,10 @@ published there. It refuses a revision that goes down, and an edit that keeps
 a revision already published: clients only download a higher revision, so
 neither would ever reach people who installed the preset. It renders a preview
 of each preset into `previews/` (Playwright's Chromium, with scripts and
-network off, and the feed's own pictures read from disk), writes the manifest
-last, never deletes a file and never runs git.
+network off, and the feed's own pictures read from disk). It writes what leads
+to a file after that file: the pictures first, then the presets and the
+previews, then `previews/previews.json`, and the manifest last. It never
+deletes a file and never runs git.
 
 ### Artwork
 
@@ -191,19 +198,28 @@ folder.
 Nothing is written if a preset uses a picture from `art/` that
 
 - is neither in the folder nor already published,
-- is not a whole PNG file, or
+- is not a whole PNG file: the script unpacks each one and counts its rows,
+  because a file can have all its checksums right and hold no picture,
+- has a name that differs only in capitals from one already published, which
+  a Mac would write over it, or
 - has a URL that is anything but that address and a plain filename in lower
   case: no folders, no `?v=2`.
 
 **A published picture never changes.** Email that people have already received
 points at it, so a new drawing under the old name would change what is in
 their inbox. `publish_feed.py` refuses a folder that holds a different picture
-under a published name. Give the new one a new name, point the preset at it
+under a published name, and never writes over a picture, even if two people
+publish at the same moment. Give the new one a new name, point the preset at it
 and bump the preset's revision. For the same reason, keep pictures that no
 preset uses any more. The script lists them and leaves them alone.
 
 Pictures hosted anywhere else are not checked, and a preview shows them as
 missing.
+
+The presets that ship with the app show these pictures too. They have to be
+online before a release, and the release stops if one is not:
+`tools/check_pictures.py` looks each of them up
+([Each release](releasing.md#each-release)).
 
 ## What the digest does and does not protect
 
@@ -262,4 +278,10 @@ awk '$7 ~ /^\/htmail\/presets\/.*\.json$/ && $7 !~ /index\.json$/ {print $7}' ac
 ## When the app calls you
 
 Never before the user has installed something. After that, once every 24 hours
-at most, and only while "Check for new presets automatically" is on.
+at most, and only while "Check for new presets automatically" is on. The app
+looks at both again at the moment of the check, so a page left open does not
+make one after the switch went off in another window.
+
+The switch is kept in `~/.htmail/feed_settings.json`, apart from the rest in
+`feed.json`. htmail 0.1.0 can write over `feed.json` while it runs beside a
+newer version, and would turn the switch back on.
