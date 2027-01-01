@@ -107,6 +107,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: python tools/release_check.py stamp-dev --run "$GITHUB_RUN_NUMBER"
 
+      # The built-in presets show pictures from the website, and a release
+      # cannot be taken back, so they have to be there first. A rehearsal
+      # checks too, to find out before there is a tag.
+      - name: Check the presets' pictures are online
+        run: python tools/check_pictures.py htmail/presets
+
       # Every tool comes from the hash lock, setuptools included: building
       # without isolation uses the installed setuptools instead of
       # resolving setuptools>=77 again in a fresh environment.
