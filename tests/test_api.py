@@ -3,6 +3,7 @@ from typing import ClassVar
 import pytest
 
 from htmail import app as app_module
+from htmail.mail.message import envelope
 
 
 @pytest.fixture
@@ -399,6 +400,51 @@ class TestSend:
         })
         assert r.status_code == 400
 
+    def test_a_semicolon_list_sends_nothing(self, client, monkeypatch):
+        sent = self._capture(monkeypatch)
+        account = make_account(client, password="pw")
+        r = client.post("/api/send", headers=headers(), json={
+            "document": a_doc(),
+            "account_id": account["id"],
+            "options": {"to": "a@x.com; b@x.com", "subject": "Hi"},
+        })
+        assert r.status_code == 400
+        assert "separate addresses with commas" in r.get_json()["error"]
+        assert sent == []
+
+    @pytest.mark.parametrize("reply_to", [
+        "a@x.com; b@x.com", "Team: a@x.com; b@x.com", ":),?=a@["])
+    def test_an_unclear_reply_to_sends_nothing(
+            self, client, monkeypatch, reply_to):
+        sent = self._capture(monkeypatch)
+        account = make_account(client, password="pw")
+        r = client.post("/api/send", headers=headers(), json={
+            "document": a_doc(),
+            "account_id": account["id"],
+            "options": {"to": "a@x.com", "reply_to": reply_to},
+        })
+        assert r.status_code == 400
+        assert r.get_json()["error"].startswith("reply-to: ")
+        assert sent == []
+
+    def test_nobody_in_a_comment_gets_the_message(self, client, monkeypatch):
+        """The \\) ends no comment, so bob is part of one, and once got
+        the message."""
+        sent = self._capture(monkeypatch)
+        account = make_account(client, password="pw")
+        for comment, reached in (
+                ("(old \\), bob (b \\())", ["ann@x.com", "jane@x.com"]),
+                ("(old \\), bob@x.com (b \\())", None)):
+            r = client.post("/api/send", headers=headers(), json={
+                "document": a_doc(),
+                "account_id": account["id"],
+                "options": {"to": f"ann@x.com {comment}, jane@x.com"},
+            })
+            assert r.status_code == (200 if reached else 400)
+            assert [envelope(msg)[1] for msg in sent] == (
+                [reached] if reached else [])
+            sent.clear()
+
     def test_send_without_a_password_is_502_with_guidance(self, client):
         account = make_account(client)
         r = client.post("/api/send", headers=headers(), json={
@@ -419,6 +465,17 @@ class TestSend:
         body = r.get_json()
         assert body["size"] > 0
         assert "text/html" in body["parts"]
+
+    def test_details_of_a_malformed_list_are_a_400(self, client):
+        account = make_account(client)
+        r = client.post("/api/message/details", headers=headers(), json={
+            "document": a_doc(),
+            "account_id": account["id"],
+            "options": {"to": "a@x.com", "cc": "Doe, John <j@x.com>"},
+        })
+        assert r.status_code == 400
+        assert r.get_json()["error"].startswith(
+            "cc: 'Doe' has no email address")
 
 
 def a_feed_document(subject="From the feed"):
