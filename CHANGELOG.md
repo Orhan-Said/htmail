@@ -4,13 +4,16 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.1.1] - 2027-01-01
+
 ### Added
 
 - 174 illustrated presets in 16 groups: Christmas, New Year, Chinese New
   Year, Valentine's Day, Nowruz, Easter, Mother's Day, Fourth of July,
   Halloween, Thanksgiving, birthdays, weddings, anniversaries, new babies,
-  school and real estate. Nine of them ship with the app, and the rest are in
-  Get more.
+  school and real estate. Nine of them ship with the app. The other 165 are
+  downloads, and appear in Get more once they are published on orhansaid.com.
+  That takes no new version of htmail.
 - A search box over the preset list and in Get more. It looks in names,
   occasions, descriptions and tags, and does not mind capitals or accents:
   "sekerbura" finds "Şəkərbura".
@@ -117,5 +120,6 @@ The first public release.
 - Passwords never pass through the MCP server: accounts are managed only in
   the app, and `list_accounts` never returns a password.
 
-[Unreleased]: https://github.com/Orhan-Said/htmail/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Orhan-Said/htmail/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Orhan-Said/htmail/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Orhan-Said/htmail/releases/tag/v0.1.0
