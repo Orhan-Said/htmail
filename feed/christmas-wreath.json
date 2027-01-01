@@ -1,0 +1,66 @@
+{
+  "name": "Christmas: Wreath",
+  "description": "Client or customer thank you.",
+  "version": 1,
+  "subject": "Thank you for this year",
+  "theme": {
+    "accent": "#a5121f",
+    "text": "#17361f",
+    "muted": "#4c6a54",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-wreath-370.png",
+        "alt": "A Christmas wreath with a crimson bow",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thank you for this year",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You trusted us with work that mattered to you, and we do not take that lightly. Have a warm and quiet Christmas.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Read our year in numbers",
+        "href": "https://example.com/year",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-holly-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

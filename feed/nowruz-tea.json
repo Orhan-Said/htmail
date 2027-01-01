@@ -1,0 +1,70 @@
+{
+  "name": "Nowruz: Tea in pear glasses",
+  "description": "Invitation to visit.",
+  "version": 1,
+  "subject": "The kettle is on for the whole week",
+  "theme": {
+    "accent": "#1f5c4c",
+    "text": "#ffffff",
+    "muted": "#f3cdc4",
+    "bg": "#7c1f22",
+    "canvas": "#7c1f22",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-tea-460.png",
+        "alt": "Black tea in pear-shaped glasses beside a copper samovar",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The kettle is on all week",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Holiday visits need no appointment and no excuse. Come for one glass, stay for five, and take jam home in a jar you will never return.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "heading",
+        "text": "20 to 24 March, any time after noon",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Nigar, Rashad and the samovar",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-nuts-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

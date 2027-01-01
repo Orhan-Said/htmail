@@ -1,0 +1,73 @@
+{
+  "name": "Thanksgiving: Pumpkin pie",
+  "description": "Bakery pre-order.",
+  "version": 1,
+  "subject": "Say you made it yourself",
+  "theme": {
+    "accent": "#a03c0c",
+    "text": "#4a2408",
+    "muted": "#774c22",
+    "bg": "#ffe3b8",
+    "canvas": "#ffe3b8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Say you made it yourself",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-pie-420.png",
+        "alt": "A pumpkin pie with pastry leaves",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Order by Sunday 21 November",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Pumpkin, pecan and apple, in a plain box with no logo on it. We will even dust a little flour on the lid. Collect on Wednesday until seven.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Order a pie",
+        "href": "https://example.com/pies",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-leaves-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

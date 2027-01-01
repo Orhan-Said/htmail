@@ -1,0 +1,131 @@
+/* htmail: the preset rows in the rail, stars, and the dialog for tags.
+   Loaded after style.css, which keeps the colour tokens these use. */
+
+.preset-list {
+  margin: 6px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.preset-group {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding: 12px 8px 4px;
+}
+
+.preset-list > .preset-group:first-child { padding-top: 6px; }
+
+.preset-row {
+  display: flex;
+  align-items: flex-start;
+  flex: none;
+  border-radius: var(--r);
+}
+
+.preset-row:hover, .preset-row:focus-within { background: var(--sunk); }
+.preset-row.is-on { background: var(--blue-soft); }
+
+.preset {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px 6px 2px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.preset.is-on { color: var(--blue); font-weight: 500; }
+
+/* ---------- icons ---------- */
+
+.icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-only {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 31px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.icon-only:hover { color: var(--ink); }
+
+.star:hover, .star[aria-pressed="true"] { color: var(--blue); }
+.star[aria-pressed="true"] .icon { fill: currentColor; }
+
+.preset-del:hover { color: var(--red); }
+
+/* On hover or from the keyboard, so nineteen rows are not nineteen rows of
+   buttons. Their space is kept, and a name never moves. */
+.preset-tags, .preset-del { width: 22px; opacity: 0; }
+
+.preset-row:hover > .icon-only,
+.preset-row:focus-within > .icon-only { opacity: 1; }
+
+@media (hover: none) {
+  .preset-tags, .preset-del { opacity: 1; }
+}
+
+/* ---------- tags of one preset ---------- */
+
+#tags-dialog { max-width: 440px; }
+
+.tags-preset { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+.tags-heading {
+  margin: 14px 0 6px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r);
+  background: var(--sunk);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.tag-remove { width: 20px; height: 20px; margin: 0 -6px 0 2px; }
+.tag-remove .icon { width: 10px; height: 10px; }
+.tag-remove:hover { color: var(--red); }
+
+.tags-form { display: flex; gap: 8px; margin-top: 8px; }
+.tags-form .ghost-btn { flex: none; }

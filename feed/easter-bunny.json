@@ -1,0 +1,73 @@
+{
+  "name": "Easter: Rabbit",
+  "description": "Children's event or family day.",
+  "version": 1,
+  "subject": "Egg hunt this Sunday",
+  "theme": {
+    "accent": "#93470a",
+    "text": "#40320a",
+    "muted": "#6d5a1f",
+    "bg": "#fff0a3",
+    "canvas": "#fff0a3",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-daffodils-bunny-941.png",
+        "alt": "A small rabbit among daffodils",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Somebody hid two hundred eggs",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 28 March, 10 am in the garden",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We have a suspect. Bring a basket, wear shoes that can get muddy, and be quick: the over-tens start five minutes later.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Join the hunt",
+        "href": "https://example.com/hunt",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-bee-clover-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

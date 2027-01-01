@@ -1,0 +1,63 @@
+{
+  "name": "Anniversary: Two swans",
+  "description": "Card to a couple you love.",
+  "version": 1,
+  "subject": "Happy anniversary, you two",
+  "theme": {
+    "accent": "#b3324f",
+    "text": "#ffffff",
+    "muted": "#c0dee7",
+    "bg": "#12556b",
+    "canvas": "#12556b",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-swans-450.png",
+        "alt": "Two white swans facing each other",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Happy anniversary, you two",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You make it look easy, and we know it is not. Here is to the next year of finishing each other's sentences and each other's chips.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "With love from all of us at number nine",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-peonies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

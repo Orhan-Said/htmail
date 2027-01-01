@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Little ghost",
+  "description": "School costume parade.",
+  "version": 1,
+  "subject": "Costume parade on Friday",
+  "theme": {
+    "accent": "#8a1f5e",
+    "text": "#24104f",
+    "muted": "#4c3a7a",
+    "bg": "#c9b8f5",
+    "canvas": "#c9b8f5",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Costume parade on Friday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-ghost-320.png",
+        "alt": "A small plush ghost holding a pumpkin",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 29 October, 9 am, in the yard",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Come to school dressed up. We walk twice round the yard while everyone claps, then it is maths as usual, but with capes. Please leave swords and full masks at home.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Read the costume tips",
+        "href": "https://example.com/costumes",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkin-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

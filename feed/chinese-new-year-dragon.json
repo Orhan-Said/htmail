@@ -1,0 +1,73 @@
+{
+  "name": "Chinese New Year: Dragon dance",
+  "description": "Parade or street festival.",
+  "version": 1,
+  "subject": "The dragon comes down Main Street",
+  "theme": {
+    "accent": "#b8323a",
+    "text": "#ffffff",
+    "muted": "#bcdde0",
+    "bg": "#0c5159",
+    "canvas": "#0c5159",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-dragon-520.png",
+        "alt": "A red and gold dancing dragon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The dragon comes down Main Street",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 7 February, from 2 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Drums first, then the dragon, then the food stalls. Stand on the left side if you want your lettuce eaten.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See the route",
+        "href": "https://example.com/route",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-knots-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you would like to help carry the tail.",
+        "align": "center"
+      }
+    ]
+  }
+}

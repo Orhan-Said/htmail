@@ -1,0 +1,70 @@
+{
+  "name": "Real estate: Keys in hand",
+  "description": "Closing day congratulations.",
+  "version": 1,
+  "subject": "It is yours",
+  "theme": {
+    "accent": "#14452a",
+    "text": "#08301a",
+    "muted": "#22523a",
+    "bg": "#8fd6a8",
+    "canvas": "#8fd6a8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-keys-360.png",
+        "alt": "Two house keys tied with a red ribbon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "It is yours",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Forty-one viewings, two offers and one very long Tuesday, and now you have the keys. Congratulations.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The shut-off valve for the water is under the stairs. Call me when you cannot find it.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "signature",
+        "name": "Nora Lindqvist",
+        "title": "Agent, licence 0123456",
+        "company": "Alder and Pine Realty"
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-keys-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

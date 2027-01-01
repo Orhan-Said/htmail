@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: Rocket",
+  "description": "Children's party invitation.",
+  "version": 1,
+  "subject": "Launch day for Noah",
+  "theme": {
+    "accent": "#c62f3b",
+    "text": "#ffffff",
+    "muted": "#c6ccf2",
+    "bg": "#141c4f",
+    "canvas": "#141c4f",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-rocket-836.png",
+        "alt": "A red and white toy rocket among gold stars",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Seven, six, five, four",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Launch: Saturday 6 November, 3 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Commander Noah turns seven and needs a crew. Training includes trampolines, moon rocks made of popcorn and a cake that has passed all safety checks.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Join the crew",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-pennants-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply with your astronaut's shoe size for the socks.",
+        "align": "center"
+      }
+    ]
+  }
+}

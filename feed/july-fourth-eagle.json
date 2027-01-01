@@ -1,0 +1,58 @@
+{
+  "name": "Fourth of July: Eagle",
+  "description": "Formal greeting or veterans' thanks.",
+  "version": 1,
+  "subject": "With thanks on Independence Day",
+  "theme": {
+    "accent": "#b8132b",
+    "text": "#ffffff",
+    "muted": "#c9d3f0",
+    "bg": "#1a2e6b",
+    "canvas": "#1a2e6b",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-eagle-530.png",
+        "alt": "A bald eagle with its wings spread",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "With thanks on Independence Day",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "To those who served, those who are serving, and the families who wait for them: thank you. Our offices are closed on Monday 5 July in your honour.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Everyone at Example & Co",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-flags-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

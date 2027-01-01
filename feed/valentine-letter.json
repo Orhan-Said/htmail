@@ -1,0 +1,64 @@
+{
+  "name": "Valentine's Day: Love letter",
+  "description": "Personal note.",
+  "version": 1,
+  "subject": "I wrote you something",
+  "theme": {
+    "accent": "#5e0717",
+    "text": "#ffffff",
+    "muted": "#ffe9eb",
+    "bg": "#c91f3c",
+    "canvas": "#c91f3c",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-envelope-335.png",
+        "alt": "Paper hearts flying out of an envelope",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "I wrote you something",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "I was going to say this out loud, but you would have made a joke halfway through and I would have lost my place.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "So here it is in writing: you are my favourite person to do nothing with. Dinner on Sunday. I am cooking, and there is a backup plan.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Yours, as ever",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-hearts-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

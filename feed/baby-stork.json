@@ -1,0 +1,73 @@
+{
+  "name": "New baby: Stork",
+  "description": "Baby shower invitation.",
+  "version": 1,
+  "subject": "A small person is on the way",
+  "theme": {
+    "accent": "#a5334b",
+    "text": "#0f334d",
+    "muted": "#3c5f79",
+    "bg": "#bfe0f5",
+    "canvas": "#bfe0f5",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "A small person is on the way",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-stork-380.png",
+        "alt": "A white stork carrying a cloth bundle",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Baby shower, Sunday 25 April, 2 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Cake, tiny socks and a bet on the date. We know the name, and no amount of lemonade will get it out of us.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Come and celebrate",
+        "href": "https://example.com/shower",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-blocks-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

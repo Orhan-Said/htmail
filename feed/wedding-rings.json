@@ -1,0 +1,77 @@
+{
+  "name": "Wedding: Two rings",
+  "description": "Save the date.",
+  "version": 1,
+  "subject": "Save the date: 18 September 2027",
+  "theme": {
+    "accent": "#a8503a",
+    "text": "#ffffff",
+    "muted": "#c1d8d1",
+    "bg": "#1f3d36",
+    "canvas": "#1f3d36",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-rings-420.png",
+        "alt": "Two gold wedding rings on a silk ribbon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Save the date",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 18 September 2027",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We said yes, then we said it to a venue. The invitation comes in spring. For now, put a circle round the day and keep your good shoes dry.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Yuki and Mateo",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-petals-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "paragraph",
+        "text": "Reply with your postal address for the paper one.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Fourth of July: Marching band",
+  "description": "Parade programme.",
+  "version": 1,
+  "subject": "Parade starts at ten",
+  "theme": {
+    "accent": "#c0122c",
+    "text": "#14234f",
+    "muted": "#465688",
+    "bg": "#e3eafc",
+    "canvas": "#e3eafc",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-bunting-band-906.png",
+        "alt": "A marching drum and a brass trumpet",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Parade starts at ten",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "list",
+        "items": [
+          "10:00 Marching bands leave the school",
+          "10:30 Floats, tractors and the fire engine",
+          "11:15 Speeches, kept short by popular demand",
+          "12:00 Lunch on the green"
+        ]
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See the route",
+        "href": "https://example.com/route",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-pinwheels-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "Want to march? [Sign up](https://example.com/march) by Friday 25 June.",
+        "align": "center"
+      }
+    ]
+  }
+}

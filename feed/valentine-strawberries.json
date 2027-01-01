@@ -1,0 +1,74 @@
+{
+  "name": "Valentine's Day: Dipped strawberries",
+  "description": "Recipe or cooking class.",
+  "version": 1,
+  "subject": "Ten minutes, two ingredients",
+  "theme": {
+    "accent": "#7a1020",
+    "text": "#45100f",
+    "muted": "#753632",
+    "bg": "#f9beb0",
+    "canvas": "#f9beb0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-strawberries-440.png",
+        "alt": "Strawberries dipped in chocolate",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Ten minutes, two ingredients",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "This is the dessert that looks like effort. Dry the fruit properly and the rest takes care of itself.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Melt 200 g of dark chocolate slowly",
+          "Dip 20 dry strawberries, one at a time",
+          "Leave them somewhere cool, not in the fridge"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Get the full recipe",
+        "href": "https://example.com/recipe",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-truffles-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

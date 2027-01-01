@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Ring box",
+  "description": "Jewellery or big question.",
+  "version": 1,
+  "subject": "For the question you have been rehearsing",
+  "theme": {
+    "accent": "#b02a50",
+    "text": "#ffffff",
+    "muted": "#bddad6",
+    "bg": "#0e3f3b",
+    "canvas": "#0e3f3b",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-ring-806.png",
+        "alt": "A diamond ring in a red velvet box",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "For the question you have been rehearsing",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Book a quiet half hour with one of us. We will help you guess the size, keep the secret, and resize it for free if the guess was wrong.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Book a visit",
+        "href": "https://example.com/visit",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-ribbon-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Anniversary: Paper, one year",
+  "description": "First wedding anniversary.",
+  "version": 1,
+  "subject": "One year in, still laughing at the same things",
+  "theme": {
+    "accent": "#a3324a",
+    "text": "#4a2114",
+    "muted": "#7b4a3a",
+    "bg": "#fbe3d6",
+    "canvas": "#fbe3d6",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-paper-400.png",
+        "alt": "A bouquet of folded paper flowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "One year, and it is paper",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Tradition says paper, so I folded these myself. The first eleven looked like napkins. Thank you for a year of shared umbrellas and the good side of the bed.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "heading",
+        "text": "Dinner tonight, seven, the place with the lamps",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Yours, Tom",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-hearts-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

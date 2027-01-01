@@ -1,0 +1,73 @@
+{
+  "name": "Wedding: Satin shoes",
+  "description": "Bridal shower or hen party.",
+  "version": 1,
+  "subject": "One last Saturday before the big one",
+  "theme": {
+    "accent": "#7d1646",
+    "text": "#480f2f",
+    "muted": "#6b2f4f",
+    "bg": "#f4b6cf",
+    "canvas": "#f4b6cf",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "One Saturday before the big one",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-shoes-420.png",
+        "alt": "A pair of ivory satin heels with a bow",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 22 May, from 11 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Brunch, a dance class none of us are ready for, and a secret third thing. Chloe thinks we are going to a pottery museum. Please keep it that way.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "I can keep a secret",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-macarons-200.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Fireworks night",
+  "description": "Event invitation.",
+  "version": 1,
+  "subject": "Fireworks on the Fourth",
+  "theme": {
+    "accent": "#c4122f",
+    "text": "#ffffff",
+    "muted": "#c3d0ee",
+    "bg": "#0d2358",
+    "canvas": "#0d2358",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-fireworks-480.png",
+        "alt": "Red, white and blue fireworks",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Fireworks on the Fourth",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Gates at 7 pm, first rocket at 9:30",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Bring a blanket and something to share. The band plays until dark, and the lawn on the east side has the best view.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Get your free ticket",
+        "href": "https://example.com/tickets",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-sparklers-320.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

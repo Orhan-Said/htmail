@@ -39,7 +39,7 @@ it without installing anything into your path.
 
 ## What it does
 
-**Ten built-in presets**, chosen to cover distinct shapes rather than distinct
+**Nineteen built-in presets.** Ten cover distinct shapes rather than distinct
 topics -- the point is to teach the element vocabulary, not to hand you copy.
 
 | Preset | The shape it teaches |
@@ -54,6 +54,10 @@ topics -- the point is to teach the element vocabulary, not to hand you copy.
 | Intro / networking | two paragraphs, signature, social links |
 | Portfolio / work sample | images carrying the argument, one CTA |
 | Plain transactional | almost no styling, maximum deliverability |
+
+The other nine are illustrated, one each for Christmas, New Year, Chinese New
+Year, Nowruz, Halloween, a birthday, a wedding, a graduation and an open house.
+They are samples from a set of 174; the others are downloads.
 
 **Twelve elements**, available in every preset: heading, paragraph, button,
 image, divider, list, quote, signature, social links, spacer, link row, and
@@ -91,15 +95,23 @@ your last edit and finished loading, so nothing goes out that you have not seen
 on screen. If the preview cannot be updated, or takes longer than 15 seconds,
 Send stops and says why instead of sending.
 
-**More presets on demand.** The ten above ship with the app and work offline.
-Extra packs and updated versions can be pulled from a feed, so the catalogue
-grows without a new release. Every downloaded file is checked against a
-mandatory SHA-256 in the manifest and validated as a document -- including the
-links inside its text -- before it touches disk. The presets on offer are
-listed at [orhansaid.com/htmail](https://orhansaid.com/htmail), and their
-source is [`feed/`](https://github.com/Orhan-Said/htmail/tree/main/feed). See
-[the feed format](https://github.com/Orhan-Said/htmail/blob/main/docs/feed.md) if you want to
-host your own.
+**More presets on demand.** Those nineteen ship with the app. **Get more** has
+the rest, grouped by occasion: holidays from New Year to Christmas, birthdays,
+weddings, anniversaries, new babies, school events and real estate. Nothing is
+downloaded until you ask for it, and the feed can grow without a new release.
+Every downloaded file is checked against a mandatory SHA-256 in the manifest
+and validated as a document -- including the links inside its text -- before
+it touches disk. The presets on offer are listed at
+[orhansaid.com/htmail](https://orhansaid.com/htmail), and their source is
+[`feed/`](https://github.com/Orhan-Said/htmail/tree/main/feed). See
+[the feed format](https://github.com/Orhan-Said/htmail/blob/main/docs/feed.md)
+if you want to host your own.
+
+**Search, filters and favorites**, in the preset list and in Get more. Type
+part of a name, or filter by occasion, kind of email, audience, picture, style
+and color. Star the presets you use most to keep them at the top, and add tags
+of your own to any preset you have. Favorites and tags are kept in
+`~/.htmail/preset_marks.json`, never in the preset files.
 
 **Light and dark**, following your system setting, with an override in the
 corner if you want to pin it. The interface goes dark; the email preview does
@@ -218,10 +230,11 @@ or the app stops finding them once you ask the server to send. The commands
 above include `keyring`, as Accounts and passwords recommends for the app. If
 your app runs without it, leave it out here too and use `htmail[mcp]`.
 
-It offers eight tools: `list_presets`, `get_preset`, `list_elements` (every
-element and its fields), `list_accounts`, `preview_email` (the plain text,
-plus an HTML file to open in your browser), `message_details` (the message as
-it would go over the wire), `save_preset`, and `send_email`.
+It offers eight tools: `list_presets` (all of them, or a search by words, tags
+and favorites), `get_preset`, `list_elements` (every element and its fields),
+`list_accounts`, `preview_email` (the plain text, plus an HTML file to open in
+your browser), `message_details` (the message as it would go over the wire),
+`save_preset`, and `send_email`.
 
 **A Claude skill for these tools.** The repository's
 [`skills/htmail`](https://github.com/Orhan-Said/htmail/tree/main/skills/htmail)
@@ -305,12 +318,17 @@ browser loads them from those hosts to show you the preview, the same way a
 mail client does when it loads images. That request carries no referrer, and an
 email with no remote images makes none.
 
+The illustrated presets keep their pictures on orhansaid.com. An email you
+make from one loads them from there, in your preview and again when somebody
+opens it, so that site's request log sees those loads. To avoid that, host the
+pictures yourself and change the address in each image block.
+
 Whoever hosts a feed can see their own web server's access log, the same as any
 website. The default feed is on orhansaid.com, which runs on Vercel, so its
 request log is visible to htmail's maintainer and to Vercel. If that is not
-acceptable to you, leave the feed alone: everything
-else in htmail works with no network at all except the connection to your mail
-server.
+acceptable to you, leave the feed and the illustrated presets alone:
+everything else in htmail works with no network at all except the connection
+to your mail server.
 
 ## Security
 

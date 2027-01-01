@@ -1,0 +1,73 @@
+{
+  "name": "Chinese New Year: Reunion dinner",
+  "description": "Dinner invitation.",
+  "version": 1,
+  "subject": "Reunion dinner, 5 February",
+  "theme": {
+    "accent": "#b8323a",
+    "text": "#ffffff",
+    "muted": "#bfdcd5",
+    "bg": "#17463f",
+    "canvas": "#17463f",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-dumplings-440.png",
+        "alt": "A bamboo steamer full of dumplings",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Reunion dinner",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 5 February, 7 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Folding starts at five for anyone who wants to help. One dumpling has a coin in it. Chew carefully.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Count me in",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-dumpling-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Tell us about allergies when you reply and we will make a separate batch.",
+        "align": "center"
+      }
+    ]
+  }
+}

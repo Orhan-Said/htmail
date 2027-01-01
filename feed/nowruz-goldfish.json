@@ -1,0 +1,78 @@
+{
+  "name": "Nowruz: Goldfish",
+  "description": "Newsletter or company update.",
+  "version": 1,
+  "subject": "A small, bright start",
+  "theme": {
+    "accent": "#b23a0e",
+    "text": "#0f3b52",
+    "muted": "#3b6479",
+    "bg": "#cdeaf4",
+    "canvas": "#cdeaf4",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-goldfish-380.png",
+        "alt": "Two goldfish in a round glass bowl",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "A small, bright start",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Three things we are changing with the season.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "[Longer opening hours](https://example.com/hours)",
+          "[A new spring menu](https://example.com/menu)",
+          "[Saturday classes for beginners](https://example.com/classes)"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Happy Nowruz from all of us.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-tulips-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

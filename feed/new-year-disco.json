@@ -1,0 +1,73 @@
+{
+  "name": "New Year: Disco",
+  "description": "Party invitation.",
+  "version": 1,
+  "subject": "You are invited: New Year's Eve at ours",
+  "theme": {
+    "accent": "#6425cf",
+    "text": "#26124f",
+    "muted": "#57448a",
+    "bg": "#ddd3fb",
+    "canvas": "#ddd3fb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-streamers-disco-856.png",
+        "alt": "Three mirrored disco balls",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "New Year's Eve at ours",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "31 December, from 9 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Music until the neighbours join in, soup at one, and a countdown somebody will start too early. Dress code: one shiny thing.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "I will be there",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-coupes-230.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Bringing someone? [Tell us how many](https://example.com/guests) so there is enough soup.",
+        "align": "center"
+      }
+    ]
+  }
+}

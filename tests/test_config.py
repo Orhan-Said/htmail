@@ -36,8 +36,8 @@ class TestTheBundledAssetsTravelWithTheCode:
         assert config.presets_dir().parent == config.PACKAGE_ROOT
         assert config.presets_dir().is_dir()
 
-    def test_all_ten_built_in_presets_are_present(self):
-        assert len(list(config.presets_dir().glob("*.json"))) == 10
+    def test_all_nineteen_built_in_presets_are_present(self):
+        assert len(list(config.presets_dir().glob("*.json"))) == 19
 
     def test_the_interface_lives_inside_the_package_too(self):
         static = config.PACKAGE_ROOT / "static"

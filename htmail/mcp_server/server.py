@@ -21,6 +21,8 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 from htmail import config, store
+from htmail import search as preset_search
+from htmail import tags as preset_tags
 from htmail.mail import accounts, draft_ids, sender
 from htmail.mail.message import message_details as _message_details
 from htmail.mcp_server import drafts, replay
@@ -54,6 +56,21 @@ must be https: URLs; attachments are not supported through this server."""
 
 READ = ToolAnnotations(read_only_hint=True, destructive_hint=False,
                        open_world_hint=False)
+
+PRESETS_HELP = """\
+The presets installed: built in, downloaded, and the user's own. Load one \
+with get_preset. With no arguments this returns all of them.
+
+search: words that must all be in the name, description or tags. Capitals \
+and accents make no difference.
+tags: any of these tags of one kind, and at least one of each kind. For \
+example ["invitation", "red", "orange"] finds invitations that are red or \
+orange. The user's own tags work too.
+favorites_only: only the presets the user has starred.
+
+""" + "\n".join(f"{facet['label']}: "
+                + ", ".join(tag["tag"] for tag in facet["tags"])
+                for facet in preset_tags.vocabulary())
 
 DOCUMENT_HELP = ("An htmail document: {version: 1, subject, theme, header, "
                  "body, footer}. See list_elements for every field.")
@@ -171,11 +188,13 @@ def create_server() -> MCPServer:
                        instructions=INSTRUCTIONS)
     replay.install(server)
 
-    @server.tool(annotations=READ)
-    def list_presets() -> dict:
-        """The presets available: built in, downloaded, and the user's own.
-        Load one with get_preset."""
-        return {"presets": store.list_presets()}
+    @server.tool(annotations=READ, description=PRESETS_HELP)
+    @_domain_errors
+    def list_presets(search: str = "", tags: list[str] | None = None,
+                     favorites_only: bool = False) -> dict:
+        return {"presets": preset_search.select(
+            store.list_presets(), search=search, tags=tags or [],
+            favorites_only=favorites_only)}
 
     @server.tool(annotations=READ)
     @_domain_errors

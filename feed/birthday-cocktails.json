@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: Three cocktails",
+  "description": "Drinks for grown-ups.",
+  "version": 1,
+  "subject": "Birthday drinks, first round is mine",
+  "theme": {
+    "accent": "#c23a22",
+    "text": "#ffffff",
+    "muted": "#c0d8ea",
+    "bg": "#0b3a5e",
+    "canvas": "#0b3a5e",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-cocktails-430.png",
+        "alt": "Three colourful cocktails with fruit",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "First round is mine",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 14 August, 7 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The terrace is ours until midnight. The barman has invented a drink with my name on it, and I am a little worried about what is in it.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Save me a seat",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you are bringing somebody new. We will be nice.",
+        "align": "center"
+      }
+    ]
+  }
+}

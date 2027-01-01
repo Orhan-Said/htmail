@@ -1,0 +1,64 @@
+{
+  "name": "Thanksgiving: Horn of plenty",
+  "description": "Thank you to customers.",
+  "version": 1,
+  "subject": "Thank you, and we mean it",
+  "theme": {
+    "accent": "#8a6410",
+    "text": "#ffffff",
+    "muted": "#eccfba",
+    "bg": "#5a2a12",
+    "canvas": "#5a2a12",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-cornucopia-460.png",
+        "alt": "A wicker horn spilling squash, grapes and corn",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thank you, and we mean it",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You could have gone anywhere and you came here, again. This is not an offer and there is no code. It is just a thank you, from nineteen people who know your names.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkin-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

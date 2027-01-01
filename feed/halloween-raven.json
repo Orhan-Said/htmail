@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Raven",
+  "description": "Film night or reading for adults.",
+  "version": 1,
+  "subject": "Three old horror films and one blanket",
+  "theme": {
+    "accent": "#8f1f24",
+    "text": "#26211c",
+    "muted": "#57504a",
+    "bg": "#dcd7cf",
+    "canvas": "#dcd7cf",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-raven-380.png",
+        "alt": "A raven standing on a stack of old books",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Three films, one blanket each",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Thursday 28 October, 7 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Black and white, properly creaky, and shown on real film. The interval is long enough for a drink and a check of the back seat.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Reserve a seat",
+        "href": "https://example.com/film",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-bats-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

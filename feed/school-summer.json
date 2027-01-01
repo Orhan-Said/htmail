@@ -1,0 +1,73 @@
+{
+  "name": "School: Last day",
+  "description": "End of the school year.",
+  "version": 1,
+  "subject": "Out at noon, back in September",
+  "theme": {
+    "accent": "#8f2a12",
+    "text": "#07323d",
+    "muted": "#17495a",
+    "bg": "#7fd3e6",
+    "canvas": "#7fd3e6",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Out at noon, back in September",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-globe-360.png",
+        "alt": "A globe wearing sunglasses",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Last day: Friday 25 June",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Please collect the lost jumpers. There are thirty-one, and none of them belongs to anybody. Read one book, learn to float and do not think about us at all.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Get the reading list",
+        "href": "https://example.com/reading",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-planes-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

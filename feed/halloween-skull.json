@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Skull and roses",
+  "description": "House party for adults.",
+  "version": 1,
+  "subject": "Our house, after dark",
+  "theme": {
+    "accent": "#b32b45",
+    "text": "#ffffff",
+    "muted": "#b9dbd6",
+    "bg": "#0f4a45",
+    "canvas": "#0f4a45",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-skull-400.png",
+        "alt": "A skull crowned with red roses",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Our house, after dark",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 30 October, 8 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The children are at their grandparents. There will be punch in the good bowl, a playlist with too much organ and one room we are not going to explain.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "I dare",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply with your costume so we do not get five vampires again.",
+        "align": "center"
+      }
+    ]
+  }
+}

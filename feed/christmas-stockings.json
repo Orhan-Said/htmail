@@ -1,0 +1,72 @@
+{
+  "name": "Christmas: Stockings",
+  "description": "Charity or toy drive.",
+  "version": 1,
+  "subject": "Help us fill 200 stockings",
+  "theme": {
+    "accent": "#9c1c24",
+    "text": "#1d3a22",
+    "muted": "#46624a",
+    "bg": "#cfe0c8",
+    "canvas": "#cfe0c8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-stockings-440.png",
+        "alt": "Three knitted stockings filled with gifts",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Help us fill 200 stockings",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Every stocking goes to a child spending Christmas in hospital. One small toy, one book or a pair of warm socks is plenty.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Drop-off is open until Saturday 18 December, 9 to 6.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Fill a stocking",
+        "href": "https://example.com/give",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-toys-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Cannot get to us? [Give online](https://example.com/online) and we will do the shopping.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Anniversary: Tin, ten years",
+  "description": "Tenth anniversary, any couple.",
+  "version": 1,
+  "subject": "Ten years and hardly any rust",
+  "theme": {
+    "accent": "#a8341a",
+    "text": "#0f3640",
+    "muted": "#38626d",
+    "bg": "#b9e0e8",
+    "canvas": "#b9e0e8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Ten years, hardly any rust",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-tin-400.png",
+        "alt": "Two vintage tin toy robots holding hands",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 11 September, 6 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "A decade of assembling furniture together and staying married. There will be a band, a very long grill and a slideshow we promise to keep under four minutes.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Save us a dance",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-confetti-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

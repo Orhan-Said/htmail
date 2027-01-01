@@ -1,0 +1,73 @@
+{
+  "name": "Thanksgiving: Food box",
+  "description": "Food drive or charity.",
+  "version": 1,
+  "subject": "One more bag at the checkout",
+  "theme": {
+    "accent": "#b0480e",
+    "text": "#ffffff",
+    "muted": "#c2dcd2",
+    "bg": "#1f4d3f",
+    "canvas": "#1f4d3f",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-foodbox-400.png",
+        "alt": "A wooden crate of groceries and vegetables",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "One more bag at the checkout",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Collection until Saturday 20 November",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Last year you filled 340 boxes. This year 410 families have asked. Tins, rice, coffee and nappies are what we run out of first.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See what is needed",
+        "href": "https://example.com/drive",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-leaves-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you have a van and a free Saturday.",
+        "align": "center"
+      }
+    ]
+  }
+}

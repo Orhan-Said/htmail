@@ -1,0 +1,73 @@
+{
+  "name": "Real estate: New price",
+  "description": "Price change on a listing.",
+  "version": 1,
+  "subject": "New price for 8 Orchard Road",
+  "theme": {
+    "accent": "#6d1b45",
+    "text": "#3b1003",
+    "muted": "#5f2410",
+    "bg": "#ff9d7a",
+    "canvas": "#ff9d7a",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-tag-340.png",
+        "alt": "A house-shaped paper tag on a loop of string",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "8 Orchard Road has a new price",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Now $398,000, was $419,000",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Nothing about the house has changed. It still has two bedrooms, a workshop with power and a pear tree that does too well. You can see it any evening this week.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a visit",
+        "href": "https://example.com/8-orchard-road",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-keys-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

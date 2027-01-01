@@ -7,8 +7,10 @@ import pathlib
 import re
 import tempfile
 
-from htmail import config
+from htmail import config, marks, tags
+from htmail.mail.data_lock import data_locked
 from htmail.render.document import DocumentError, validate_document
+from htmail.shown import shown
 
 SLUG = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 MAX_SLUG = 64
@@ -27,8 +29,8 @@ def parse_id(preset_id: str) -> tuple[str, str]:
     source, _, slug = preset_id.partition(":")
     if source not in SOURCES:
         raise PresetError(f"unknown preset source {source!r}")
-    if not SLUG.match(slug):
-        raise PresetError(f"{slug!r} is not a valid preset slug")
+    if not SLUG.match(slug) or len(slug) > MAX_SLUG:
+        raise PresetError(f"{shown(slug)} is not a valid preset slug")
     return source, slug
 
 
@@ -92,7 +94,7 @@ def _atomic_write_bytes(path, data: bytes, label: str, *,
         # already opens 0600 -- this keeps that true if it ever stops.
         os.chmod(temporary, 0o600)
         if exclusive:
-            _place_exclusively(temporary, path)
+            place_exclusively(temporary, path)
         else:
             os.replace(temporary, path)
     except FileExistsError:
@@ -112,7 +114,7 @@ _NO_HARD_LINKS = frozenset({errno.EPERM, errno.ENOTSUP, errno.EOPNOTSUPP,
                             errno.ENOSYS})
 
 
-def _place_exclusively(temporary, path) -> None:
+def place_exclusively(temporary, path) -> None:
     """Move `temporary` to `path` only if nothing is there yet.
 
     link() refuses an existing target, so the check and the write are one
@@ -156,6 +158,8 @@ def _read(path):
 
 
 def list_presets() -> list[dict]:
+    """Every installed preset, with its tags and whether it is a favorite."""
+    recorded = marks.read()
     entries = []
     for source in SOURCES:
         directory = _dir_for(source)
@@ -175,8 +179,11 @@ def list_presets() -> list[dict]:
                 "description": raw.get("description", ""),
                 "revision": raw.get("revision", 1),
                 "source": source,
+                **marks.of(recorded, source, path.stem),
+                **({"tags": tags.clean(raw.get("tags"))}
+                   if source == "builtin" else {}),
             })
-    return _shadow(entries)
+    return _tagged(_shadow(entries), entries)
 
 
 def _shadow(entries: list[dict]) -> list[dict]:
@@ -187,6 +194,20 @@ def _shadow(entries: list[dict]) -> list[dict]:
     remote = {e["slug"] for e in entries if e["source"] == "remote"}
     return [e for e in entries
             if not (e["source"] == "builtin" and e["slug"] in remote)]
+
+
+def _tagged(entries: list[dict], unshadowed: list[dict]) -> list[dict]:
+    """A download with no tags recorded, as htmail 0.1.0 leaves it, has the
+    tags of the built-in preset it stands in for."""
+    shipped = {e["slug"]: e["tags"] for e in unshadowed
+               if e["source"] == "builtin"}
+    return [{**e, "tags": shipped.get(e["slug"], [])
+             if e["tags"] is None and e["source"] == "remote"
+             else e["tags"] or []} for e in entries]
+
+
+def is_installed(preset_id: str) -> bool:
+    return _path_for(*parse_id(preset_id)).exists()
 
 
 def installed_revisions() -> dict:
@@ -222,8 +243,11 @@ def install_remote(entry: dict, document: dict) -> dict:
 def load_preset(preset_id: str) -> dict:
     source, slug = parse_id(preset_id)
     raw = _read(_path_for(source, slug))
-    document = {k: v for k, v in raw.items()
-                if k not in ("name", "description", "revision")}
+    # Only a built-in file may have tags. One among the downloads or the
+    # person's own would be refused by htmail 0.1.0, so it is here too.
+    beside = {"name", "description", "revision",
+              *(["tags"] if source == "builtin" else [])}
+    document = {k: v for k, v in raw.items() if k not in beside}
     try:
         doc = validate_document(document)
     except DocumentError as exc:
@@ -244,9 +268,17 @@ def save_preset(name: str, doc: dict, *, replace: bool = True) -> dict:
     payload = {"name": name.strip(), "description": "", **validated}
     payload.pop("preset", None)
     data = (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode()
+    path = _path_for("user", slug)
     try:
-        _atomic_write_bytes(_path_for("user", slug), data, slug,
-                            exclusive=not replace)
+        # One step, or a window that saves and marks a preset of this name
+        # in between would have its marks taken for an old one's.
+        with data_locked():
+            if not path.exists():
+                # Left by a deleted preset of this name: htmail 0.1.0 clears
+                # none, and a delete goes on without. This one must not get
+                # them, so failing to clear them fails the save.
+                marks.forget("user", slug)
+            _atomic_write_bytes(path, data, slug, exclusive=not replace)
     except FileExistsError:
         raise PresetError(
             f"user:{slug} already exists; pass replace=true to overwrite it, "
@@ -263,9 +295,19 @@ def delete_preset(preset_id: str) -> None:
     # Deletes from whichever source the id names -- a downloaded preset can be
     # removed, which reveals the bundled one it was shadowing.
     path = _path_for(source, slug)
-    if not path.exists():
-        raise PresetError(f"preset not found: {preset_id}")
-    path.unlink()
+    with data_locked():
+        if not path.exists():
+            raise PresetError(f"preset not found: {preset_id}")
+        path.unlink()
+        if source != "user":
+            return
+        try:
+            marks.forget("user", slug)
+        except marks.MarksError:
+            # The preset is gone all the same. Nothing shows the marks of one
+            # that is not there, and saving a new one of this name has to
+            # clear them first.
+            pass
 
 
 def snapshot_remote(slug: str) -> bytes | None:

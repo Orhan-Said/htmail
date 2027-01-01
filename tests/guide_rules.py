@@ -58,6 +58,10 @@ BLOCKS = [
     ("bash", _lines(
         "python3.12 tools/setup_check.py --repo Orhan-Said/htmail",
     )),
+    # Each release, step 4: the picture check, which only reads.
+    ("bash", _lines(
+        "python3.12 tools/check_pictures.py htmail/presets",
+    )),
     # Start a rehearsal of the noted commit.
     ("bash", _lines(
         "gh workflow run -R github.com/Orhan-Said/htmail release.yml --ref main -f sha=<sha>",

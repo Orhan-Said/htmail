@@ -5,6 +5,8 @@ No test opens a socket: a fake opener stands in for urllib.
 import hashlib
 import io
 import json
+import os
+import threading
 
 import pytest
 
@@ -216,6 +218,16 @@ class TestManifestValidation:
         m["presets"][0]["sha256"] = "A" * 64
         assert feed.validate_manifest(m)["presets"][0]["sha256"] == "a" * 64
 
+    def test_a_very_long_name_or_description_is_cut(self):
+        """The whole manifest may be 256 KB, and one entry could be most of
+        it. The page searches and draws this text at every start."""
+        m = manifest()
+        m["presets"][0] |= {"name": "Easter: " + "n" * 90_000,
+                            "description": "d" * 90_000}
+        entry = feed.validate_manifest(m)["presets"][0]
+        assert entry["name"] == "Easter: " + "n" * 192
+        assert entry["description"] == "d" * 1000
+
     def test_file_defaults_to_the_id(self):
         m = manifest()
         del m["presets"][0]["file"]
@@ -331,6 +343,44 @@ class TestCache:
         cache = feed.read_cache()
         assert cache["last_checked"] == 123
         assert cache["ever_installed"] is True
+
+    def test_a_write_that_fails_leaves_the_old_one_whole(self, monkeypatch):
+        """Read half-written it is taken for a missing one, and that has the
+        automatic check on."""
+        feed.write_cache(auto_check=False, last_checked=5)
+
+        def full(*_):
+            raise OSError(28, "No space left on device")
+        monkeypatch.setattr(os, "replace", full)
+        with pytest.raises(OSError, match="No space left"):
+            feed.write_cache(last_checked=6)
+        cache = feed.read_cache()
+        assert (cache["auto_check"], cache["last_checked"]) == (False, 5)
+
+    def test_a_check_in_progress_does_not_undo_the_switch(self, monkeypatch):
+        read, reading, go_on = (feed.read_cache, threading.Event(),
+                                threading.Event())
+
+        def slow():
+            cache = read()
+            if threading.current_thread().name == "check":
+                reading.set()
+                go_on.wait(5)
+            return cache
+        monkeypatch.setattr(feed, "read_cache", slow)
+        check = threading.Thread(
+            name="check", target=lambda: feed.write_cache(last_checked=5))
+        switch = threading.Thread(
+            target=lambda: feed.write_cache(auto_check=False))
+        check.start()
+        assert reading.wait(5)
+        switch.start()
+        switch.join(0.3)
+        go_on.set()
+        check.join(5)
+        switch.join(5)
+        cache = read()
+        assert (cache["auto_check"], cache["last_checked"]) == (False, 5)
 
     def test_corrupt_cache_falls_back_to_defaults(self):
         from htmail import config

@@ -1,0 +1,66 @@
+{
+  "name": "New Year: Snow globe",
+  "description": "Year in review.",
+  "version": 1,
+  "subject": "Our year, shaken gently",
+  "theme": {
+    "accent": "#bf2459",
+    "text": "#ffffff",
+    "muted": "#cad6f2",
+    "bg": "#254489",
+    "canvas": "#254489",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Our year, shaken gently",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-snowglobe-350.png",
+        "alt": "A snow globe with a tiny lit street inside",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Twelve months, 41 releases and one flood in the basement. We wrote down what went well, what did not, and what we are changing.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Read the review",
+        "href": "https://example.com/review",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

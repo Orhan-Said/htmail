@@ -1,0 +1,70 @@
+{
+  "name": "Wedding: Bridal bouquet",
+  "description": "Thank you card after the wedding.",
+  "version": 1,
+  "subject": "Thank you for being there",
+  "theme": {
+    "accent": "#8a3a56",
+    "text": "#2c3a2a",
+    "muted": "#5d6b5a",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-bouquet-380.png",
+        "alt": "A bridal bouquet of white roses and eucalyptus",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thank you for being there",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You crossed two time zones, danced in the rain and gave us the only pan we now use. We keep going back to the photos, and you are laughing in every one.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "With all our love, Grace and Theo",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-rose-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "[See the photos](https://example.com/photos)",
+        "align": "center"
+      }
+    ]
+  }
+}

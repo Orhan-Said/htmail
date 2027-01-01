@@ -1,0 +1,77 @@
+{
+  "name": "Real estate: For rent",
+  "description": "Rental listing.",
+  "version": 1,
+  "subject": "For rent from 1 June: two rooms and a balcony",
+  "theme": {
+    "accent": "#c2410c",
+    "text": "#ffffff",
+    "muted": "#ccd0f2",
+    "bg": "#2b2d6e",
+    "canvas": "#2b2d6e",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-apartments-290.png",
+        "alt": "A brick apartment building with plants on its balconies",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Two rooms and a balcony",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "$1,650 a month, from 1 June",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Third floor with an elevator",
+          "Heating and water included",
+          "Laundry in the building",
+          "Cats and small dogs are welcome"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Ask to see it",
+        "href": "https://example.com/rental",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-hedge-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

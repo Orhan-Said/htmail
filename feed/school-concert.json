@@ -1,0 +1,73 @@
+{
+  "name": "School: Spring concert",
+  "description": "Concert or music class.",
+  "version": 1,
+  "subject": "They have been practising. You have heard.",
+  "theme": {
+    "accent": "#a94a16",
+    "text": "#ffffff",
+    "muted": "#cfc7ec",
+    "bg": "#2d2350",
+    "canvas": "#2d2350",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-music-440.png",
+        "alt": "A violin and a trumpet",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "They have been practising",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Thursday 27 May, 6 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "You have heard it through the bedroom wall since January. Now hear it with the other forty instruments. It makes much more sense.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Reserve seats",
+        "href": "https://example.com/concert",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-gold-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you can help move chairs at five.",
+        "align": "center"
+      }
+    ]
+  }
+}

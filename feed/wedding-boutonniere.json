@@ -1,0 +1,76 @@
+{
+  "name": "Wedding: Buttonhole",
+  "description": "Asking a best man or bridesmaid.",
+  "version": 1,
+  "subject": "I have a question for you",
+  "theme": {
+    "accent": "#97304f",
+    "text": "#142c50",
+    "muted": "#435a7d",
+    "bg": "#c5d5ec",
+    "canvas": "#c5d5ec",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-boutonniere-300.png",
+        "alt": "A white rose buttonhole with greenery",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Will you stand next to me?",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear Omar,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "You have seen me through two flats, one terrible beard and the week I tried to learn the drums. I would like you beside me on the day.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "The job is one ring, one speech and stopping me from running late. You may say no. You may not wear the green suit.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Elliot",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-petals-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

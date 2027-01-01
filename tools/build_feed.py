@@ -13,15 +13,27 @@ manifest, and writes index.json with a sha-256 for each entry.
 Bumping a revision is the one thing it will not do for you, because only you
 know whether an edit is worth re-downloading. Pass --bump to raise the
 revision of every preset whose digest changed since the last manifest.
+
+If the directory has a tags.toml, each preset's tags come from it, one line
+a preset: christmas-garland = ["greeting", "elegant", "green"]. They go in
+the manifest and not in the preset files, so changing them needs no new
+revision.
 """
 import argparse
 import hashlib
 import json
 import re
 import sys
+import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
 
+# This checkout's words for tags, whichever htmail is installed.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from htmail import tags as vocabulary
+
+TAGS_FILE = "tags.toml"
 SLUG = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 SCHEMA = 1
 # Must match feed.MAX_SLUG. A longer id produces a manifest that every client
@@ -52,11 +64,56 @@ def load_existing(path: Path) -> dict:
             if isinstance(e, dict) and "id" in e}
 
 
+def _wrong_with(slug: str, given) -> list[str]:
+    """What is wrong with one line of tags.toml."""
+    if not isinstance(given, list):
+        return [f"'{slug}' must be a list of tags"]
+    if not given:
+        return [f"'{slug}' has no tags"]
+    found = []
+    for tag in given:
+        if not isinstance(tag, str) or not vocabulary.TAG.match(tag):
+            found.append(f"'{slug}': {tag!r} is not a tag")
+        elif tag not in vocabulary.KNOWN:
+            found.append(f"'{slug}': '{tag}' is not one of the tags in "
+                         "htmail/tags.py")
+    found += [f"'{slug}' has '{tag}' twice" for tag in vocabulary.clean(given)
+              if given.count(tag) > 1]
+    if len(given) > vocabulary.MAX_TAGS:
+        found.append(f"'{slug}' has {len(given)} tags, over the "
+                     f"{vocabulary.MAX_TAGS} a client shows")
+    return found
+
+
+def load_tags(directory: Path) -> tuple[dict | None, list[str]]:
+    """({id: tags}, what is wrong with them), or (None, []) when the
+    directory has no tags.toml."""
+    path = directory / TAGS_FILE
+    if not path.exists():
+        return None, []
+    try:
+        lines = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as exc:
+        return None, [f"{TAGS_FILE} cannot be read: {exc}"]
+    except tomllib.TOMLDecodeError as exc:
+        return None, [f"{TAGS_FILE} is not valid TOML: {exc}"]
+    presets = {p.stem for p in directory.glob("*.json")
+               if p.name != "index.json"}
+    wrong = [*(f"'{slug}' has no preset file" for slug in lines
+               if slug not in presets),
+             *(f"'{slug}' has no line" for slug in sorted(presets)
+               if slug not in lines),
+             *(problem for slug, given in lines.items()
+               for problem in _wrong_with(slug, given))]
+    return lines, [f"{TAGS_FILE}: {problem}" for problem in wrong]
+
+
 def build(directory: Path, bump: bool) -> dict:
     index_path = directory / "index.json"
     previous = load_existing(index_path)
 
-    entries, problems = [], []
+    tags, problems = load_tags(directory)
+    entries = []
     for path in sorted(directory.glob("*.json")):
         if path.name == "index.json":
             continue
@@ -117,6 +174,7 @@ def build(directory: Path, bump: bool) -> dict:
             "description": description,
             "file": path.name,
             "sha256": digest,
+            **({} if tags is None else {"tags": tags.get(slug)}),
             "_changed": changed,
         })
 
@@ -133,22 +191,27 @@ def build(directory: Path, bump: bool) -> dict:
             "presets": entries}
 
 
-def compare(directory: Path, bump: bool) -> tuple[dict, list[str], list[str]]:
+def compare(directory: Path, bump: bool
+            ) -> tuple[dict, list[str], list[str], list[str]]:
     """The manifest the files in `directory` call for, and how the one on
-    disk differs from it: ids added or edited since it was written, and ids
-    it still lists whose file is gone. Raises UnreadableManifest."""
-    previous = set(load_existing(directory / "index.json"))
+    disk differs from it: ids added or edited since it was written, ids that
+    only have other tags, and ids it still lists whose file is gone. Raises
+    UnreadableManifest."""
+    previous = load_existing(directory / "index.json")
     manifest = build(directory, bump=bump)
     changed = [e["id"] for e in manifest["presets"] if e.pop("_changed")]
-    removed = sorted(previous - {e["id"] for e in manifest["presets"]})
-    return manifest, changed, removed
+    retagged = [e["id"] for e in manifest["presets"]
+                if e["id"] not in changed
+                and e.get("tags") != previous[e["id"]].get("tags")]
+    removed = sorted(set(previous) - {e["id"] for e in manifest["presets"]})
+    return manifest, changed, retagged, removed
 
 
 def drift(directory: Path) -> tuple[list[str], list[str]]:
     """What the manifest in `directory` no longer describes: (changed,
     removed). Both empty means it is current."""
-    _, changed, removed = compare(directory, bump=False)
-    return changed, removed
+    _, changed, retagged, removed = compare(directory, bump=False)
+    return changed + retagged, removed
 
 
 def main():
@@ -165,12 +228,16 @@ def main():
         raise SystemExit(f"error: {args.directory} is not a directory")
 
     try:
-        manifest, changed, removed = compare(args.directory, bump=args.bump)
+        manifest, changed, retagged, removed = compare(args.directory,
+                                                       bump=args.bump)
     except UnreadableManifest as exc:
         raise SystemExit(f"error: {exc}")
 
     if args.check:
-        if changed or removed:
+        if changed or retagged or removed:
+            if retagged:
+                print("tagged differently since the manifest: "
+                      + ", ".join(retagged))
             if changed:
                 print("added or edited since the manifest: "
                       + ", ".join(changed))
@@ -188,7 +255,7 @@ def main():
 
     print(f"wrote {target} with {len(manifest['presets'])} presets")
     for entry in manifest["presets"]:
-        marker = "*" if entry["id"] in changed else " "
+        marker = "*" if entry["id"] in changed + retagged else " "
         print(f"  {marker} {entry['id']:20} r{entry['revision']}  "
               f"{entry['sha256'][:12]}...")
     if removed:

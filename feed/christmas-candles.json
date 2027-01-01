@@ -1,0 +1,73 @@
+{
+  "name": "Christmas: Candlelight",
+  "description": "Carol service or quiet evening.",
+  "version": 1,
+  "subject": "Carols by candlelight",
+  "theme": {
+    "accent": "#a64424",
+    "text": "#ffffff",
+    "muted": "#efc6cc",
+    "bg": "#561020",
+    "canvas": "#561020",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-candles-430.png",
+        "alt": "Three candles among fir branches",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Carols by candlelight",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 19 December, 6 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "An hour of singing, no experience needed. The words are printed large and the soup afterwards is free.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Tell us you are coming",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-holly-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you need a lift or a seat near the door.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -247,68 +247,24 @@ body {
   padding: 14px 16px;
   border-bottom: 1px solid var(--rule);
   overflow-y: auto;
+  scroll-padding: 46px 0 60px;  /* a focused row clears .filter-line above
+                                   and .rail-actions below */
 }
 
 .rail-section:last-child { border-bottom: 0; }
-.rail-grow { flex: 1; }
+/* Never squeezed by a long list of presets, which scrolls in the space that
+   is left, and in a short window it leaves the presets the larger part. */
+.rail-grow { flex: 1 0 auto; max-height: 40%; }
 
-.preset-list {
-  margin: 10px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.preset {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: var(--r);
-  background: none;
-  font: inherit;
-  font-size: 13px;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-
-.preset:hover { background: var(--sunk); }
-
-.preset.is-on {
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-weight: 500;
-}
-
-.preset-group {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding: 12px 8px 4px;
-}
-
-.preset-del {
-  margin-left: auto;
-  border: 0;
-  background: none;
-  color: var(--faint);
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
-  padding: 2px 4px;
-  border-radius: 3px;
-}
-
-.preset-del:hover { color: var(--red); background: var(--red-soft); }
-
+/* Stays at the foot of the presets while a long list scrolls under it. */
 .rail-actions {
   display: flex;
   gap: 6px;
+  position: sticky;
+  bottom: -14px;                /* over the section's own bottom padding */
+  margin-bottom: -14px;
+  padding: 8px 0 14px;
+  background: var(--panel);
 }
 
 .rail-actions .ghost-btn { flex: 1; padding: 6px 8px; font-size: 12.5px; }
@@ -327,45 +283,6 @@ body {
 }
 
 .feed-banner .link-btn { margin-left: auto; }
-
-.feed-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 320px;
-  overflow-y: auto;
-}
-
-.feed-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r);
-}
-
-.feed-row input { width: auto; margin-top: 3px; flex: 0 0 auto; }
-
-.feed-row-body { flex: 1; min-width: 0; }
-
-.feed-row-name { font-weight: 500; }
-
-.feed-row-desc { color: var(--muted); font-size: 12.5px; }
-
-.feed-tag {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 3px;
-  background: var(--sunk);
-  color: var(--muted);
-  flex: 0 0 auto;
-}
-
-.feed-tag.is-new { background: var(--blue-soft); color: var(--blue); }
 
 .palette {
   display: grid;

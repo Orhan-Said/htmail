@@ -1,0 +1,66 @@
+{
+  "name": "Fourth of July: Ice pops",
+  "description": "Kids' event or ice cream shop.",
+  "version": 1,
+  "subject": "Free ice pops on Saturday",
+  "theme": {
+    "accent": "#a50f27",
+    "text": "#0c2a52",
+    "muted": "#33527c",
+    "bg": "#a3daf5",
+    "canvas": "#a3daf5",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Free ice pops on Saturday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-pops-420.png",
+        "alt": "Red, white and blue striped ice pops",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Cherry, coconut and blueberry, one per person, while the freezer holds out. Come by between noon and three on 3 July and stay for the sprinkler.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Find us",
+        "href": "https://example.com/map",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

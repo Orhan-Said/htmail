@@ -1,0 +1,73 @@
+{
+  "name": "Easter: Tulips",
+  "description": "Spring letter or newsletter.",
+  "version": 1,
+  "subject": "Notes for the start of spring",
+  "theme": {
+    "accent": "#93207a",
+    "text": "#43123f",
+    "muted": "#77447a",
+    "bg": "#f4dcf0",
+    "canvas": "#f4dcf0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-tulips-butterflies-936.png",
+        "alt": "Butterflies above a row of tulips",
+        "width": 536
+      },
+      {
+        "id": "h2",
+        "type": "heading",
+        "text": "Notes for the start of spring",
+        "level": 1,
+        "align": "left"
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "The clocks have changed, the tulips are out and the first warm evening is somewhere in the next ten days.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "[What to plant before May](https://example.com/plant)",
+          "[Three walks worth the train fare](https://example.com/walks)",
+          "[A lemon cake that forgives you](https://example.com/cake)"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Write back and tell us what is growing where you are.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-daffodils-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

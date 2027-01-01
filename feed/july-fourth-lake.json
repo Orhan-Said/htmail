@@ -1,0 +1,65 @@
+{
+  "name": "Fourth of July: Lake day",
+  "description": "Out of office or slow summer note.",
+  "version": 1,
+  "subject": "Out of office, near water",
+  "theme": {
+    "accent": "#b5172b",
+    "text": "#123a3a",
+    "muted": "#3f6866",
+    "bg": "#cbeae2",
+    "canvas": "#cbeae2",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-chair-390.png",
+        "alt": "A red wooden chair with a starry cushion",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Out of office, near water",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "I am away from Friday 2 July until Tuesday 6 July, in a chair with no signal and a good book.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "If it cannot wait, [ask Priya](https://example.com/priya). If it can, I will answer on Wednesday, sunburnt.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "signature",
+        "name": "Jordan",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-berries-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Cherries",
+  "description": "For friends, or a two-for-one.",
+  "version": 1,
+  "subject": "Two of everything this weekend",
+  "theme": {
+    "accent": "#a8132c",
+    "text": "#4b1010",
+    "muted": "#7a3a22",
+    "bg": "#ffe69a",
+    "canvas": "#ffe69a",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Better in pairs",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-cherries-300.png",
+        "alt": "Two cherries on one stem",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Best friends, sisters, the colleague who saves you a seat. Buy one of anything this weekend and the second is on us.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Bring a friend",
+        "href": "https://example.com/pairs",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-cherry-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

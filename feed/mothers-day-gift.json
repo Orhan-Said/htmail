@@ -1,0 +1,73 @@
+{
+  "name": "Mother's Day: Small luxuries",
+  "description": "Gift guide from a shop.",
+  "version": 1,
+  "subject": "Not another scented candle. Well, one.",
+  "theme": {
+    "accent": "#b1364f",
+    "text": "#ffffff",
+    "muted": "#e6cbe0",
+    "bg": "#3f1d3a",
+    "canvas": "#3f1d3a",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-gift-430.png",
+        "alt": "Soap, a candle and a silk scarf in a gift box",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Things she would not buy herself",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Order by Wednesday 5 May",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "A silk scarf, very good soap and a candle that smells of tomatoes. All under forty, all wrapped, and all easy to send straight to her door.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See the gifts",
+        "href": "https://example.com/gifts",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-peonies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

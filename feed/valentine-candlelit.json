@@ -1,0 +1,66 @@
+{
+  "name": "Valentine's Day: Candlelit",
+  "description": "Hotel or getaway.",
+  "version": 1,
+  "subject": "One night, no phones",
+  "theme": {
+    "accent": "#b81f4c",
+    "text": "#ffffff",
+    "muted": "#e3c3dc",
+    "bg": "#33102f",
+    "canvas": "#33102f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-wine-420.png",
+        "alt": "Two glasses of red wine beside a candle",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "One night, no phones",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Check in on Saturday 13 February, hand your phones to the front desk, and get dinner, a fire and a late breakfast in return. You can have them back on Sunday.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See the rooms",
+        "href": "https://example.com/rooms",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

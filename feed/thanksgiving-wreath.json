@@ -1,0 +1,70 @@
+{
+  "name": "Thanksgiving: Autumn wreath",
+  "description": "Office closing times.",
+  "version": 1,
+  "subject": "We are closed on Thursday and Friday",
+  "theme": {
+    "accent": "#933a12",
+    "text": "#30350f",
+    "muted": "#5a6035",
+    "bg": "#dfe3c0",
+    "canvas": "#dfe3c0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-wreath-340.png",
+        "alt": "A wreath of autumn leaves, berries and wheat",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Closed, for good reasons",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Thursday 25 and Friday 26 November we are cooking, driving and falling asleep on sofas. We are back on Monday at nine.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "If something is on fire, [call the night line](https://example.com/urgent). If it is only smoking, it can wait.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkin-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

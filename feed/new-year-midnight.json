@@ -1,0 +1,66 @@
+{
+  "name": "New Year: Midnight",
+  "description": "Greeting at the turn of the year.",
+  "version": 1,
+  "subject": "Happy New Year",
+  "theme": {
+    "accent": "#c2185b",
+    "text": "#ffffff",
+    "muted": "#dcc6e8",
+    "bg": "#2c0f3d",
+    "canvas": "#2c0f3d",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-fireworks-coupes-786.png",
+        "alt": "Two champagne glasses under fireworks",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Happy New Year",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Here is to twelve new months, and to the people who made the last twelve worth it. Thank you for being one of them.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See what we made this year",
+        "href": "https://example.com/year",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-streamers-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

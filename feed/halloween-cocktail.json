@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Smoking cocktail",
+  "description": "Bar night for adults.",
+  "version": 1,
+  "subject": "The bar stays open past midnight",
+  "theme": {
+    "accent": "#b8400f",
+    "text": "#ffffff",
+    "muted": "#e0c3e8",
+    "bg": "#3b0d45",
+    "canvas": "#3b0d45",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-cocktail-330.png",
+        "alt": "A dark red cocktail with smoke pouring over the rim",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Drinks that should not be smoking",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 30 October, 9 pm to 2 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Six cocktails we only make one night a year, a DJ in a coffin and a prize for the best costume. A lanyard is not a costume. Over 18s only.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Get on the list",
+        "href": "https://example.com/list",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-bats-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

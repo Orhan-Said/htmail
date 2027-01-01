@@ -1,0 +1,71 @@
+{
+  "name": "Christmas: Under the tree",
+  "description": "Shop gift guide and last order date.",
+  "version": 1,
+  "subject": "Order by 17 December for Christmas delivery",
+  "theme": {
+    "accent": "#0b3b2c",
+    "text": "#ffffff",
+    "muted": "#ffd9d6",
+    "bg": "#a5121f",
+    "canvas": "#a5121f",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Order by 17 December",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-gifts-410.png",
+        "alt": "A stack of presents with satin ribbons",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Everything in the gift shop ships free this week, wrapped and with a handwritten card. After Friday the 17th we cannot promise it lands in time.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Choose a gift",
+        "href": "https://example.com/gifts",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 12
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-garland-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

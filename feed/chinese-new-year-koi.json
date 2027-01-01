@@ -1,0 +1,58 @@
+{
+  "name": "Chinese New Year: Koi",
+  "description": "Formal good wishes.",
+  "version": 1,
+  "subject": "May you have more than you need",
+  "theme": {
+    "accent": "#b8321f",
+    "text": "#ffffff",
+    "muted": "#c0d6ea",
+    "bg": "#113c66",
+    "canvas": "#113c66",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-koi-430.png",
+        "alt": "Two koi circling each other",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "May you have more than you need",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Fish are on every new year table because the word sounds like plenty. We wish you plenty of work you enjoy, plenty of sleep, and plenty of reasons to call home.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The partners at Example & Co",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-peonies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

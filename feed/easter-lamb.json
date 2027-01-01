@@ -1,0 +1,73 @@
+{
+  "name": "Easter: Spring lamb",
+  "description": "Farm or open day.",
+  "version": 1,
+  "subject": "The lambs are here",
+  "theme": {
+    "accent": "#8a2a5f",
+    "text": "#0f3a47",
+    "muted": "#37616e",
+    "bg": "#b3dfeb",
+    "canvas": "#b3dfeb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-bee-clover-lamb-876.png",
+        "alt": "A lamb wearing a wreath of spring flowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The lambs are here",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Open farm, 27 to 29 March",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Twenty-three so far, all of them loud. Come and feed one, ride the hay cart and thank the hens for breakfast.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Plan your visit",
+        "href": "https://example.com/visit",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-pansies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Dogs on a lead, please. [How to find us](https://example.com/map)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Fourth of July: Good dog",
+  "description": "Closed for the holiday.",
+  "version": 1,
+  "subject": "We are closed for the Fourth",
+  "theme": {
+    "accent": "#12275a",
+    "text": "#ffffff",
+    "muted": "#ffd8d8",
+    "bg": "#b8132b",
+    "canvas": "#b8132b",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-flags-dog-794.png",
+        "alt": "A golden retriever in front of a row of flags",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Gone to the parade",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We are closed on Sunday 4 July and Monday the 5th. Biscuit has a float to supervise.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Weekend orders ship on Tuesday morning. Happy Fourth!",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-bunting-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "Birthday: Wildflowers",
+  "description": "Birthday note to a parent or grandparent.",
+  "version": 1,
+  "subject": "For you, on your day",
+  "theme": {
+    "accent": "#8d2f6b",
+    "text": "#33360f",
+    "muted": "#5d6032",
+    "bg": "#f3f0c9",
+    "canvas": "#f3f0c9",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-wildflowers-380.png",
+        "alt": "A wrapped bunch of wildflowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "For you, on your day",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear Mum,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "You always say you do not need anything, so here is nothing, in the shape of flowers. The real ones arrive before lunch.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Thank you for the packed lunches, the lifts and the look that ended arguments.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Daniel",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-pansies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

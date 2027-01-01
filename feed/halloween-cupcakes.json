@@ -1,0 +1,74 @@
+{
+  "name": "Halloween: Monster cupcakes",
+  "description": "Baking class or recipe.",
+  "version": 1,
+  "subject": "Three eyes is plenty",
+  "theme": {
+    "accent": "#7a2490",
+    "text": "#26390a",
+    "muted": "#4a5f28",
+    "bg": "#d4f08e",
+    "canvas": "#d4f08e",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-cupcakes-440.png",
+        "alt": "Cupcakes decorated as furry monsters",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Three eyes is plenty",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Bake with somebody who still needs a stool to reach the counter. The ugly ones are the best ones.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Bake twelve plain cupcakes and let them cool",
+          "Pipe the fur in green, purple and orange",
+          "Add eyes, any number, anywhere"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Get the recipe",
+        "href": "https://example.com/recipe",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-candy-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

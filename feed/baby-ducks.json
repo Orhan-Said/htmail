@@ -1,0 +1,73 @@
+{
+  "name": "New baby: Duck family",
+  "description": "First birthday or naming day.",
+  "version": 1,
+  "subject": "One whole year of Max",
+  "theme": {
+    "accent": "#8a2b4a",
+    "text": "#0b3530",
+    "muted": "#1f4f48",
+    "bg": "#93d8cb",
+    "canvas": "#93d8cb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/baby-ducks-440.png",
+        "alt": "A wooden duck followed by three ducklings",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "One whole year of Max",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 13 March, 10 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "He can stand, wave and find any phone in the house. Come for pancakes, watch him wear a cake and be home in time for the nap. His or yours.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "We will be there",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-confetti-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

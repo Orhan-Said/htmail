@@ -1,0 +1,83 @@
+{
+  "name": "Wedding: Flower arch",
+  "description": "Wedding invitation.",
+  "revision": 1,
+  "tags": [
+    "invitation",
+    "personal",
+    "flowers",
+    "illustrated",
+    "elegant",
+    "light",
+    "green"
+  ],
+  "version": 1,
+  "subject": "Amara and Felix are getting married",
+  "theme": {
+    "accent": "#8f3350",
+    "text": "#1f3a24",
+    "muted": "#4d6651",
+    "bg": "#e3efe0",
+    "canvas": "#e3efe0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-arch-380.png",
+        "alt": "An arch of white and blush roses",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Amara and Felix",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 12 June 2027, 2 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "are getting married in the walled garden, and it would not be the same without you. Ceremony at two, dinner at five, dancing until the owls complain.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Reply to the invitation",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-eucalyptus-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "[Directions and places to stay](https://example.com/stay)",
+        "align": "center"
+      }
+    ]
+  }
+}

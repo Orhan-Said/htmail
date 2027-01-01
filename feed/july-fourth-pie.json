@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Star pie",
+  "description": "Potluck or bake sale.",
+  "version": 1,
+  "subject": "Bring a dish on the Fourth",
+  "theme": {
+    "accent": "#a3152a",
+    "text": "#4a1010",
+    "muted": "#7d3f3c",
+    "bg": "#ffd8d2",
+    "canvas": "#ffd8d2",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-pie-450.png",
+        "alt": "A berry pie with a crust of stars",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Bring a dish, take a slice",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 4 July, 1 pm at the park",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We have the tables, the plates and one very good pie. Tell us what you are making so we do not end up with nine potato salads again.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Add my dish",
+        "href": "https://example.com/potluck",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-berries-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "No time to cook? [Bring ice](https://example.com/ice). Somebody always forgets the ice.",
+        "align": "center"
+      }
+    ]
+  }
+}

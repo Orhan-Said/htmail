@@ -1,0 +1,73 @@
+{
+  "name": "New Year: Twelve grapes",
+  "description": "Dinner at home or food newsletter.",
+  "version": 1,
+  "subject": "Twelve grapes at midnight",
+  "theme": {
+    "accent": "#5e2a7e",
+    "text": "#2c3a0d",
+    "muted": "#566632",
+    "bg": "#e0eaba",
+    "canvas": "#e0eaba",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-grapes-430.png",
+        "alt": "A bowl of green grapes",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Twelve grapes at midnight",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "In Spain you eat one grape with every stroke of the clock, and each one is a month of luck. It is harder than it sounds.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Wash and peel them before eleven",
+          "Pick small ones, nobody is judging",
+          "Start with the bell, not the countdown"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Happy New Year from our kitchen to yours.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-corks-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "Christmas: Robin",
+  "description": "Personal letter to family and friends.",
+  "version": 1,
+  "subject": "Our year, in one letter",
+  "theme": {
+    "accent": "#a83a14",
+    "text": "#17324a",
+    "muted": "#44637c",
+    "bg": "#dcebf5",
+    "canvas": "#dcebf5",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-robin-536.png",
+        "alt": "A robin on a snowy branch",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Our year, in one letter",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear all,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "It snowed on the first of December and the robin came back to the same branch, so it is officially time to write this. We moved house in April, the dog learned to open the fridge in June, and nobody has been able to keep cheese since.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "We would love to see you in the new year. The spare room is finally a room.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Anna and Tom",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-snow-pines-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

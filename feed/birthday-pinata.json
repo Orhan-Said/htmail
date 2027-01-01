@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: Piñata",
+  "description": "Family party or venue.",
+  "version": 1,
+  "subject": "Bring a stick and good aim",
+  "theme": {
+    "accent": "#bf2c5b",
+    "text": "#ffffff",
+    "muted": "#bfe3e2",
+    "bg": "#00676b",
+    "canvas": "#00676b",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-pinata-420.png",
+        "alt": "A striped paper donkey piñata",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Bring a stick and good aim",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 24 July, 4 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Abuela is ninety and has asked for tacos, dancing and one turn with the piñata before the children get to it. We said yes to everything.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Count me in",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-pennants-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply with a song for the playlist. She likes them loud.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Christmas: Gingerbread",
+  "description": "Open house invitation.",
+  "version": 1,
+  "subject": "Come and decorate gingerbread with us",
+  "theme": {
+    "accent": "#8f3d12",
+    "text": "#43200f",
+    "muted": "#7a4a33",
+    "bg": "#fbdfe0",
+    "canvas": "#fbdfe0",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-gingerbread-house-410.png",
+        "alt": "A gingerbread house with white icing",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Come and decorate gingerbread with us",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 18 December, 2 to 5 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We bake the walls, you bring the questionable architecture. Icing, gumdrops and aprons are all here. Children welcome, and so are adults who take it too seriously.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Save me a spot",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-gingerbread-men-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Cannot make it? [Let us know](https://example.com/decline) and we will pass your spot on.",
+        "align": "center"
+      }
+    ]
+  }
+}

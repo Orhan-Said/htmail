@@ -1,0 +1,78 @@
+{
+  "name": "Easter: Spring wreath",
+  "description": "Holiday opening hours.",
+  "version": 1,
+  "subject": "Our hours over Easter",
+  "theme": {
+    "accent": "#7a2f8a",
+    "text": "#2a3f2a",
+    "muted": "#566b56",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-wreath-370.png",
+        "alt": "A blossom wreath with painted eggs",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Our hours over Easter",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Thursday 25 March: 9 to 6",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Friday to Monday: closed",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "Tuesday 30 March: 9 to 6, with fresh coffee",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "button",
+        "label": "Book for next week",
+        "href": "https://example.com/book",
+        "align": "center"
+      },
+      {
+        "id": "b7",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-butterflies-330.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f8",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Birthday: Unimpressed cat",
+  "description": "Belated birthday wish.",
+  "version": 1,
+  "subject": "We know. We are late.",
+  "theme": {
+    "accent": "#9a2150",
+    "text": "#1c2550",
+    "muted": "#4b5685",
+    "bg": "#c9d6f7",
+    "canvas": "#c9d6f7",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-cat-370.png",
+        "alt": "A grey cat in a party hat, not smiling",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "We know. We are late.",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Your birthday was on Tuesday. The cat remembered and told nobody. To make up for it, lunch is on us, you choose where, and we will act surprised when you say noodles.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Pick a day",
+        "href": "https://example.com/lunch",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-confetti-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

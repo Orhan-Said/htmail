@@ -2,6 +2,15 @@
   "name": "Plain transactional",
   "description": "Almost no styling at all. When deliverability matters more than appearance, this is the one to reach for.",
   "revision": 1,
+  "tags": [
+    "notice",
+    "confirmation",
+    "personal",
+    "business",
+    "plain",
+    "light",
+    "white"
+  ],
   "version": 1,
   "subject": "Your sign-in code",
   "theme": {

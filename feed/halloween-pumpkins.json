@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Three pumpkins",
+  "description": "Children's party invitation.",
+  "version": 1,
+  "subject": "A party for small monsters",
+  "theme": {
+    "accent": "#5b1f8a",
+    "text": "#3a1a02",
+    "muted": "#5c3209",
+    "bg": "#ffb347",
+    "canvas": "#ffb347",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkins-440.png",
+        "alt": "Three smiling carved pumpkins",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "A party for small monsters",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 30 October, 3 to 5 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Pumpkin carving, a mummy race with toilet paper, and a snack table that looks worse than it tastes. Costumes welcome. Scary level: one out of five.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "My monster is coming",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-candy-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

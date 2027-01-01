@@ -1,0 +1,72 @@
+{
+  "name": "Wedding: By the sea",
+  "description": "Travel details for guests.",
+  "version": 1,
+  "subject": "How to get to the beach on time",
+  "theme": {
+    "accent": "#a23a24",
+    "text": "#0c3b3a",
+    "muted": "#36625f",
+    "bg": "#bfe9e0",
+    "canvas": "#bfe9e0",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-beach-450.png",
+        "alt": "Seashells, a starfish and white orchids",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Everything you need for the island",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "list",
+        "items": [
+          "[Ferry times and tickets](https://example.com/ferry)",
+          "[Rooms we have held until 1 March](https://example.com/rooms)",
+          "[What to wear on sand](https://example.com/wear)"
+        ]
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The ceremony starts at five, when it is cooler. Bring a hat, sunscreen and flat shoes. The sea is warm and so is the welcome.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-shell-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

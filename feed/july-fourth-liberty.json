@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Liberty",
+  "description": "City celebration.",
+  "version": 1,
+  "subject": "The city turns out the lights at nine",
+  "theme": {
+    "accent": "#c4122f",
+    "text": "#ffffff",
+    "muted": "#bcd8e0",
+    "bg": "#0a3a49",
+    "canvas": "#0a3a49",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-fireworks-liberty-771.png",
+        "alt": "The Statue of Liberty in front of fireworks",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Look up at nine",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 4 July, along the waterfront",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Street lights go off at nine and the fireworks start five minutes later. Trains run all night, and they are free after ten.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Best places to watch",
+        "href": "https://example.com/map",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-sparklers-320.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}
