@@ -87,5 +87,11 @@ def feed_cache_path() -> Path:
     return _private(home()) / "feed.json"
 
 
+def feed_settings_path() -> Path:
+    """Whether to check for presets by itself. Apart from feed.json, which
+    htmail 0.1.0 writes too, and without the lock."""
+    return _private(home()) / "feed_settings.json"
+
+
 def feed_url() -> str:
     return os.environ.get("HTMAIL_PRESET_FEED", DEFAULT_FEED_URL)

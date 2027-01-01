@@ -13,8 +13,9 @@ preset of the person's own is a separate one, and its marks go with it.
                                            "tags": ["greeting", "light"]},
                  "user:team-note": {"favorite": true}}}
 
-"tags" are the feed's, recorded when the preset is installed. Keys that this
-version does not know are kept as they are.
+"tags" are the feed's, recorded when the preset is installed or the feed is
+checked. An empty list says that the feed gives it none. Without one, nothing
+is known of them. Keys that this version does not know are kept as they are.
 
 A file that cannot be understood never stops the presets from being listed.
 Before the first change replaces it, a copy goes beside it.
@@ -24,14 +25,12 @@ import os
 from collections.abc import Callable
 
 from htmail import config, tags
-from htmail.mail.data_lock import DATA_LOCK, LockTimeout
+from htmail.mail.data_lock import data_locked
 from htmail.mail.private_file import write_private
-
-LOCK_TIMEOUT = 10.0
 
 
 class MarksError(ValueError):
-    pass
+    """The marks could not be saved, for a reason that is not the request's."""
 
 
 def _key(source: str, slug: str) -> str:
@@ -54,7 +53,7 @@ def _repaired(entry) -> dict:
     for field, value in entry.items():
         if field not in _SOUND or _SOUND[field](value):
             kept[field] = value
-        elif isinstance(value, list):
+        elif isinstance(value, list) and field != "favorite":
             kept[field] = [v for v in value if isinstance(v, str)]
     return kept
 
@@ -131,9 +130,10 @@ def _keep_copy() -> None:
 
 
 def _change(update: Callable[[dict], dict]) -> dict:
-    """Replace the recorded presets with update(them), if that differs."""
+    """Replace the recorded presets with update(them), if that differs.
+    Raises DataBusy or MarksError."""
     try:
-        with DATA_LOCK.held(timeout=LOCK_TIMEOUT):
+        with data_locked():
             data, damaged = _load()
             before = data["presets"]
             after = {key: entry for key, entry in update(before).items()
@@ -146,10 +146,6 @@ def _change(update: Callable[[dict], dict]) -> dict:
                 {**data, "presets": after}, indent=2, ensure_ascii=False)
                 + "\n").encode("utf-8"))
             return after
-    except LockTimeout:
-        raise MarksError(
-            "the htmail data directory is busy in another htmail window or "
-            "process; try again in a moment") from None
     except OSError as exc:
         raise MarksError(
             f"could not save your favorites and tags: {exc}") from exc
@@ -183,10 +179,11 @@ def change_own_tags(source: str, slug: str, *, add=(), remove=()) -> list[str]:
 
 
 def record_tags(by_slug: dict[str, list[str]]) -> None:
-    """Keep the feed's tags for presets that were downloaded."""
+    """Keep the feed's tags for presets that were downloaded. No tags is
+    kept too, or the ones the feed took away would stay."""
     _change(lambda presets: {**presets, **{
-        _key("remote", slug): _with(
-            presets.get(_key("remote", slug), {}), "tags", list(given))
+        _key("remote", slug): {
+            **presets.get(_key("remote", slug), {}), "tags": list(given)}
         for slug, given in by_slug.items()}})
 
 

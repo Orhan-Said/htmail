@@ -8,6 +8,7 @@ import re
 import tempfile
 
 from htmail import config, marks, tags
+from htmail.mail.data_lock import data_locked
 from htmail.render.document import DocumentError, validate_document
 from htmail.shown import shown
 
@@ -93,7 +94,7 @@ def _atomic_write_bytes(path, data: bytes, label: str, *,
         # already opens 0600 -- this keeps that true if it ever stops.
         os.chmod(temporary, 0o600)
         if exclusive:
-            _place_exclusively(temporary, path)
+            place_exclusively(temporary, path)
         else:
             os.replace(temporary, path)
     except FileExistsError:
@@ -113,7 +114,7 @@ _NO_HARD_LINKS = frozenset({errno.EPERM, errno.ENOTSUP, errno.EOPNOTSUPP,
                             errno.ENOSYS})
 
 
-def _place_exclusively(temporary, path) -> None:
+def place_exclusively(temporary, path) -> None:
     """Move `temporary` to `path` only if nothing is there yet.
 
     link() refuses an existing target, so the check and the write are one
@@ -268,12 +269,16 @@ def save_preset(name: str, doc: dict, *, replace: bool = True) -> dict:
     payload.pop("preset", None)
     data = (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode()
     path = _path_for("user", slug)
-    if not path.exists():
-        # Left by a preset of this name that htmail 0.1.0 deleted.
-        _forget_marks(slug)
     try:
-        _atomic_write_bytes(path, data, slug,
-                            exclusive=not replace)
+        # One step, or a window that saves and marks a preset of this name
+        # in between would have its marks taken for an old one's.
+        with data_locked():
+            if not path.exists():
+                # Left by a deleted preset of this name: htmail 0.1.0 clears
+                # none, and a delete goes on without. This one must not get
+                # them, so failing to clear them fails the save.
+                marks.forget("user", slug)
+            _atomic_write_bytes(path, data, slug, exclusive=not replace)
     except FileExistsError:
         raise PresetError(
             f"user:{slug} already exists; pass replace=true to overwrite it, "
@@ -290,24 +295,19 @@ def delete_preset(preset_id: str) -> None:
     # Deletes from whichever source the id names -- a downloaded preset can be
     # removed, which reveals the bundled one it was shadowing.
     path = _path_for(source, slug)
-    if not path.exists():
-        raise PresetError(f"preset not found: {preset_id}")
-    path.unlink()
-    if source == "user":
-        _forget_marks(slug)
-
-
-def _forget_marks(slug: str) -> None:
-    """The person's own preset is gone, and its favorite and tags with it.
-
-    Whatever stops that must not stop the delete, or the save, that asked:
-    nothing shows the marks of a preset that is not there, and saving a new
-    one under the name tries again.
-    """
-    try:
-        marks.forget("user", slug)
-    except marks.MarksError:
-        pass
+    with data_locked():
+        if not path.exists():
+            raise PresetError(f"preset not found: {preset_id}")
+        path.unlink()
+        if source != "user":
+            return
+        try:
+            marks.forget("user", slug)
+        except marks.MarksError:
+            # The preset is gone all the same. Nothing shows the marks of one
+            # that is not there, and saving a new one of this name has to
+            # clear them first.
+            pass
 
 
 def snapshot_remote(slug: str) -> bytes | None:

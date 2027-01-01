@@ -14,6 +14,7 @@ from flask import Flask, jsonify, render_template, request
 
 from htmail import config, feed, marks, store, tags
 from htmail.mail import accounts, draft_ids, sender
+from htmail.mail.data_lock import DataBusy, data_locked
 from htmail.mail.message import MessageError, build_message, message_details
 from htmail.render.document import (
     DocumentError,
@@ -208,15 +209,32 @@ def _build_from_payload(payload, account):
 def _offers(manifest: dict) -> list[dict]:
     """What the feed has that is not installed, with the person's marks."""
     recorded = marks.read()
-    return [{**marks.of(recorded, "remote", entry["id"]), **entry}
+    return [{**marks.of(recorded, "remote", entry["id"]), "tags": [], **entry}
             for entry in feed.pending(manifest, store.installed_revisions())]
+
+
+def _feed_status() -> dict:
+    cache = feed.read_cache()
+    manifest = cache["manifest"]
+    return {
+        "url": config.feed_url(),
+        "last_checked": cache["last_checked"],
+        "auto_check": cache["auto_check"],
+        "ever_installed": cache["ever_installed"],
+        # The privacy gate. Decided here, where it is tested, rather than in
+        # the browser: the client asks whether it may check, it does not
+        # decide for itself.
+        "should_check": feed.should_auto_check(cache, time.time()),
+        "available": _offers(manifest) if manifest else [],
+    }
 
 
 def _record_tags(entries: list[dict]) -> None:
     """Keep the tags of downloaded presets. They are only for show, so not
     being able to is no reason to fail an install or a check."""
     try:
-        marks.record_tags({e["id"]: e["tags"] for e in entries if e["tags"]})
+        marks.record_tags({e["id"]: e["tags"] for e in entries
+                           if "tags" in e})
     except marks.MarksError:
         pass
 
@@ -227,6 +245,80 @@ def _downloaded(manifest: dict) -> list[dict]:
             if p["source"] == "remote"}
     return [e for e in manifest["presets"]
             if (e["id"], e["revision"]) in have]
+
+
+def _check_feed(number: int) -> dict:
+    """Fetch the manifest for a check that began, and return the latest."""
+    fetched = feed.fetch_manifest(opener=FEED_OPENER)
+    with data_locked():
+        # One step. A newer revision installed in between would get the tags
+        # this manifest has for the older one.
+        manifest = feed.finish_check(number, fetched)
+        _record_tags(_downloaded(manifest))
+    return manifest
+
+
+def _refuse_downgrades(entries: list[dict]) -> None:
+    """Refuse to replace a preset with an older revision of itself. A feed
+    rolled back to a previous version would otherwise quietly downgrade
+    everyone who had already updated."""
+    current = store.installed_revisions()
+    for entry in entries:
+        if entry["revision"] < current.get(entry["id"], 0):
+            raise store.PresetError(
+                f"the feed offers an older revision of {entry['id']!r} than "
+                "the one installed; refusing to downgrade")
+
+
+def _install(staged: list[tuple[dict, dict]]) -> list[dict]:
+    """Write downloaded presets, all or none of them, in one step.
+
+    Staging covers fetch and validation, but the writes themselves can still
+    fail: a full disk, a revoked permission, a name the filesystem rejects.
+    Undo what landed then. Recording the install is part of it, so that an
+    answer that says it failed is never about presets that are there.
+    """
+    with data_locked():
+        # Again, because another window may have installed a newer one while
+        # this one was downloading.
+        _refuse_downgrades([entry for entry, _ in staged])
+        # Snapshot first: an install that replaces an existing preset must be
+        # able to put the old one back, not delete it.
+        before = {entry["id"]: store.snapshot_remote(entry["id"])
+                  for entry, _ in staged}
+        try:
+            installed = [store.install_remote(entry, document)
+                         for entry, document in staged]
+            feed.write_cache(ever_installed=True)
+        except Exception as exc:
+            _put_back(before, exc)
+            raise
+        # A check that ended meanwhile may have brought newer tags.
+        latest = feed.read_cache()["manifest"]
+        _record_tags([*(entry for entry, _ in staged),
+                      *(_downloaded(latest) if latest else [])])
+        return installed
+
+
+def _put_back(before: dict[str, bytes | None], cause: Exception) -> None:
+    """Undo an install. Every staged slug, not only the ones whose write
+    returned: a write that fails part-way has already touched its target.
+
+    A rollback that itself fails used to be swallowed, so the user was told
+    the install failed while a preset they already had was left damaged. Say
+    so instead.
+    """
+    unrecovered = []
+    for slug, previous in before.items():
+        try:
+            store.restore_remote(slug, previous)
+        except store.PresetError as failure:
+            unrecovered.append(str(failure))
+    if unrecovered:
+        raise store.PresetError(
+            f"the install failed ({cause}) and putting the previous "
+            f"presets back also failed: {'; '.join(unrecovered)}"
+        ) from cause
 
 
 def _require_preset(preset_id: str, *, offered: bool) -> tuple[str, str]:
@@ -296,6 +388,14 @@ def create_app() -> Flask:
     def _preset_error(exc):
         status = 404 if "not found" in str(exc) else 400
         return _error(str(exc), status)
+
+    @app.errorhandler(DataBusy)
+    def _busy_error(exc):
+        return _error(str(exc), 503)
+
+    @app.errorhandler(marks.MarksError)
+    def _marks_error(exc):
+        return _error(str(exc), 500)
 
     @app.errorhandler(accounts.AccountError)
     def _account_error(exc):
@@ -379,18 +479,22 @@ def create_app() -> Flask:
         wanted = _json_body().get("favorite")
         if not isinstance(wanted, bool):
             return _error("favorite must be true or false")
-        source, slug = _require_preset(preset_id, offered=True)
-        marks.set_favorite(source, slug, wanted)
+        # In one step with the look for the preset: another window may be
+        # deleting it, and the star would wait for the next of that name.
+        with data_locked():
+            source, slug = _require_preset(preset_id, offered=True)
+            marks.set_favorite(source, slug, wanted)
         return jsonify({"id": preset_id, "favorite": wanted})
 
     @app.post("/api/presets/<path:preset_id>/tags")
     @guarded
     def tag_preset(preset_id):
         payload = _json_body()
-        source, slug = _require_preset(preset_id, offered=False)
-        own = marks.change_own_tags(source, slug,
-                                    add=payload.get("add", []),
-                                    remove=payload.get("remove", []))
+        with data_locked():
+            source, slug = _require_preset(preset_id, offered=False)
+            own = marks.change_own_tags(source, slug,
+                                        add=payload.get("add", []),
+                                        remove=payload.get("remove", []))
         return jsonify({"id": preset_id, "own_tags": own})
 
     @app.post("/api/render")
@@ -460,37 +564,19 @@ def create_app() -> Flask:
 
     @app.get("/api/feed")
     def feed_status():
-        cache = feed.read_cache()
-        manifest = cache.get("manifest")
-        available = _offers(manifest) if manifest else []
-        return jsonify({
-            "url": config.feed_url(),
-            "last_checked": cache["last_checked"],
-            "auto_check": cache["auto_check"],
-            "ever_installed": cache["ever_installed"],
-            # The privacy gate. Decided here, where it is tested, rather than
-            # in the browser: the client asks whether it may check, it does
-            # not decide for itself.
-            "should_check": feed.should_auto_check(cache, time.time()),
-            "available": available,
-        })
+        return jsonify(_feed_status())
 
     @app.post("/api/feed/check")
     @guarded
     def feed_check():
-        # Stamped before the request, not after it. Recording only successful
-        # checks left the 24-hour gate open whenever one failed, so an
-        # unreachable feed was contacted again on every start -- against the
-        # promise of at most one automatic request a day. Pressing Get more
-        # still checks whenever the user asks.
-        feed.write_cache(last_checked=int(time.time()))
-        manifest = feed.fetch_manifest(opener=FEED_OPENER)
-        feed.write_cache(last_checked=int(time.time()), manifest=manifest)
-        _record_tags(_downloaded(manifest))
-        return jsonify({
-            "available": _offers(manifest),
-            "updated": manifest.get("updated", ""),
-        })
+        payload = _json_body() if request.get_data() else {}
+        automatic = payload.get("automatic", False)
+        if not isinstance(automatic, bool):
+            return _error("automatic must be true or false")
+        number = feed.begin_check(automatic=automatic)
+        if number is not None:
+            _check_feed(number)
+        return jsonify(_feed_status())
 
     @app.post("/api/feed/settings")
     @guarded
@@ -512,10 +598,8 @@ def create_app() -> Flask:
         if not isinstance(wanted, list) or not wanted:
             return _error("choose at least one preset to install")
 
-        manifest = feed.read_cache().get("manifest")
-        if not manifest:
-            manifest = feed.fetch_manifest(opener=FEED_OPENER)
-            feed.write_cache(last_checked=int(time.time()), manifest=manifest)
+        manifest = (feed.read_cache()["manifest"]
+                    or _check_feed(feed.begin_check()))
 
         if not all(isinstance(i, str) for i in wanted):
             return _error("every preset id must be a string")
@@ -527,16 +611,7 @@ def create_app() -> Flask:
         if unknown:
             return _error(f"the feed does not offer {unknown[0]!r}", 404)
 
-        # Refuse to replace a preset with an older revision of itself. A feed
-        # rolled back to a previous version would otherwise quietly downgrade
-        # everyone who had already updated.
-        current = store.installed_revisions()
-        stale = [i for i in wanted
-                 if i in current and by_id[i]["revision"] < current[i]]
-        if stale:
-            return _error(
-                f"the feed offers an older revision of {stale[0]!r} than the "
-                "one installed; refusing to downgrade")
+        _refuse_downgrades([by_id[i] for i in wanted])
 
         # Fetch and validate everything before writing anything. Writing as
         # we went meant a failure on the third preset left the first two on
@@ -555,42 +630,7 @@ def create_app() -> Flask:
             document = feed.preset_document(raw)
             staged.append((entry, document))
 
-        # Staging covers fetch and validation, but the writes themselves can
-        # still fail -- a full disk, a revoked permission, a name the
-        # filesystem rejects. Undo what landed so "all or none" holds for the
-        # write phase too.
-        # Snapshot first: an install that replaces an existing preset must be
-        # able to put the old one back, not delete it.
-        before = {entry["id"]: store.snapshot_remote(entry["id"])
-                  for entry, _ in staged}
-        installed = []
-        try:
-            for entry, document in staged:
-                installed.append(store.install_remote(entry, document))
-        except Exception as exc:
-            # Every staged slug, not only the ones whose write returned. A
-            # write that fails part-way has already touched its target, and
-            # it never reaches the line after the call.
-            #
-            # A rollback that itself fails used to be swallowed, so the user
-            # was told the install failed while a preset they already had was
-            # left damaged. Say so instead.
-            unrecovered = []
-            for slug, previous in before.items():
-                try:
-                    store.restore_remote(slug, previous)
-                except store.PresetError as failure:
-                    unrecovered.append(str(failure))
-            if unrecovered:
-                raise store.PresetError(
-                    f"the install failed ({exc}) and putting the previous "
-                    f"presets back also failed: {'; '.join(unrecovered)}"
-                ) from exc
-            raise
-
-        feed.write_cache(ever_installed=True)
-        _record_tags([entry for entry, _ in staged])
-        return jsonify({"installed": installed})
+        return jsonify({"installed": _install(staged)})
 
     @app.post("/api/message/details")
     @guarded

@@ -11,7 +11,7 @@ import sys
 import pytest
 
 from htmail import config, marks
-from htmail.mail.data_lock import LockTimeout
+from htmail.mail import data_lock
 from tests.paths import REPO_ROOT
 
 CARD = ("remote", "easter-nest")
@@ -130,9 +130,9 @@ class TestTheFile:
 
     def test_a_busy_directory_is_said_plainly(self, monkeypatch):
         def held(timeout):
-            raise LockTimeout("busy")
-        monkeypatch.setattr(marks.DATA_LOCK, "held", held)
-        with pytest.raises(marks.MarksError, match="is busy in another"):
+            raise data_lock.LockTimeout("busy")
+        monkeypatch.setattr(data_lock.DATA_LOCK, "held", held)
+        with pytest.raises(data_lock.DataBusy, match="is busy in another"):
             marks.set_favorite(*CARD, True)
 
 
@@ -178,6 +178,15 @@ class TestADamagedFile:
             "catalogue:a": {"favorite": True},
             "catalogue:c": {"own_tags": ["Q1"]},
             "catalogue:d": {"favorite": True}}}
+
+    def test_a_favorite_that_is_a_list_is_damage(self):
+        config.preset_marks_path().write_text(json.dumps({"presets": {
+            "catalogue:a": {"favorite": ["yes"], "own_tags": ["Q1"]}}}))
+        assert shown("remote", "a")["favorite"] is False
+        assert "could not be read" in marks.problem()
+        marks.set_favorite("remote", "b", True)
+        assert copies() == ["preset_marks.damaged-1.json"]
+        assert on_disk()["presets"]["catalogue:a"] == {"own_tags": ["Q1"]}
 
     def test_half_a_character_does_not_block_every_change(self):
         """A lone surrogate is legal in JSON and cannot be saved as UTF-8."""

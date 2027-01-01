@@ -146,7 +146,6 @@ def manifest(**fields):
 
 class TestReadingAManifest:
     @pytest.mark.parametrize("fields, kept", [
-        ({}, []),
         ({"tags": ["kids", "new-in-2028"]}, ["kids", "new-in-2028"]),
         ({"tags": None}, []), ({"tags": "kids"}, []),
         ({"tags": {"a": "b"}}, []),
@@ -158,6 +157,11 @@ class TestReadingAManifest:
     def test_tags_never_make_it_unreadable(self, fields, kept):
         entry = feed.validate_manifest(manifest(**fields))["presets"][0]
         assert entry["tags"] == kept
+
+    def test_a_list_without_any_is_not_one_that_says_there_are_none(self):
+        """htmail 0.1.0 leaves them out of the list it keeps."""
+        entry = feed.validate_manifest(manifest())["presets"][0]
+        assert "tags" not in entry
 
     def test_a_preset_file_with_tags_is_still_refused(self):
         raw = {"name": "N", "version": 1, "subject": "", "theme": {},

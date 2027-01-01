@@ -13,12 +13,13 @@ import hashlib
 import json
 import re
 import ssl
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 from htmail import config, tags
-from htmail.mail.data_lock import DATA_LOCK, LockTimeout
+from htmail.mail.data_lock import data_locked
 from htmail.mail.private_file import write_private
 from htmail.render.document import validate_document
 from htmail.shown import shown
@@ -41,7 +42,6 @@ MAX_SLUG = 64
 # The page searches and draws these at every start. Longer ones are cut.
 MAX_NAME = 200
 MAX_DESCRIPTION = 1000
-LOCK_TIMEOUT = 10.0
 
 
 class FeedError(RuntimeError):
@@ -201,8 +201,11 @@ def validate_manifest(raw) -> dict:
             "revision": revision,
             "file": filename,
             "sha256": digest.strip().lower(),
-            # Only for show, so a bad one is dropped, never an error.
-            "tags": tags.clean(entry.get("tags")),
+            # Only for show, so a bad one is dropped, never an error. Left
+            # out when the entry has none, because the list that htmail 0.1.0
+            # keeps has none either, and that says nothing about the feed.
+            **({"tags": tags.clean(entry["tags"])} if "tags" in entry
+               else {}),
         })
 
     return {"schema": SCHEMA, "updated": str(raw.get("updated", "")),
@@ -229,7 +232,10 @@ def preset_document(raw: dict) -> dict:
 def fetch_manifest(url: str | None = None, opener=None) -> dict:
     url = url or config.feed_url()
     body = _open(url, MANIFEST_MAX, opener)
-    return validate_manifest(_json(body, "the manifest"))
+    manifest = validate_manifest(_json(body, "the manifest"))
+    # From the feed itself, an entry without tags has none.
+    return {**manifest, "presets": [{"tags": [], **entry}
+                                    for entry in manifest["presets"]]}
 
 
 def fetch_preset(entry: dict, manifest_url: str | None = None,
@@ -270,6 +276,11 @@ def fetch_preset(entry: dict, manifest_url: str | None = None,
 
 CHECK_INTERVAL = 24 * 60 * 60
 
+# "checks" counts the checks that were started, and "manifest_check" is the
+# one that the manifest came from.
+_EMPTY = {"last_checked": 0, "manifest": None, "auto_check": True,
+          "ever_installed": False, "checks": 0, "manifest_check": 0}
+
 
 def _flag(value, default: bool) -> bool:
     return value if isinstance(value, bool) else default
@@ -287,16 +298,37 @@ def _number(value, default: float) -> float:
     return value if ok else default
 
 
+def _switched_off_here() -> bool:
+    """Whether this version was told not to check by itself.
+
+    htmail 0.1.0 takes no lock. It can write back a feed.json it read before
+    the switch was turned off, so the answer is kept apart from that file as
+    well. A record that cannot be read counts as off.
+    """
+    try:
+        kept = json.loads(config.feed_settings_path().read_bytes())
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError, RecursionError):
+        return True
+    return not isinstance(kept, dict) or not _auto_check(kept)
+
+
 def read_cache() -> dict:
+    cache = _read_shared_cache()
+    return {**cache,
+            "auto_check": cache["auto_check"] and not _switched_off_here()}
+
+
+def _read_shared_cache() -> dict:
+    """What feed.json says, which htmail 0.1.0 reads and writes too."""
     path = config.feed_cache_path()
     if not path.exists():
-        return {"last_checked": 0, "manifest": None, "auto_check": True,
-                "ever_installed": False}
+        return dict(_EMPTY)
     try:
         cached = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
-        return {"last_checked": 0, "manifest": None, "auto_check": True,
-                "ever_installed": False}
+        return dict(_EMPTY)
     manifest = cached.get("manifest")
     if manifest is not None:
         try:
@@ -314,6 +346,8 @@ def read_cache() -> dict:
         # a corrupted file silently switching network access back on.
         "auto_check": _auto_check(cached),
         "ever_installed": _flag(cached.get("ever_installed"), False),
+        "checks": _number(cached.get("checks"), 0),
+        "manifest_check": _number(cached.get("manifest_check"), 0),
     }
 
 
@@ -324,16 +358,55 @@ def write_cache(**changes) -> dict:
     automatic check was switched off would otherwise write it back on, and a
     file read half-written counts as missing, which is on as well.
     """
-    try:
-        with DATA_LOCK.held(timeout=LOCK_TIMEOUT):
-            cache = {**read_cache(), **changes}
-            write_private(config.feed_cache_path(),
-                          (json.dumps(cache, indent=2) + "\n").encode("utf-8"))
-            return cache
-    except LockTimeout:
-        raise FeedError(
-            "the htmail data directory is busy in another htmail window or "
-            "process; try again in a moment") from None
+    with data_locked():
+        cache = {**read_cache(), **changes}
+        if "auto_check" in changes:
+            # First, so a full disk between the two leaves the checks off,
+            # whichever way the switch was going.
+            _write_json(config.feed_settings_path(),
+                        {"auto_check": changes["auto_check"]})
+        _write_json(config.feed_cache_path(), cache)
+        return cache
+
+
+def _write_json(path, data: dict) -> None:
+    write_private(path, (json.dumps(data, indent=2) + "\n").encode("utf-8"))
+
+
+def begin_check(*, automatic: bool = False) -> int | None:
+    """Record that a check starts now, and return its number.
+
+    None, and no check, if it is an automatic one that is not allowed. The
+    page asked earlier whether it may, and another window can have checked
+    or been told to stop since.
+
+    Recorded before the request, not after it. Recording only successful
+    checks left the 24-hour gate open whenever one failed, so an unreachable
+    feed was contacted again on every start, against the promise of at most
+    one automatic request a day.
+    """
+    with data_locked():
+        cache = read_cache()
+        if automatic and not should_auto_check(cache, time.time()):
+            return None
+        number = max(cache["checks"], cache["manifest_check"]) + 1
+        write_cache(last_checked=int(time.time()), checks=number)
+        return number
+
+
+def finish_check(number: int, manifest: dict) -> dict:
+    """Keep the manifest a check brought and return the one to go by.
+
+    That is the one already kept if a check that started later was faster:
+    the slow one's answer is the older of the two.
+    """
+    with data_locked():
+        cache = read_cache()
+        if cache["manifest"] and cache["manifest_check"] > number:
+            return cache["manifest"]
+        write_cache(last_checked=int(time.time()), manifest=manifest,
+                    manifest_check=number)
+        return manifest
 
 
 def pending(manifest: dict, installed: dict) -> list[dict]:

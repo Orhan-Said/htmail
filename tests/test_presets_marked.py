@@ -137,12 +137,11 @@ class TestWhatAMarkOutlives:
             self, monkeypatch):
         store.save_preset("Note", DOCUMENT)
 
-        def busy(*_):
-            raise marks.MarksError("busy")
-        monkeypatch.setattr(marks, "forget", busy)
+        def full(*_):
+            raise marks.MarksError("full")
+        monkeypatch.setattr(marks, "forget", full)
         store.delete_preset("user:note")
-        store.save_preset("Note", DOCUMENT)
-        assert listed("user:note")["name"] == "Note"
+        assert not store.is_installed("user:note")
 
 
 @pytest.fixture
