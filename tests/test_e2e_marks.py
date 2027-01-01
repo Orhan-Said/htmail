@@ -58,7 +58,8 @@ def saved(tab, preset_id, favorite):
 
 def answer_later(tab, url):
     """Holds back the page's next answer from `url`, which the server has
-    given by then. Later ones pass. release[0]() lets it through."""
+    given by then. Later ones pass. arrived(tab, release)() lets it
+    through."""
     release = []
 
     def handle(route):
@@ -68,6 +69,15 @@ def answer_later(tab, url):
         release.append(lambda: route.fulfill(response=response))
     tab.route(url, handle)
     return release
+
+
+def arrived(tab, held):
+    """The first thing a route put in `held`, waiting for it if need be."""
+    for _ in range(500):
+        if held:
+            return held[0]
+        tab.wait_for_timeout(20)
+    raise AssertionError("the page sent no such request in 10 seconds")
 
 
 def begin(tab, call):
@@ -292,8 +302,7 @@ class TestAnswersThatCrossAMark:
         rail.route("**/favorite", held.append)
         star(rail, "Announcement").click()
         begin(rail, "loadPresetList()")
-        rail.wait_for_timeout(200)
-        held[0].continue_()
+        arrived(rail, held).continue_()
         finished(rail)
         assert star(rail, "Announcement").get_attribute(
             "aria-pressed") == "true"
@@ -301,10 +310,10 @@ class TestAnswersThatCrossAMark:
     def test_a_list_already_on_its_way(self, rail):
         release = answer_later(rail, "**/api/presets")
         begin(rail, "loadPresetList()")
-        rail.wait_for_timeout(200)
+        let_through = arrived(rail, release)
         star(rail, "Announcement").click()
         rail.evaluate("marking")
-        release[0]()
+        let_through()
         finished(rail)
         assert star(rail, "Announcement").get_attribute(
             "aria-pressed") == "true"
@@ -312,11 +321,11 @@ class TestAnswersThatCrossAMark:
     def test_a_check_for_presets_already_on_its_way(self, dialog):
         release = answer_later(dialog, "**/api/feed/check")
         begin(dialog, "checkFeed()")
-        dialog.wait_for_timeout(200)
+        let_through = arrived(dialog, release)
         button = dialog.get_by_role("button", name="Favorite Black Friday")
         button.click()
         dialog.evaluate("marking")
-        release[0]()
+        let_through()
         finished(dialog)
         assert button.get_attribute("aria-pressed") == "true"
         assert dialog.text_content("#feed-status") == "6 available"
@@ -468,8 +477,7 @@ class TestOwnTags:
         add(tagging, "One")
         add(tagging, "Two")
         tagging.keyboard.type("Thr")
-        tagging.wait_for_timeout(100)
-        held[0].continue_()
+        arrived(tagging, held).continue_()
         tagging.wait_for_function(
             "() => document.querySelectorAll('#tags-own .tag').length === 2")
         assert own(tagging) == ["One", "Two"]
@@ -552,7 +560,7 @@ class TestTagsSavedAfterTheDialogMovedOn:
         tagging.route("**/tags", held.append)
         tagging.fill("#tags-input", "Q1")
         tagging.click("#tags-done")
-        tagging.wait_for_timeout(100)
+        arrived(tagging, held)
         tagging.keyboard.press("Escape")
         row(tagging, "Newsletter").locator(".preset-tags").click()
         assert tagging.text_content("#tags-preset") == "Newsletter"

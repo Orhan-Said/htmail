@@ -26,6 +26,32 @@ function markInOrder(path, body) {
   return answer;
 }
 
+/* What is being saved: {kept, waiting}, where kept is what the server last
+   said it has, and waiting how many answers are still to come. */
+const beingSaved = new Map();
+
+/* Saves one value that may be changed again before the answer comes. The
+   page shows what was asked for last. If that is refused, it goes back to
+   what the server has, which an earlier press may have changed. */
+async function saveInStep(key, { now, wanted, save, show, refused }) {
+  const state = beingSaved.get(key) ?? { kept: now, waiting: 0 };
+  beingSaved.set(key, state);
+  state.waiting += 1;
+  show(wanted);
+  let failure = null;
+  try {
+    state.kept = await save(wanted);
+  } catch (err) {
+    failure = err;
+  }
+  state.waiting -= 1;
+  if (state.waiting) return;
+  beingSaved.delete(key);
+  if (!failure) return;
+  show(state.kept);
+  refused(failure);
+}
+
 /* What the server says of the presets, once every mark made so far is in it.
    One made while the answer was on its way is on the page already, and the
    answer would take it off again, so then it is asked for once more. */
@@ -67,21 +93,24 @@ function starButton(entry, id) {
   const star = iconButton("star", "star", `Favorite ${entry.name}`);
   star.dataset.mark = key;
   star.setAttribute("aria-pressed", String(entry.favorite === true));
-  star.addEventListener("click", async () => {
-    const favorite = star.getAttribute("aria-pressed") !== "true";
-    if (!favorite) {
+  star.addEventListener("click", () => {
+    const now = star.getAttribute("aria-pressed") === "true";
+    if (now) {
       rail.filter.keep(key);
       feedState.filter.keep(key);
     }
-    showFavorite(key, favorite);
-    try {
-      await markInOrder(`/api/presets/${id}/favorite`, { favorite });
-    } catch (err) {
-      showFavorite(key, !favorite);
-      const say = document.getElementById("feed-dialog").open
-        ? feedSetStatus : setStatus;
-      say(err.message, "error");
-    }
+    saveInStep(key, {
+      now,
+      wanted: !now,
+      save: async (wanted) => (await markInOrder(
+        `/api/presets/${id}/favorite`, { favorite: wanted })).favorite,
+      show: (favorite) => showFavorite(key, favorite),
+      refused: (err) => {
+        const say = document.getElementById("feed-dialog").open
+          ? feedSetStatus : setStatus;
+        say(err.message, "error");
+      },
+    });
   });
   return star;
 }

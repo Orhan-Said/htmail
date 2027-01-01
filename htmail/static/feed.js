@@ -3,7 +3,8 @@
    The app makes no request here until the user asks for one. Once they have
    installed something, boot() checks quietly at most once a day. */
 
-const feedState = { available: [], url: "", autoCheck: true,
+const feedState = { available: [], shown: [],   // all, and what the filter leaves
+                    url: "", autoCheck: true,
                     everInstalled: false, lastChecked: 0,
                     shouldCheck: false,
                     // What the person ticked, unticked, opened or closed.
@@ -20,7 +21,8 @@ function feedSetStatus(message, kind = "") {
 }
 
 /* The feed has far more than anybody installs. What they have looked at and
-   left is not news, so it is remembered here and not announced again. */
+   left is not news, so it is remembered here and not announced again. What
+   the filter hid, they have not looked at. */
 const FEED_SEEN_KEY = "htmail-feed-seen";
 
 function readFeedSeen() {
@@ -34,7 +36,7 @@ function readFeedSeen() {
 
 function noteFeedSeen() {
   feedState.seen = new Set(
-    [...feedState.seen, ...feedState.available.map((e) => e.id)]);
+    [...feedState.seen, ...feedState.shown.map((e) => e.id)]);
   try {
     localStorage.setItem(FEED_SEEN_KEY, JSON.stringify([...feedState.seen]));
   } catch (err) {
@@ -168,6 +170,9 @@ function renderFeedList() {
   list.textContent = "";
   feedState.filter.show(feedState.available.length > 0);
   const shown = feedState.filter.narrow(feedState.available);
+  feedState.shown = shown;
+  if (document.getElementById("feed-dialog").open) noteFeedSeen();
+  else renderFeedBanner();
 
   if (!feedState.available.length) {
     const empty = document.createElement("p");
@@ -186,20 +191,33 @@ function renderFeedList() {
   showFeedChoices();
 }
 
+/* A tick is for the offer it was made on. Once that is gone, or is an
+   update no more but a new preset, the next one starts from the default. */
+function choicesThatStand(available) {
+  const kinds = (entries) => new Map(entries.map((e) => [e.id, e.kind]));
+  const before = kinds(feedState.available);
+  const after = kinds(available);
+  return new Map([...feedState.choices].filter(([id]) =>
+    after.has(id) && after.get(id) === before.get(id)));
+}
+
+function showAutoCheck(on) {
+  document.getElementById("feed-auto").checked = on;
+}
+
 function applyFeedState(data) {
+  const available = data.available ?? feedState.available;
   Object.assign(feedState, {
-    available: data.available ?? feedState.available,
+    choices: choicesThatStand(available),
+    available,
     url: data.url ?? feedState.url,
     autoCheck: data.auto_check ?? feedState.autoCheck,
     everInstalled: data.ever_installed ?? feedState.everInstalled,
     lastChecked: data.last_checked ?? feedState.lastChecked,
     shouldCheck: data.should_check ?? false,
   });
-  if (document.getElementById("feed-dialog").open) noteFeedSeen();
-  else renderFeedBanner();
   renderFeedList();
-  const auto = document.getElementById("feed-auto");
-  if (auto) auto.checked = feedState.autoCheck;
+  if (!beingSaved.has("auto-check")) showAutoCheck(feedState.autoCheck);
   const source = document.getElementById("feed-source");
   if (source && feedState.url) source.textContent = `Source: ${feedState.url}`;
 }
@@ -208,19 +226,24 @@ async function loadFeedStatus() {
   applyFeedState(await askWithMarks("/api/feed"));
 }
 
-async function checkFeed({ quiet = false } = {}) {
+/* An automatic check is one nobody pressed a button for. The server makes it
+   only if that is still allowed, and otherwise says how things stand. */
+async function checkFeed({ quiet = false, automatic = false } = {}) {
   if (!quiet) feedSetStatus("Checking...");
   try {
     const before = marking;
     await before;
-    const result = await api("/api/feed/check", { method: "POST" });
-    feedState.lastChecked = Date.now() / 1000;
+    const result = await api("/api/feed/check", {
+      method: "POST",
+      body: JSON.stringify({ automatic }),
+    });
     // As in askWithMarks, but without going to the feed a second time.
     applyFeedState(marking === before
       ? result : await askWithMarks("/api/feed"));
+    await loadPresetList();     // what is installed may have new tags
     if (!quiet) {
-      feedSetStatus(result.available.length
-        ? `${result.available.length} available`
+      feedSetStatus(feedState.available.length
+        ? `${feedState.available.length} available`
         : "Everything is up to date.", "good");
     }
   } catch (err) {
@@ -257,6 +280,27 @@ async function installSelected() {
   }
 }
 
+/* In order with the marks, so that a status asked for before this was saved
+   is asked for again and cannot turn the switch back. */
+function saveAutoCheck(wanted) {
+  return saveInStep("auto-check", {
+    now: feedState.autoCheck,
+    wanted,
+    save: async (on) => {
+      const kept = (await markInOrder(
+        "/api/feed/settings", { auto_check: on })).auto_check;
+      feedState.autoCheck = kept;
+      return kept;
+    },
+    show: showAutoCheck,
+    refused: (err) => {
+      feedSetStatus(err.message, "error");
+      // It may be off all the same: that is saved first, in a file of its own.
+      loadFeedStatus().catch(() => {});
+    },
+  });
+}
+
 function wireFeed() {
   const dialog = document.getElementById("feed-dialog");
   feedState.seen = readFeedSeen();
@@ -284,18 +328,13 @@ function wireFeed() {
     .addEventListener("click", () => checkFeed());
   document.getElementById("feed-install")
     .addEventListener("click", installSelected);
-  document.getElementById("feed-auto").addEventListener("change", async (e) => {
-    await api("/api/feed/settings", {
-      method: "POST",
-      body: JSON.stringify({ auto_check: e.target.checked }),
-    });
-    feedState.autoCheck = e.target.checked;
-  });
+  document.getElementById("feed-auto")
+    .addEventListener("change", (e) => saveAutoCheck(e.target.checked));
 }
 
 async function maybeAutoCheck() {
   // The server decides. Duplicating the rule here meant the tested Python
   // was dead code and the rule that actually ran had no tests at all.
   if (!feedState.shouldCheck) return;
-  await checkFeed({ quiet: true });
+  await checkFeed({ quiet: true, automatic: true });
 }

@@ -68,6 +68,7 @@ async function changeTags(change) {
       `/api/presets/${id}/tags`, change);
     markPresets(key, { own_tags: own });
     renderPresets();
+    renderFeedList();     // an update offered there has them too
     if (isTagging(id)) {
       drawTags();
       tagsSetStatus("");
