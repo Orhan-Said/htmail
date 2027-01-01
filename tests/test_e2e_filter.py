@@ -11,6 +11,7 @@ pytest.importorskip("playwright.sync_api", reason="playwright is not installed")
 
 from htmail import app as app_module
 from htmail import marks, store
+from htmail import tags as vocabulary
 from tests import test_e2e
 from tests.feed_packs import build, write_big_pack, write_preset
 from tests.feed_server import MANIFEST_URL, directory_opener
@@ -108,6 +109,12 @@ def chips(tab, scope=FEED):
 @pytest.mark.parametrize("written, compared", LETTERS)
 def test_the_page_compares_letters_as_the_server_does(page, written, compared):
     assert page.evaluate("t => foldText(t)", written) == compared
+
+
+@pytest.mark.parametrize("one", [
+    "Caf\u00e9", "Cafe\u0301", "IŞIQ", "ışıq", "I\u0307lk", "Q-1", "ΟΔΟΣ"])
+def test_the_page_tells_own_tags_apart_as_the_server_does(page, one):
+    assert page.evaluate("ownTagKey", one) == vocabulary.own_key(one)
 
 
 def test_thousands_of_accents_take_the_page_no_time(page):

@@ -22,7 +22,7 @@ function foldText(text) {
 
 /* Two spellings of one of the person's own tags, as tags.own_key does it. */
 function ownTagKey(tag) {
-  return tag.replace(/[İIı]/g, "i").toLowerCase();
+  return tag.normalize("NFC").replace(/[İIı]/g, "i").toLowerCase();
 }
 
 /* A tag this version has no words for: "easter-egg" is "Easter egg". */

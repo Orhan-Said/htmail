@@ -48,6 +48,13 @@ _BIDI = frozenset("\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069")
 _ONE_I = str.maketrans({"İ": "i", "I": "i", "ı": "i"})
 
 
+# Letters and symbols that are drawn as nothing: Hangul fillers and the empty
+# Braille pattern.
+_BLANK = frozenset("\u115f\u1160\u3164\uffa0\u2800")
+# Normalizing far more characters than this takes seconds.
+_LONG = 1000
+
+
 class TagError(ValueError):
     pass
 
@@ -83,13 +90,16 @@ def own_tag(typed) -> str:
     if not isinstance(typed, str):
         raise TagError("a tag must be text")
     too_long = TagError(f"a tag can have at most {MAX_OWN_TAG} characters")
-    if len(typed) > 1000:       # normalizing far more than that takes seconds
+    if len(typed) > _LONG:
         raise too_long
     spaced = " ".join(unicodedata.normalize("NFC", typed).split())
-    kept = "".join(c for c in spaced if c not in _BIDI
-                   and unicodedata.category(c) not in ("Cc", "Cs")).strip()
+    visible = "".join(c for c in spaced if c not in _BIDI
+                      and unicodedata.category(c) not in ("Cc", "Cs"))
+    kept = " ".join(visible.split())
     # Joiners belong inside a word in Persian, and alone they are nothing.
-    if all(unicodedata.category(c) == "Cf" for c in kept):
+    # Neither is an accent with no letter to be on.
+    if all(c in _BLANK or unicodedata.category(c) == "Cf"
+           or unicodedata.category(c)[0] in "ZM" for c in kept):
         raise TagError("a tag cannot be empty")
     if len(kept) > MAX_OWN_TAG:
         raise too_long
@@ -97,8 +107,10 @@ def own_tag(typed) -> str:
 
 
 def own_key(tag: str) -> str:
-    """What two spellings of one tag share: capitals do not make another."""
-    return tag.translate(_ONE_I).lower()
+    """What two spellings of one tag share. Capitals do not make another, and
+    neither does an accent written apart from its letter."""
+    whole = tag if len(tag) > _LONG else unicodedata.normalize("NFC", tag)
+    return whole.translate(_ONE_I).lower()
 
 
 def changed_own(current: list[str], *, add=(), remove=()) -> list[str]:

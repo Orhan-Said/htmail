@@ -104,6 +104,20 @@ class TestThePersonsOwnTags:
             tags.own_tag("a" + "\u0344" * 60_000 + "\u0323" * 60_000)
         assert time.perf_counter() - began < 1
 
+    @pytest.mark.parametrize("typed", [
+        "\u200b", "\u200b \u200b", "\u200d\u3000\u200c", "\x07 \x07",
+        "\u202e \u2066", "\u3164", "\u115f\u1160", "\uffa0 \u200b",
+        "\u2800\u2800", "\u034f", "\ufe0f", "\u0301"])
+    def test_one_that_nobody_can_see_is_refused(self, typed):
+        with pytest.raises(tags.TagError, match="a tag cannot be empty"):
+            tags.own_tag(typed)
+
+    @pytest.mark.parametrize("typed, kept", [
+        ("a \u202e b", "a b"), ("a \x07 b", "a b"), ("a\tb\nc", "a b c"),
+        ("\u202e a", "a")])
+    def test_what_is_left_out_leaves_no_double_space(self, typed, kept):
+        assert tags.own_tag(typed) == kept
+
     def test_half_a_character_is_dropped(self):
         """A lone surrogate is legal in JSON and cannot be saved as UTF-8."""
         assert tags.own_tag("a\ud800b") == "ab"
@@ -118,6 +132,23 @@ class TestThePersonsOwnTags:
         ("resume", "résumé"), ("seker", "şəkər"), ("q1", "q2")])
     def test_different_tags(self, one, other):
         assert tags.own_key(one) != tags.own_key(other)
+
+
+class TestOneTagWrittenInTwoWays:
+    """An accent can be one character with its letter or one of its own."""
+    whole, apart = "Caf\u00e9", "Cafe\u0301"
+
+    def test_they_are_one_tag(self):
+        assert tags.own_key(self.whole) == tags.own_key(self.apart)
+
+    def test_either_takes_the_other_off(self):
+        assert tags.changed_own([self.whole], remove=[self.apart]) == []
+        assert tags.changed_own([self.apart], remove=[self.whole]) == []
+
+    def test_a_huge_one_is_compared_at_once(self):
+        began = time.perf_counter()
+        tags.own_key("a" + "\u0344" * 60_000 + "\u0323" * 60_000)
+        assert time.perf_counter() - began < 1
 
 
 class TestChangingThem:

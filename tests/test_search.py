@@ -94,6 +94,25 @@ class TestTags:
     def test_any_of_one_kind_and_each_kind(self, wanted, slugs):
         assert found(tags=wanted) == slugs
 
+    def test_a_hyphen_is_a_space_only_in_a_tag_that_comes_with_a_preset(self):
+        """"Q-1" and "Q 1" are two tags of the person's own, and the page
+        shows them as two."""
+        entries = [preset("hyphen", "A", own_tags=["Q-1"]),
+                   preset("space", "B", own_tags=["Q 1"]),
+                   preset("card", "C", tags=["thank-you"]),
+                   preset("own", "D", own_tags=["Thank-you"])]
+
+        def slugs(tag):
+            return [p["slug"] for p in search.select(entries, tags=[tag])]
+        assert slugs("q-1") == ["hyphen"]
+        assert slugs("Q 1") == ["space"]
+        assert slugs("thank you") == ["card"]
+        assert slugs("thank-you") == ["card", "own"]
+
+    def test_an_accent_written_apart_finds_the_same_tag(self):
+        entries = [preset("cafe", "A", own_tags=["Caf\u00e9"])]
+        assert search.select(entries, tags=["cafe\u0301"]) == entries
+
     def test_a_tag_that_is_nowhere_is_an_error(self):
         with pytest.raises(ValueError, match="no preset is tagged 'chrismas'"):
             found(tags=["red", "chrismas"])

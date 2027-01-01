@@ -42,25 +42,31 @@ def _haystack(entry: dict) -> str:
 
 
 def _key(tag: str) -> str:
-    """"Thank you" and "thank-you" are one tag to whoever asks for it."""
+    """"Thank you" and "thank-you" are one tag to whoever asks for it, when
+    it comes with a preset. Of the person's own, "Q 1" and "Q-1" are two."""
     return vocabulary.own_key(tag).replace("-", " ")
 
 
 _FACETS = {_key(tag): facet for tag, facet in vocabulary.FACET_OF.items()}
 
 
-def _by_facet(wanted, entries) -> dict[str, set[str]]:
-    used = {_key(tag) for e in entries for tag in e["tags"]}
-    own = {_key(tag) for e in entries for tag in e["own_tags"]}
-    groups: dict[str, set[str]] = {}
+def _keys(entry: dict) -> set[tuple[str, str]]:
+    """What an entry's tags are found by, and which kind each one is."""
+    return ({("given", _key(tag)) for tag in entry["tags"]}
+            | {("own", vocabulary.own_key(tag)) for tag in entry["own_tags"]})
+
+
+def _by_facet(wanted, entries) -> dict[str, set[tuple[str, str]]]:
+    used = set().union(*map(_keys, entries))
+    groups: dict[str, set[tuple[str, str]]] = {}
     for tag in wanted:
-        key = _key(tag)
-        if key not in _FACETS and key not in used | own:
+        given, own = ("given", _key(tag)), ("own", vocabulary.own_key(tag))
+        if given[1] not in _FACETS and not {given, own} & used:
             raise ValueError(
                 f"no preset is tagged {tag!r}; the tags are "
                 + ", ".join(sorted(vocabulary.KNOWN)))
-        facet = _FACETS.get(key, "more" if key in used else "own")
-        groups.setdefault(facet, set()).add(key)
+        facet = _FACETS.get(given[1], "more" if given in used else "own")
+        groups.setdefault(facet, set()).update((given, own))
     return groups
 
 
@@ -71,8 +77,7 @@ def select(entries: list[dict], *, search: str = "", tags=(),
     facets = _by_facet(tags, entries).values()
 
     def matches(entry):
-        text = _haystack(entry)
-        has = {_key(tag) for tag in [*entry["tags"], *entry["own_tags"]]}
+        text, has = _haystack(entry), _keys(entry)
         return ((entry["favorite"] or not favorites_only)
                 and all(has & facet for facet in facets)
                 and all(word in text for word in words))
