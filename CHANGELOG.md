@@ -41,6 +41,33 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ### Changed
 
+- Some lists that 0.1.0 sent to the right people are now refused: a recipient
+  without a domain (`bob`), text after `<address>`, a comment before an address
+  or with another address in it, a backslash in quotes around a whole address,
+  a backslash in quotes before the `@` that is not in front of a quote or
+  another backslash (`"ann\@home"@example.com`), spaces around the `@`, `=?` in
+  a name or an address, which can start a name in its encoded form
+  (`=?utf-8?...?=`), and a group without its closing semicolon. A name with a
+  comma, semicolon, colon or `@` in it needs quotes:
+  `"Doe, John" <john@example.com>`.
+- A pasted link is refused, also one without `https:`. Examples are
+  `mailto:ann@example.com`, `sip:ann@example.com;`,
+  `https://example.com/@ann.example` and `example.com/people/ann@example.org`.
+  A group or an address that only looks like one needs quotes:
+  `"IM": ann@example.com;` and `"ann.lee/office"@example.com`.
+- Invisible characters that change the direction of text (U+202A to U+202E and
+  U+2066 to U+2069) are refused in a list, because they can make an address
+  read backwards. Names in Hebrew and Arabic work as before.
+- An address over the limits that email sets is refused before anything is
+  sent: one of more than 254 bytes, or with a domain that has a part longer
+  than 63 characters or a hyphen at the start or end of one.
+- A name that is an address has to be the address it stands next to.
+  `Ann@example.com <ann@example.com>` went to the name in 0.1.0, and is now
+  refused with the form that works:
+  `"Ann@example.com" <ann@example.com>`.
+- The members of a group such as `Team: ann@example.com, bob@example.com;` are
+  listed one by one in the header, and the group's name is not sent. Mail
+  programs could misread a long group and lose someone in a reply to all.
 - New presets start unticked in Get more. Updates still start ticked.
 - Get more, and the presets you downloaded, are listed by name.
 - Checking for presets again keeps what you ticked in Get more.
@@ -51,6 +78,25 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ### Fixed
 
+- To, Cc and Bcc could lose, add or change a recipient and still be reported
+  as sent. `a@x.com; b@x.com` went to the first address only,
+  `Doe, John <j@x.com>` also went to `Doe`, and `"DOMAIN\bob"@example.com`
+  went to `DOMAINbob@example.com`. htmail now sends to exactly the addresses
+  typed, or refuses the list and says what to change. Reply-To follows the
+  same rules.
+- In Chrome the To field changed some addresses while they were typed:
+  `ann@straße.de` became `ann@strasse.de`, which is another domain. It now
+  keeps what is typed.
+- On older versions of Python the message details showed a space inside a long
+  name with non-ASCII characters in To, Cc or Reply-To, where the email had
+  none.
+- A Reply-To address with non-ASCII characters could be written in a form that
+  mail programs cannot read, when every other address was plain ASCII.
+- A long name with non-ASCII characters in To, Cc or Reply-To could arrive
+  damaged when htmail ran on Python 3.12. htmail now writes these headers
+  itself, in the same bytes on every version of Python.
+- An address with stray dots, such as `a..b@example.com`, is sent as
+  `"a..b"@example.com`, the only form of it that is valid in an email.
 - A preset can be deleted from the keyboard. Delete was not a button, so it
   could only be clicked. When deleting fails, the app now says so.
 - A name over 200 characters or a description over 1,000 in a feed is cut, so

@@ -26,6 +26,8 @@ from email.parser import BytesParser
 from email.policy import default as default_policy
 from email.utils import formatdate, getaddresses
 
+from htmail.mail.address_header import AddressPolicy
+from htmail.mail.recipients import CONTROL, MessageError, parse_recipients
 from htmail.render.document import render_document
 from htmail.render.text import render_text
 
@@ -38,12 +40,9 @@ MAX_MESSAGE_ID = 250
 # RFC 5322 msg-id, restricted to printable ASCII with no angle brackets, no
 # whitespace and exactly one @. Strict on purpose: it goes into a header.
 MESSAGE_ID = re.compile(r"\A<[!-;=?A-~]+@[!-;=?A-~]+>\Z")
-# C0, DEL and C1: Unicode category Cc.
-CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
-
-
-class MessageError(ValueError):
-    pass
+# Each header that holds a typed list: its option, and its name in messages.
+LISTS = {"To": ("to", "the recipient list"), "Cc": ("cc", "cc"),
+         "Bcc": ("bcc", "bcc"), "Reply-To": ("reply_to", "reply-to")}
 
 
 def _bounded(value, limit, field):
@@ -218,12 +217,16 @@ def _seal_boundaries(msg) -> None:
         part.set_boundary(f"htmail-{token}")
 
 
+def _typed_lists(options) -> dict[str, list]:
+    return {header: parse_recipients(
+                _bounded(options.get(key), MAX_ADDRESS_FIELD, field),
+                field, header)
+            for header, (key, field) in LISTS.items()}
+
+
 def build_message(doc, options, inline_images=(), attachments=()):
-    # Bounded before .strip(), not after: a non-string recipient reached
-    # .strip() first and came back as an unhandled 500 instead of a 400.
-    to = _bounded(options.get("to"), MAX_ADDRESS_FIELD,
-                  "the recipient list").strip()
-    if not to:
+    lists = _typed_lists(options)
+    if not lists["To"]:
         raise MessageError("a recipient is required")
 
     from_addr = _bounded(options.get("from_addr"), MAX_ADDRESS_FIELD,
@@ -239,16 +242,15 @@ def build_message(doc, options, inline_images=(), attachments=()):
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = _message_id(options.get("message_id"), from_addr)
     msg["From"] = sender
-    msg["To"] = to
-    if options.get("cc"):
-        msg["Cc"] = _bounded(options["cc"], MAX_ADDRESS_FIELD, "cc")
-    if options.get("bcc"):
-        msg["Bcc"] = _bounded(options["bcc"], MAX_ADDRESS_FIELD, "bcc")
+    for name in ("To", "Cc", "Bcc"):
+        if lists[name]:
+            msg[name] = lists[name]
+    # undisclosed-recipients:; is a To, but someone has to get the message.
+    if not envelope(msg)[1]:
+        raise MessageError("a recipient is required")
     msg["Subject"] = _bounded(options.get("subject", ""), MAX_SUBJECT,
                               "the subject")
-    # The one caller-supplied header the bounds were written for and missed.
-    msg["Reply-To"] = _bounded(options.get("reply_to"), MAX_ADDRESS_FIELD,
-                               "reply-to").strip() or from_addr
+    msg["Reply-To"] = lists["Reply-To"] or from_addr
 
     parent = _bounded(options.get("in_reply_to", ""), MAX_ADDRESS_FIELD,
                       "the message id").strip()
@@ -289,20 +291,29 @@ def build_message(doc, options, inline_images=(), attachments=()):
     return msg
 
 
+def _addresses(msg, *names) -> list[str]:
+    return [address.addr_spec for name in names
+            for header in msg.get_all(name, [])
+            for address in header.addresses]
+
+
 def envelope(msg) -> tuple[str, list[str]]:
-    """SMTP MAIL FROM and RCPT TO, worked out the way smtplib does it.
+    """SMTP MAIL FROM and RCPT TO. The recipients are the addresses that the
+    headers were written from, not found again in their text.
 
     Bcc lives here and nowhere else: it is a recipient, not a header.
     """
     sender = getaddresses([str(msg["Sender"] or msg["From"])])[0][1]
-    fields = [str(v) for name in ("To", "Cc", "Bcc")
-              for v in msg.get_all(name, [])]
-    return sender, [addr for _, addr in getaddresses(fields) if addr]
+    return sender, _addresses(msg, "To", "Cc", "Bcc")
 
 
 def needs_smtputf8(msg) -> bool:
+    """Whether an address in the message is not ASCII. Reply-To counts too:
+    without SMTPUTF8 there is no way to write such an address in a header,
+    and Python writes a broken one or, from 3.15 on, fails."""
     sender, recipients = envelope(msg)
-    return not "".join([sender, *recipients]).isascii()
+    replies = _addresses(msg, "Reply-To")
+    return not "".join([sender, *recipients, *replies]).isascii()
 
 
 def wire_bytes(msg) -> bytes:
@@ -310,11 +321,13 @@ def wire_bytes(msg) -> bytes:
 
     Mirrors smtplib.SMTP.send_message, which the transport no longer calls,
     so that details, the size report and the socket all read one value.
+    AddressPolicy also writes To, Cc and Reply-To in the read back of a typed
+    list, so what is checked there is what is sent.
     """
     stripped = copy.copy(msg)   # __delitem__ rebinds _headers; msg is intact
     del stripped["Bcc"]
     del stripped["Resent-Bcc"]
-    policy = msg.policy.clone(utf8=True) if needs_smtputf8(msg) else msg.policy
+    policy = AddressPolicy(utf8=needs_smtputf8(msg))
     with io.BytesIO() as buffer:
         BytesGenerator(buffer, policy=policy).flatten(stripped,
                                                       linesep="\r\n")
@@ -338,15 +351,24 @@ def message_details(msg) -> dict:
     Curating a handful of headers from the object hid the MIME headers,
     Date and Message-ID, and measured a size with LF line endings that the
     server never sees.
+
+    Only the text of To, Cc and Reply-To is the message's own. Python's
+    parser drops the quotes of "a..b"@example.com, and on 3.11 and 3.12 it
+    puts a space into a long name, so its text is not what was sent. That
+    the bytes hold these people is already proved: parse_recipients has read
+    each typed list back from the bytes that wire_bytes writes for it, and
+    _from_header the From address, which is the Reply-To if none is typed.
     """
     raw = wire_bytes(msg)
     sent = BytesParser(policy=default_policy).parsebytes(raw)
+    lines = [[name, str(msg[name] if name in ("To", "Cc", "Reply-To")
+                        else value)] for name, value in sent.items()]
     _, recipients = envelope(msg)
     return {
-        "headers": {name: str(value) for name, value in sent.items()},
+        "headers": dict(lines),
         # The same headers as pairs, because JSON object order does not
         # survive jsonify: it sorts keys, and the dialog showed them sorted.
-        "header_lines": [[name, str(value)] for name, value in sent.items()],
+        "header_lines": lines,
         "bcc": str(msg["Bcc"] or ""),
         "recipients": recipients,
         "message_id": str(sent["Message-ID"]),
