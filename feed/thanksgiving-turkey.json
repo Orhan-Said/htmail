@@ -1,0 +1,73 @@
+{
+  "name": "Thanksgiving: The turkey",
+  "description": "Dinner invitation.",
+  "version": 1,
+  "subject": "Come hungry on Thursday",
+  "theme": {
+    "accent": "#8c2a14",
+    "text": "#3f1c05",
+    "muted": "#66390f",
+    "bg": "#f6c078",
+    "canvas": "#f6c078",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-turkey-450.png",
+        "alt": "A golden roast turkey on a platter",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Come hungry on Thursday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "25 November, food at four",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The turkey is larger than the oven and we are choosing to be calm. Bring a dish, a story or an extra chair. Leftovers go home with whoever washes up.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "I am coming",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-leaves-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

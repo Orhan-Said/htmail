@@ -1,0 +1,66 @@
+{
+  "name": "Easter: Hot cross buns",
+  "description": "Bakery opening hours.",
+  "version": 1,
+  "subject": "Hot cross buns from six",
+  "theme": {
+    "accent": "#8a2c0a",
+    "text": "#3f2304",
+    "muted": "#67430f",
+    "bg": "#f8ca62",
+    "canvas": "#f8ca62",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Hot cross buns from six",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-buns-440.png",
+        "alt": "A pile of buttered hot cross buns",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We bake them only once a year, and only until they are gone. Doors open at six on Good Friday, 26 March. The queue is friendly and there is coffee for it.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Order ahead",
+        "href": "https://example.com/buns",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-eggs-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Mother's Day: Handmade card",
+  "description": "School or nursery event.",
+  "version": 1,
+  "subject": "A secret meeting about Sunday",
+  "theme": {
+    "accent": "#a0295f",
+    "text": "#1c2660",
+    "muted": "#4a5589",
+    "bg": "#d5dcfb",
+    "canvas": "#d5dcfb",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-card-400.png",
+        "alt": "A handmade card with paper flowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "A secret meeting about Sunday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Thursday 6 May, 3 pm, art room",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Every child makes a card and a paper flower. Fathers, aunts and grandparents are welcome to help with scissors. Do not tell the person it is for.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Come and help",
+        "href": "https://example.com/art",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-pencils-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

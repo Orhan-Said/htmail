@@ -1,0 +1,73 @@
+{
+  "name": "New Year: Popped cork",
+  "description": "Restaurant or wine offer.",
+  "version": 1,
+  "subject": "New Year's Eve dinner, a few tables left",
+  "theme": {
+    "accent": "#a8432a",
+    "text": "#ffffff",
+    "muted": "#bfdcd2",
+    "bg": "#0e4638",
+    "canvas": "#0e4638",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-champagne-420.png",
+        "alt": "A champagne bottle popping its cork",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The last dinner of the year",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "31 December, seatings at 7 and 9:30",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Six courses and a glass of something cold at midnight. The late seating gets the terrace and the view.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Reserve a table",
+        "href": "https://example.com/book",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-corks-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

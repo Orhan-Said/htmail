@@ -1,0 +1,73 @@
+{
+  "name": "Easter: Carrot patch",
+  "description": "Restaurant or farm shop.",
+  "version": 1,
+  "subject": "Easter lunch, straight from the ground",
+  "theme": {
+    "accent": "#b04318",
+    "text": "#ffffff",
+    "muted": "#c2dfcd",
+    "bg": "#1d5538",
+    "canvas": "#1d5538",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-carrots-440.png",
+        "alt": "A bunch of orange, yellow and purple carrots",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Lunch, straight from the ground",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Easter Sunday, noon to four",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Roast lamb or roast roots, spring greens and a carrot cake that has its own following. Long tables, no rush.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Save us a table",
+        "href": "https://example.com/book",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-pansies-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

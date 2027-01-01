@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Ball game",
+  "description": "Community or company game.",
+  "version": 1,
+  "subject": "Us against Accounting",
+  "theme": {
+    "accent": "#12275a",
+    "text": "#ffffff",
+    "muted": "#cde8d6",
+    "bg": "#26683f",
+    "canvas": "#26683f",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Us against Accounting",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-baseball-430.png",
+        "alt": "A baseball glove, ball and bat",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 3 July, first pitch at 11",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "They have won three years in a row and they will not stop talking about it. We need nine players and a loud crowd.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Put me on the team",
+        "href": "https://example.com/team",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-stars-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you would rather keep score.",
+        "align": "center"
+      }
+    ]
+  }
+}

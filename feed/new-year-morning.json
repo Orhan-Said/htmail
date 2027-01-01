@@ -1,0 +1,65 @@
+{
+  "name": "New Year: The morning after",
+  "description": "Opening hours or a quiet hello.",
+  "version": 1,
+  "subject": "We are back on 4 January",
+  "theme": {
+    "accent": "#1a5f8a",
+    "text": "#123447",
+    "muted": "#3b6277",
+    "bg": "#cbe6f3",
+    "canvas": "#cbe6f3",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-confetti-morning-836.png",
+        "alt": "A mug of coffee beside a party hat",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Slow start, on purpose",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We are drinking coffee and sweeping up confetti until Monday 4 January. Orders placed before then go out that morning.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Need something urgent? [Write to us](https://example.com/help) and one of us will see it.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-streamers-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

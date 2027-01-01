@@ -1,0 +1,73 @@
+{
+  "name": "New Year: Alarm clock",
+  "description": "New year offer or launch.",
+  "version": 1,
+  "subject": "New year, new start: 30% off until 10 January",
+  "theme": {
+    "accent": "#a3161c",
+    "text": "#2b1a02",
+    "muted": "#5e4508",
+    "bg": "#ffd034",
+    "canvas": "#ffd034",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Wake up, it is a new year",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-confetti-clock-866.png",
+        "alt": "A red alarm clock ringing at twelve",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "30% off every course until 10 January",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Pick the thing you said you would learn last year. Start any time, go at your own pace, and keep the materials for good.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Pick a course",
+        "href": "https://example.com/courses",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-confetti-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

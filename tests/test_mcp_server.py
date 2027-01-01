@@ -138,11 +138,11 @@ class TestToolList:
 
 
 class TestPresets:
-    def test_lists_the_ten_builtins(self):
+    def test_lists_the_nineteen_builtins(self):
         ids = {p["id"] for p in payload(call("list_presets"))["presets"]}
         assert {"builtin:newsletter", "builtin:follow-up",
                 "builtin:plain"} <= ids
-        assert len([i for i in ids if i.startswith("builtin:")]) == 10
+        assert len([i for i in ids if i.startswith("builtin:")]) == 19
 
     def test_gets_a_document(self):
         doc = payload(call("get_preset", {"preset_id": "builtin:plain"}))

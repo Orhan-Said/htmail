@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Black candles",
+  "description": "Dinner party or restaurant.",
+  "version": 1,
+  "subject": "Dinner for thirteen",
+  "theme": {
+    "accent": "#6d1230",
+    "text": "#3a140c",
+    "muted": "#653629",
+    "bg": "#f2c4a6",
+    "canvas": "#f2c4a6",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Dinner for thirteen",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-candelabra-330.png",
+        "alt": "A silver candelabra with dripping black candles",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 31 October, 7:30 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "One long table, five courses, black rice, blood orange and no electric light. We seat twelve guests. We never ask who the thirteenth is.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Take a chair",
+        "href": "https://example.com/dinner",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkin-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

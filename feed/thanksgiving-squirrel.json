@@ -1,0 +1,76 @@
+{
+  "name": "Thanksgiving: Squirrel",
+  "description": "Personal thank you note.",
+  "version": 1,
+  "subject": "Things I am storing up for winter",
+  "theme": {
+    "accent": "#99400f",
+    "text": "#17333d",
+    "muted": "#446069",
+    "bg": "#cfe3ea",
+    "canvas": "#cfe3ea",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-squirrel-340.png",
+        "alt": "A red squirrel holding an acorn",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Things I am storing up",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear friends,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Before it gets cold, a short list of what I am grateful for: the Sunday calls, the borrowed ladder, the soup on the doorstep in March. I noticed all of it.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "See you by the fire.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Wren",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/thx-leaves-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

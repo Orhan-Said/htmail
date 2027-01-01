@@ -1,0 +1,73 @@
+{
+  "name": "School: School play",
+  "description": "School play or drama club.",
+  "version": 1,
+  "subject": "The curtain goes up on Friday",
+  "theme": {
+    "accent": "#8c5610",
+    "text": "#ffffff",
+    "muted": "#f3c6d0",
+    "bg": "#7a1230",
+    "canvas": "#7a1230",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-theatre-420.png",
+        "alt": "Comedy and tragedy masks against a velvet curtain",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The curtain goes up on Friday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "19 and 20 November, 6:30 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "A Midsummer Night's Dream, slightly shortened, with one real dog. The cast has been rehearsing since September and the donkey head finally fits.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Get tickets",
+        "href": "https://example.com/play",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-roses-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

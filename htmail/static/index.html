@@ -6,6 +6,9 @@
 <title>htmail</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fdfcfa'/%3E%3Cpath d='M1 4h14v8H1z' fill='none' stroke='%23003da5' stroke-width='1.5'/%3E%3Cpath d='M1 4l7 5 7-5' fill='none' stroke='%23c8102e' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/groups.css">
+<link rel="stylesheet" href="/static/presets.css">
+<link rel="stylesheet" href="/static/filter.css">
 <link rel="stylesheet" href="/static/sheets.css">
 <script>
   // Runs before first paint. Without it the page renders light and then
@@ -38,6 +41,8 @@
 
     <section class="rail-section">
       <h2 class="label">Presets</h2>
+      <div id="preset-filter"></div>
+      <p id="preset-notice" class="note note-warn" hidden></p>
       <div id="preset-list" class="preset-list"></div>
       <p id="feed-banner" class="feed-banner" hidden>
         <span id="feed-banner-text"></span>
@@ -131,17 +136,43 @@
 <dialog id="feed-dialog" class="sheet">
   <h2 class="sheet-title">More presets</h2>
   <p id="feed-source" class="note"></p>
-  <div id="feed-list" class="feed-list"></div>
+  <div id="feed-filter"></div>
+  <div id="feed-main" class="feed-main">
+    <div id="feed-list" class="feed-list"></div>
+  </div>
+  <p id="feed-hidden" class="note" hidden></p>
   <label class="field checkline" style="margin-top:14px;">
     <input id="feed-auto" type="checkbox">
     <span class="label">Check for new presets automatically</span>
   </label>
   <div class="sheet-actions">
-    <span id="feed-status" class="status"></span>
+    <span id="feed-status" class="status" role="status"></span>
     <button type="button" id="feed-check" class="ghost-btn">Check now</button>
-    <button type="button" id="feed-install" class="send-btn">Install selected</button>
+    <button type="button" id="feed-install" class="send-btn"
+            aria-describedby="feed-hidden">Install selected</button>
   </div>
   <form method="dialog" class="sheet-close"><button class="ghost-btn">Close</button></form>
+</dialog>
+
+<dialog id="tags-dialog" class="sheet" aria-labelledby="tags-title">
+  <h2 id="tags-title" class="sheet-title">Tags</h2>
+  <p id="tags-preset" class="tags-preset"></p>
+  <div id="tags-fixed-part">
+    <h3 class="tags-heading">It comes with</h3>
+    <ul id="tags-fixed" class="tag-row"></ul>
+  </div>
+  <h3 class="tags-heading">My tags</h3>
+  <ul id="tags-own" class="tag-row"></ul>
+  <form id="tags-form" class="tags-form">
+    <input id="tags-input" type="text" list="tags-used" autocomplete="off"
+           placeholder="Add a tag" aria-label="Add a tag">
+    <datalist id="tags-used"></datalist>
+    <button class="ghost-btn">Add</button>
+  </form>
+  <div class="sheet-actions">
+    <span id="tags-status" class="status" role="status"></span>
+    <button type="button" id="tags-done" class="send-btn">Done</button>
+  </div>
 </dialog>
 
 <dialog id="accounts-dialog" class="sheet">
@@ -187,7 +218,13 @@
 </dialog>
 
 <script>window.HTMAIL_TOKEN = {{ token|tojson }};</script>
+<script src="/static/icons.js"></script>
+<script src="/static/groups.js"></script>
+<script src="/static/filter.js"></script>
+<script src="/static/filterbar.js"></script>
 <script src="/static/app.js"></script>
+<script src="/static/presets.js"></script>
+<script src="/static/tagsheet.js"></script>
 <script src="/static/editor.js"></script>
 <script src="/static/send.js"></script>
 <script src="/static/feed.js"></script>

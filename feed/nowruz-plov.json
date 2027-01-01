@@ -1,0 +1,73 @@
+{
+  "name": "Nowruz: Holiday plov",
+  "description": "Restaurant or catering.",
+  "version": 1,
+  "subject": "The crust is golden and the table is long",
+  "theme": {
+    "accent": "#a8480c",
+    "text": "#ffffff",
+    "muted": "#c4e0cb",
+    "bg": "#14532f",
+    "canvas": "#14532f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-plov-450.png",
+        "alt": "Saffron plov in a golden crust with dried fruit",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The crust is golden, the table is long",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Holiday dinner, 20 and 21 March",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Saffron plov opened at the table, seven small plates before it and something sweet after. Seatings at six and nine. Children eat what they like.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a table",
+        "href": "https://example.com/dinner",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-wheat-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

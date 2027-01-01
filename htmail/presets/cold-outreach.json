@@ -2,6 +2,14 @@
   "name": "Cold outreach",
   "description": "Plain and text-heavy with a single link. Deliberately un-designed, because a first email that looks like a campaign gets treated like one.",
   "revision": 1,
+  "tags": [
+    "letter",
+    "outreach",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "Quick question about your build pipeline",
   "theme": {

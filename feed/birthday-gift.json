@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: One big present",
+  "description": "Birthday discount from a shop.",
+  "version": 1,
+  "subject": "A present from us, no wrapping needed",
+  "theme": {
+    "accent": "#c0265e",
+    "text": "#ffffff",
+    "muted": "#d9cbf7",
+    "bg": "#4c1d95",
+    "canvas": "#4c1d95",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-gift-340.png",
+        "alt": "A yellow present with a big ribbon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "It is your birthday month",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "20% off anything, once",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Use it on the thing you keep putting in the basket and taking out again. The code is already in your account and works until the last day of the month.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Spend it",
+        "href": "https://example.com/birthday",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-streamers-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

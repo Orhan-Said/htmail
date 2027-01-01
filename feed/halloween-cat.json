@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Black cat",
+  "description": "Library or story time.",
+  "version": 1,
+  "subject": "Stories in the dark, for people under ten",
+  "theme": {
+    "accent": "#9a3412",
+    "text": "#3b1f06",
+    "muted": "#69451f",
+    "bg": "#ffd8a8",
+    "canvas": "#ffd8a8",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-cat-360.png",
+        "alt": "A black cat sitting beside a pumpkin",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Stories in the dark",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Wednesday 27 October, 5:30 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We switch off the big lights and read by torch. Two funny stories, one spooky one, and a cat who sleeps through all of them. Bring a cushion.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Save a cushion",
+        "href": "https://example.com/stories",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-pumpkin-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

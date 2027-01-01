@@ -1,0 +1,66 @@
+{
+  "name": "Anniversary: Old camera",
+  "description": "Look back, for couples or clubs.",
+  "version": 1,
+  "subject": "On this day, a while ago",
+  "theme": {
+    "accent": "#9b2f1c",
+    "text": "#3b2a0a",
+    "muted": "#67522a",
+    "bg": "#f2e2a9",
+    "canvas": "#f2e2a9",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/anv-camera-430.png",
+        "alt": "A vintage film camera with a leather strap",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "On this day, a while ago",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "We went through the boxes and found the pictures from the very first meeting. The haircuts alone are worth your time. There are sixty of them, and somebody has to say who is who.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Open the album",
+        "href": "https://example.com/album",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-eucalyptus-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

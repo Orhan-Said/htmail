@@ -1,0 +1,120 @@
+/* htmail: presets grouped by occasion, in the rail and in Get more.
+   Loaded after style.css, which keeps the colour tokens these use. */
+
+.occasion-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--r);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.occasion-head::-webkit-details-marker { display: none; }
+
+/* Drawn with borders, so a screen reader has no arrow character to read. */
+.occasion-head::before {
+  content: "";
+  flex: none;
+  border-left: 5px solid var(--muted);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.occasion[open] > .occasion-head::before { transform: rotate(90deg); }
+
+.occasion-head:hover { background: var(--sunk); }
+
+.occasion-head:focus-visible {
+  outline: 2px solid var(--focus, var(--blue));
+  outline-offset: 1px;
+}
+
+.occasion-name { min-width: 0; overflow-wrap: anywhere; }
+
+.occasion-count {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.preset-list .occasion > .preset-row { margin-left: 13px; }
+
+/* The tick box stands beside the heading, not in it: inside a <summary> a
+   tick would also open the group, and a screen reader would read the two
+   controls as one. */
+.feed-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+}
+
+.feed-group-all { flex: none; margin: 10px 0 0 4px; }
+
+.feed-group > .occasion { flex: 1; min-width: 0; }
+
+.feed-group .occasion-name { font-weight: 500; }
+
+/* ---------- the rows of Get more ---------- */
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.feed-item {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+}
+
+.feed-group .feed-item {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+
+.feed-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+}
+
+.feed-group .feed-row { padding: 8px; }
+
+.feed-row input { width: auto; margin-top: 3px; flex: 0 0 auto; }
+
+.feed-row-body { flex: 1; min-width: 0; }
+
+.feed-row-name { font-weight: 500; }
+
+.feed-row-desc { color: var(--muted); font-size: 12.5px; }
+
+.feed-item > .star { margin-top: 4px; }
+
+.feed-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--sunk);
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.feed-tag.is-new { background: var(--blue-soft); color: var(--blue); }

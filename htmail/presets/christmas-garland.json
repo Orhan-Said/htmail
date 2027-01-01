@@ -1,0 +1,81 @@
+{
+  "name": "Christmas: Garland",
+  "description": "Greeting from a business.",
+  "revision": 1,
+  "tags": [
+    "greeting",
+    "business",
+    "nature",
+    "lights",
+    "illustrated",
+    "elegant",
+    "dark",
+    "green"
+  ],
+  "version": 1,
+  "subject": "Merry Christmas from all of us",
+  "theme": {
+    "accent": "#b3202a",
+    "text": "#ffffff",
+    "muted": "#c3d8cc",
+    "bg": "#123a2c",
+    "canvas": "#123a2c",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-baubles-garland-726.png",
+        "alt": "A pine garland with gold and red baubles",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Merry Christmas from all of us",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Thank you for a year of good work, patient emails and the occasional box of biscuits. We hope the next two weeks are slow ones.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Our office closes on 24 December and reopens on 3 January.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-snow-pines-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

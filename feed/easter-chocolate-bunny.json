@@ -1,0 +1,66 @@
+{
+  "name": "Easter: Chocolate bunny",
+  "description": "Chocolate or sweet shop.",
+  "version": 1,
+  "subject": "Ears first or feet first?",
+  "theme": {
+    "accent": "#5a2a12",
+    "text": "#2a1456",
+    "muted": "#56417f",
+    "bg": "#cfbff3",
+    "canvas": "#cfbff3",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-choc-bunny-280.png",
+        "alt": "A chocolate bunny with a lilac bow",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Ears first or feet first?",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "However you do it, he is solid milk chocolate and made by hand in our kitchen. Order by Monday 22 March and he will be with you for the weekend.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Send a bunny",
+        "href": "https://example.com/bunny",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-mini-eggs-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

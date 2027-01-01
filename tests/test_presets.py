@@ -22,7 +22,7 @@ class TestIds:
 
     @pytest.mark.parametrize("bad", [
         "newsletter", "other:x", "builtin:", "user:../escape",
-        "user:has space", "builtin:UPPER", "user:a/b",
+        "user:has space", "builtin:UPPER", "user:a/b", "remote:" + "x" * 65,
     ])
     def test_rejects_malformed_or_traversing_ids(self, bad):
         with pytest.raises(store.PresetError):
@@ -38,9 +38,9 @@ class TestIds:
 
 
 class TestBuiltins:
-    def test_ten_builtins_ship(self):
+    def test_nineteen_builtins_ship(self):
         builtins = [p for p in store.list_presets() if p["source"] == "builtin"]
-        assert len(builtins) == 10
+        assert len(builtins) == 19
 
     def test_every_builtin_is_a_valid_document(self):
         for entry in store.list_presets():
@@ -242,7 +242,7 @@ class TestRemotePresets:
                                         name="Black Friday"), a_document())
         entries = store.list_presets()
         assert "remote:black-friday" in {p["id"] for p in entries}
-        assert len([p for p in entries if p["source"] == "builtin"]) == 10
+        assert len([p for p in entries if p["source"] == "builtin"]) == 19
 
     def test_installing_records_the_revision(self):
         store.install_remote(self.entry(revision=7), a_document())

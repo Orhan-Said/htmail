@@ -1,0 +1,66 @@
+{
+  "name": "New Year: Blank page",
+  "description": "Course, coaching or planning.",
+  "version": 1,
+  "subject": "A plan you will still like in March",
+  "theme": {
+    "accent": "#5a1020",
+    "text": "#2e0a04",
+    "muted": "#571a0c",
+    "bg": "#f58a6c",
+    "canvas": "#f58a6c",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "A plan you will still like in March",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-notebook-470.png",
+        "alt": "An open blank notebook with a fountain pen",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Resolutions fail because they are wishes. Join us for one hour and leave with three things you will do, and the dates you will do them.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Join the free session",
+        "href": "https://example.com/session",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-confetti-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

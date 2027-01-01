@@ -1,0 +1,73 @@
+{
+  "name": "Nowruz: Last Tuesday",
+  "description": "Bonfire night or street party.",
+  "version": 1,
+  "subject": "Jump the fire with us on Tuesday",
+  "theme": {
+    "accent": "#c2410c",
+    "text": "#ffffff",
+    "muted": "#cfc6ee",
+    "bg": "#1d1440",
+    "canvas": "#1d1440",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-bonfire-400.png",
+        "alt": "A small bonfire throwing sparks",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Leave the old year in the fire",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Tuesday 16 March, from sunset",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The last Tuesday before the holiday. We light it, you jump it, and whatever went wrong this year stays behind. Small fire for small people, tea for everyone.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See where we meet",
+        "href": "https://example.com/bonfire",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-candles-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you can bring firewood or a very long table.",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Chinese New Year: Tea table",
+  "description": "Tea shop or tasting.",
+  "version": 1,
+  "subject": "Sit down for new year tea",
+  "theme": {
+    "accent": "#8a2b1a",
+    "text": "#23371a",
+    "muted": "#48603b",
+    "bg": "#cbdfb9",
+    "canvas": "#cbdfb9",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-tea-460.png",
+        "alt": "A clay teapot with three cups of tea",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Sit down for new year tea",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Guests come by without warning at new year, so the kettle is always on. We packed three teas that forgive a long steep, and a card that says which one to open first.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Choose a tea",
+        "href": "https://example.com/tea",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-tangerine-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

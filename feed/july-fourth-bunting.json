@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Bunting",
+  "description": "Holiday weekend sale.",
+  "version": 1,
+  "subject": "The long weekend sale starts Friday",
+  "theme": {
+    "accent": "#c8102e",
+    "text": "#12275a",
+    "muted": "#4d5d85",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-balloons-bunting-761.png",
+        "alt": "Red, white and blue fan bunting",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The long weekend sale",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "25% off everything, Friday to Monday",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "No code and no small print. The price you see on the page is the price you pay until midnight on Monday 5 July.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Shop the sale",
+        "href": "https://example.com/sale",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-flags-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

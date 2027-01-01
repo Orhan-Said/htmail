@@ -1,0 +1,76 @@
+{
+  "name": "Real estate: Viewing confirmed",
+  "description": "Appointment confirmation.",
+  "version": 1,
+  "subject": "Your viewing is on Thursday at 5:30",
+  "theme": {
+    "accent": "#0b4f6c",
+    "text": "#06302c",
+    "muted": "#27544f",
+    "bg": "#a9dfd8",
+    "canvas": "#a9dfd8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-porch-460.png",
+        "alt": "A porch bench with cushions between two hanging ferns",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "See you on the porch",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Thursday 20 May, 5:30 pm, 8 Orchard Road",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "Park on the street, the drive is shared",
+          "Allow 30 minutes, more if you like workshops",
+          "Bring a tape measure if you have a large sofa"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Change the time",
+        "href": "https://example.com/viewing",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-hedge-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. Running late? Call 555-0142.",
+        "align": "center"
+      }
+    ]
+  }
+}

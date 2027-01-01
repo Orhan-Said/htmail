@@ -17,6 +17,8 @@ import sys
 import pytest
 
 from htmail import feed
+from htmail.render.document import iter_blocks
+from tests.feed_packs import ART_URL, png
 from tests.feed_server import MANIFEST_URL, directory_opener
 from tests.paths import REPO_ROOT
 
@@ -55,9 +57,12 @@ def listing(directory):
 
 @pytest.fixture
 def source(tmp_path):
-    copy = tmp_path / "source"
-    shutil.copytree(REPO_ROOT / "feed", copy)
-    return copy
+    """A pack of one preset, whatever else feed/ offers by now."""
+    pack = tmp_path / "source"
+    pack.mkdir()
+    shutil.copy(REPO_ROOT / "feed" / "black-friday.json", pack)
+    rebuild(pack)
+    return pack
 
 
 @pytest.fixture
@@ -92,6 +97,29 @@ class TestPublishing:
     def test_publishing_again_is_allowed(self, source, target):
         assert publish(target, source, "--skip-previews").returncode == 0
         assert publish(target, source, "--skip-previews").returncode == 0
+
+
+class TestTheRealPack:
+    def test_all_of_feed_goes_out_once_its_pictures_are_there(self, target,
+                                                              tmp_path):
+        """The pictures are on the website, not here, so stand-ins take
+        their names."""
+        pack, art = REPO_ROOT / "feed", tmp_path / "art"
+        art.mkdir()
+        used = {block["src"].removeprefix(ART_URL)
+                for entry in manifest_of(pack)["presets"]
+                for _, block in iter_blocks(feed.preset_document(
+                    json.loads((pack / entry["file"]).read_text("utf-8"))))
+                if block["type"] == "image"}
+        for name in used:
+            (art / name).write_bytes(png())
+
+        result = publish(target, pack, "--skip-previews", "--art", str(art))
+        assert result.returncode == 0, result.stderr
+        assert (target / "index.json").read_bytes() == \
+            (pack / "index.json").read_bytes()
+        assert {path.name for path in (target / "art").iterdir()} == used
+        assert len(used) > 100
 
 
 class TestRefusals:

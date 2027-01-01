@@ -166,6 +166,7 @@ CHANGED = [
     ("gh api --hostname github.com --method PUT "
      "repos/Orhan-Said/htmail/private-vulnerability-reporting "),
     "python3.12 tools/setup_check.py --repo Orhan-Said/htmail-evil",
+    "python3.12 tools/check_pictures.py htmail/presets/../elsewhere",
     "gh workflow run -R github.com/Orhan-Said/htmail release.yml --ref other",
     ("gh workflow run -R github.com/Orhan-Said/htmail release.yml "
      "--ref main\ngit push -d origin v1"),
@@ -562,13 +563,14 @@ def test_a_shape_that_runs_python_or_pipx_anywhere_is_pinned_whole(text):
     assert run_python_or_pipx([text]) == [text]
 
 
-def test_python_and_pipx_run_only_the_setup_check_pip_and_python():
-    """python3.12 runs the setup check, pip, which downloads a rehearsal
-    build, or nothing named, and pipx installs that build with python3.12
-    or upgrades htmail. Each shape that runs either is pinned whole, so
+def test_python_and_pipx_run_only_the_two_checks_pip_and_python():
+    """python3.12 runs the setup check, the picture check, pip, which
+    downloads a rehearsal build, or nothing named, and pipx installs that
+    build with python3.12 or upgrades htmail. Each shape that runs either is pinned whole, so
     no other command in it can hand them code to run."""
     assert run_python_or_pipx(runnable(BLOCKS, SPANS)) == [
         "python3.12 tools/setup_check.py --repo Orhan-Said/htmail\n",
+        "python3.12 tools/check_pictures.py htmail/presets\n",
         ("python3.12 -m pip download --no-deps --only-binary :all: "
          "--index-url https://test.pypi.org/simple/ --dest rehearsal "
          "htmail==<dev>\n"

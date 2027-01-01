@@ -1,0 +1,73 @@
+{
+  "name": "Wedding: Just married",
+  "description": "Wedding announcement.",
+  "version": 1,
+  "subject": "We did it, and only told you now",
+  "theme": {
+    "accent": "#a32c3c",
+    "text": "#0d3442",
+    "muted": "#335d6c",
+    "bg": "#a9d8e6",
+    "canvas": "#a9d8e6",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "We did it",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-car-460.png",
+        "alt": "A cream vintage car with ribbons and tin cans",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "On Tuesday, with two witnesses, one umbrella and no plan for lunch. We are sorry you find out by email. We are not sorry about anything else.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "heading",
+        "text": "The party is on Saturday 4 September",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Come and shout at us",
+        "href": "https://example.com/party",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-petals-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

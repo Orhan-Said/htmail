@@ -2,6 +2,15 @@
   "name": "Intro / networking",
   "description": "Two paragraphs and a signature with social links. What a warm introduction actually looks like.",
   "revision": 1,
+  "tags": [
+    "letter",
+    "outreach",
+    "personal",
+    "business",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "Introduction: Alex and Sam",
   "theme": {

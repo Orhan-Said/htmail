@@ -1,9 +1,10 @@
-/* State, transport, preset rail, and the live preview.
+/* State, transport and the live preview.
    One state object; every mutation calls refreshPreview(). */
 
 const htmail = {
   doc: null,
   presets: [],
+  facets: [],            // the tags there are, as the server lists them
   activeZone: "body",
   previewWidth: 640,
   theme: "system",
@@ -217,86 +218,6 @@ function touch() {
   refreshPreview();
 }
 
-/* ---------- presets ---------- */
-
-function renderPresets() {
-  const list = document.getElementById("preset-list");
-  list.textContent = "";
-  // "remote" was missing, so every downloaded preset was invisible -- and a
-  // download that shadowed a builtin removed it from the list entirely.
-  const groups = [
-    ["builtin", "Built-in"],
-    ["remote", "Downloaded"],
-    ["user", "Yours"],
-  ];
-
-  for (const [source, title] of groups) {
-    const entries = htmail.presets.filter((p) => p.source === source);
-    if (!entries.length) continue;
-    const head = document.createElement("div");
-    head.className = "preset-group";
-    head.textContent = title;
-    list.append(head);
-
-    for (const entry of entries) {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "preset";
-      row.classList.toggle("is-on", htmail.doc?.preset === entry.id);
-      row.title = entry.description || entry.name;
-      row.append(document.createTextNode(entry.name));
-      row.addEventListener("click", () => loadPreset(entry.id));
-
-      if (source !== "builtin") {
-        const del = document.createElement("span");
-        del.className = "preset-del";
-        del.textContent = "×";
-        del.title = `Delete ${entry.name}`;
-        del.addEventListener("click", async (event) => {
-          event.stopPropagation();
-          if (!confirm(`Delete the preset "${entry.name}"?`)) return;
-          await api(`/api/presets/${entry.id}`, { method: "DELETE" });
-          await loadPresetList();
-        });
-        row.append(del);
-      }
-      list.append(row);
-    }
-  }
-}
-
-async function loadPresetList() {
-  const { presets } = await api("/api/presets");
-  htmail.presets = presets;
-  renderPresets();
-}
-
-async function loadPreset(id) {
-  if (htmail.dirty && !confirm("Discard the changes to this email?")) return;
-  try {
-    const { document: doc } = await api(`/api/presets/${id}`);
-    setDocument(doc);
-    renderPresets();
-  } catch (err) {
-    setStatus(err.message, "error");
-  }
-}
-
-async function saveCurrentAsPreset() {
-  const name = prompt("Name this preset");
-  if (!name) return;
-  try {
-    await api("/api/presets", {
-      method: "POST",
-      body: JSON.stringify({ name, document: htmail.doc }),
-    });
-    await loadPresetList();
-    setStatus(`Saved "${name}"`, "good");
-  } catch (err) {
-    setStatus(err.message, "error");
-  }
-}
-
 /* ---------- boot ---------- */
 
 async function htmailBoot() {
@@ -304,9 +225,6 @@ async function htmailBoot() {
     btn.addEventListener("click", () =>
       setPreviewWidth(Number(btn.dataset.width)));
   });
-
-  document.getElementById("save-preset")
-    .addEventListener("click", saveCurrentAsPreset);
 
   document.getElementById("subject").addEventListener("input", (e) => {
     htmail.doc.subject = e.target.value;
@@ -319,6 +237,8 @@ async function htmailBoot() {
 
   buildPalette();
   wireSendBar();
+  wirePresets();
+  wireTags();
   wireFeed();
 
   try {

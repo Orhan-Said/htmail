@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: Balloon bunch",
+  "description": "Children's party invitation.",
+  "version": 1,
+  "subject": "Mia is turning six",
+  "theme": {
+    "accent": "#b3246b",
+    "text": "#0d3556",
+    "muted": "#3a5f7e",
+    "bg": "#bfe6ff",
+    "canvas": "#bfe6ff",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-balloons-400.png",
+        "alt": "A bunch of bright balloons",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Mia is turning six",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 17 April, 2 to 5 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "There will be a treasure hunt, a cake shaped like something and music at a volume we apologise for in advance. Parents may stay or flee.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Mia, I am coming",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-pennants-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Allergies? [Tell us](https://example.com/allergies) and we will bake around them.",
+        "align": "center"
+      }
+    ]
+  }
+}

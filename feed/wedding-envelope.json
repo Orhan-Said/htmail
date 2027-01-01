@@ -1,0 +1,73 @@
+{
+  "name": "Wedding: Wax seal",
+  "description": "RSVP reminder.",
+  "version": 1,
+  "subject": "We have a chair with your name on it",
+  "theme": {
+    "accent": "#8c2f2a",
+    "text": "#4a1d10",
+    "muted": "#6f4a26",
+    "bg": "#f8e5a4",
+    "canvas": "#f8e5a4",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-envelope-420.png",
+        "alt": "A blush envelope with a wax seal and dried flowers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "We have a chair with your name on it",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Please reply by 1 May",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "The caterer wants a number, my mother wants a seating plan, and we just want to know you are coming. It takes ten seconds. A no is fine too, we will only cry a little.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Yes or no",
+        "href": "https://example.com/rsvp",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-rose-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

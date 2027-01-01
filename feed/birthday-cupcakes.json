@@ -1,0 +1,73 @@
+{
+  "name": "Birthday: Office cupcakes",
+  "description": "Team birthday at work.",
+  "version": 1,
+  "subject": "Cake in the kitchen at three",
+  "theme": {
+    "accent": "#a3275b",
+    "text": "#173d27",
+    "muted": "#436550",
+    "bg": "#d8f3dc",
+    "canvas": "#d8f3dc",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Cake in the kitchen at three",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-cupcakes-480.png",
+        "alt": "Frosted cupcakes with sprinkles",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Thursday, for Priya",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Come and sing badly for two minutes, then take a cupcake back to your desk. The card is going round. If it reaches you, sign it and pass it on, do not put it under a laptop.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Sign the card online",
+        "href": "https://example.com/card",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-candles-330.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Wedding: Lanterns",
+  "description": "Evening before, or rehearsal dinner.",
+  "version": 1,
+  "subject": "Dinner the night before",
+  "theme": {
+    "accent": "#a84a1c",
+    "text": "#ffffff",
+    "muted": "#e3c5da",
+    "bg": "#3c1733",
+    "canvas": "#3c1733",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-lanterns-400.png",
+        "alt": "Glass lanterns with lit candles",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Dinner the night before",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 11 June, 7 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Before the shoes, the speeches and the photographs, one quiet evening with the people who had to travel. Soup, bread, wine and an early night that nobody will take.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Join us on Friday",
+        "href": "https://example.com/friday",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-eucalyptus-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply if you need a lift from the station.",
+        "align": "center"
+      }
+    ]
+  }
+}

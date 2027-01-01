@@ -1,0 +1,66 @@
+{
+  "name": "Mother's Day: Tea and letters",
+  "description": "For grandmothers, or a charity.",
+  "version": 1,
+  "subject": "Write to somebody's grandmother",
+  "theme": {
+    "accent": "#8b2f5c",
+    "text": "#2b2f4a",
+    "muted": "#5c6080",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-teacup-380.png",
+        "alt": "A floral teacup beside a bundle of letters",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Write to somebody's grandmother",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Two hundred women in our care homes will not get a card this year. A page is enough. Tell them about your dog, your garden or your terrible neighbour. They love a terrible neighbour.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Write a letter",
+        "href": "https://example.com/letters",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-tulips-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

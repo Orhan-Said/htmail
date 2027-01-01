@@ -1,0 +1,73 @@
+{
+  "name": "School: Small chair",
+  "description": "Parents' evening.",
+  "version": 1,
+  "subject": "Ten minutes about your child",
+  "theme": {
+    "accent": "#1c5a63",
+    "text": "#3a2708",
+    "muted": "#665024",
+    "bg": "#f4dfb0",
+    "canvas": "#f4dfb0",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-chair-330.png",
+        "alt": "A small wooden school chair with notebooks on it",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Ten minutes about your child",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Tuesday 9 and Thursday 11 November, 4 to 8 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "What is going well, what is not, and what we can do about it together. You will be sitting on a very small chair. We are sorry about that.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Choose a time",
+        "href": "https://example.com/parents",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-planes-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

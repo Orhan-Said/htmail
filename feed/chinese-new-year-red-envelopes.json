@@ -1,0 +1,73 @@
+{
+  "name": "Chinese New Year: Red envelopes",
+  "description": "Bonus, voucher or promotion.",
+  "version": 1,
+  "subject": "There is something in this one",
+  "theme": {
+    "accent": "#b0141f",
+    "text": "#4f1508",
+    "muted": "#80402c",
+    "bg": "#ffdfbf",
+    "canvas": "#ffdfbf",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "There is something in this one",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-red-envelopes-430.png",
+        "alt": "A fan of red envelopes with a gold tassel",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "8% off, plus free delivery",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Eight is the lucky number, so that is the discount. It works on everything until the Lantern Festival on 20 February.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Open the envelope",
+        "href": "https://example.com/gift",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-firecrackers-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

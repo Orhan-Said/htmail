@@ -1,0 +1,73 @@
+{
+  "name": "Halloween: Candy bucket",
+  "description": "Neighbourhood trick or treat.",
+  "version": 1,
+  "subject": "The street map is ready",
+  "theme": {
+    "accent": "#bf4a0d",
+    "text": "#ffffff",
+    "muted": "#c0ddd3",
+    "bg": "#1c5b4a",
+    "canvas": "#1c5b4a",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-bucket-360.png",
+        "alt": "A pumpkin bucket overflowing with wrapped sweets",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Trick or treat, street by street",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 31 October, 5 to 8 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "A pumpkin on the step means knock. No pumpkin means walk on. The lower end of the road is closed to cars, and number fourteen has hot chocolate for tired parents.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Open the map",
+        "href": "https://example.com/map",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/hwn-candy-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Reply with your house number to be on the map.",
+        "align": "center"
+      }
+    ]
+  }
+}

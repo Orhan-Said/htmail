@@ -1,0 +1,70 @@
+{
+  "name": "Nowruz: Swallows",
+  "description": "Short wish or opening hours.",
+  "version": 1,
+  "subject": "The swallows are back, and so is the light",
+  "theme": {
+    "accent": "#1d5f8c",
+    "text": "#12304a",
+    "muted": "#4a6378",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-swallows-480.png",
+        "alt": "Two swallows in flight",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Day and night are even again",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "From here on, the days win. We wish you a light spring, good news and somebody to share both with.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Happy Nowruz from everyone at Example & Co.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-blossom-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

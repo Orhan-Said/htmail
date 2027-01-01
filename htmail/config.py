@@ -64,6 +64,11 @@ def message_ids_path() -> Path:
     return data_dir() / "message_ids.json"
 
 
+def preset_marks_path() -> Path:
+    """Which presets are favorites, and what presets are tagged with."""
+    return data_dir() / "preset_marks.json"
+
+
 def remote_presets_dir() -> Path:
     """Presets downloaded from the feed. Kept apart from the user's own so a
     feed update can never overwrite something they wrote."""
@@ -80,6 +85,12 @@ def previews_dir() -> Path:
 
 def feed_cache_path() -> Path:
     return _private(home()) / "feed.json"
+
+
+def feed_settings_path() -> Path:
+    """Whether to check for presets by itself. Apart from feed.json, which
+    htmail 0.1.0 writes too, and without the lock."""
+    return _private(home()) / "feed_settings.json"
 
 
 def feed_url() -> str:

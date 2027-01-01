@@ -1,0 +1,73 @@
+{
+  "name": "Nowruz: Thirteenth day",
+  "description": "Picnic or outdoor event.",
+  "version": 1,
+  "subject": "Nobody stays indoors on the thirteenth",
+  "theme": {
+    "accent": "#9b2c1a",
+    "text": "#1c3d1a",
+    "muted": "#416139",
+    "bg": "#bfe3a8",
+    "canvas": "#bfe3a8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-picnic-460.png",
+        "alt": "A picnic basket on a red woven rug",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Nobody stays indoors on the thirteenth",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 2 April, by the river",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Bring your sprouts to throw in the water, a blanket and one dish to share. We bring the grill, the games and a plan for rain.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Tell us you are coming",
+        "href": "https://example.com/picnic",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-bee-clover-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

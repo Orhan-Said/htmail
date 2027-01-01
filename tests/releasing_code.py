@@ -36,6 +36,9 @@ BLOCKS = [
         '[X.Y.Z]: https://github.com/Orhan-Said/htmail/releases/tag/vX.Y.Z',
     ]),
     ('bash', [
+        'python3.12 tools/check_pictures.py htmail/presets',
+    ]),
+    ('bash', [
         'gh pr view -R github.com/Orhan-Said/htmail PR --json state,baseRefName,mergeCommit',
     ]),
     ('bash', [

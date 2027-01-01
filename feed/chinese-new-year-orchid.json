@@ -1,0 +1,65 @@
+{
+  "name": "Chinese New Year: Orchid",
+  "description": "Visiting or thank you note.",
+  "version": 1,
+  "subject": "Thank you for having us",
+  "theme": {
+    "accent": "#7a1f6a",
+    "text": "#3a1547",
+    "muted": "#6a4478",
+    "bg": "#eddcf3",
+    "canvas": "#eddcf3",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-orchid-330.png",
+        "alt": "A magenta orchid in a white pot",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Thank you for having us",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "You said not to bring anything, so of course we brought an orchid. It likes a bright window and very little water.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Next year is at ours. We are already arguing about the menu.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "signature",
+        "name": "Mei and Daniel",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-tangerine-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

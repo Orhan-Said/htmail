@@ -1,0 +1,66 @@
+{
+  "name": "Christmas: Cookie tin",
+  "description": "Recipe or bakery email.",
+  "version": 1,
+  "subject": "Five cookies, one afternoon",
+  "theme": {
+    "accent": "#b3262e",
+    "text": "#ffffff",
+    "muted": "#bfdedd",
+    "bg": "#0f5557",
+    "canvas": "#0f5557",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-cookie-tin-440.png",
+        "alt": "A tin of home-made Christmas cookies",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Five cookies, one afternoon",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "One dough, five shapes, and nothing that needs a special tin. Start at two and you will be eating by four.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Get the recipes",
+        "href": "https://example.com/recipes",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-gingerbread-men-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

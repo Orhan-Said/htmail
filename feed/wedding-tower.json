@@ -1,0 +1,73 @@
+{
+  "name": "Wedding: Champagne tower",
+  "description": "Venue or planner open day.",
+  "version": 1,
+  "subject": "See the hall the way your guests will",
+  "theme": {
+    "accent": "#a4522a",
+    "text": "#ffffff",
+    "muted": "#bfd5df",
+    "bg": "#0e2f3f",
+    "canvas": "#0e2f3f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/wed-tower-300.png",
+        "alt": "A tower of champagne glasses",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "See it the way your guests will",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Open day, Sunday 21 February, 10 to 4",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Tables laid, candles lit, band playing. Walk the aisle, taste three menus and ask our planner the question you are embarrassed about. She has heard it.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a visit",
+        "href": "https://example.com/visit",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-corks-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

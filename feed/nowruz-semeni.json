@@ -1,0 +1,76 @@
+{
+  "name": "Nowruz: Semeni",
+  "description": "Personal greeting to family.",
+  "version": 1,
+  "subject": "Semeni, keep us and we will keep you",
+  "theme": {
+    "accent": "#a3221f",
+    "text": "#21400f",
+    "muted": "#4d6a37",
+    "bg": "#dff0c8",
+    "canvas": "#dff0c8",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-semeni-400.png",
+        "alt": "Green sprouted wheat tied with a red ribbon",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The semeni is finally green",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Dear all,",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We planted it two weeks ago, forgot it twice, and it grew anyway. That is the kind of year we are wishing you.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "The door is open from noon on Saturday 20 March. There will be far too much pakhlava. Please help.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Leyla and Kamran",
+        "title": "",
+        "company": ""
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-nuts-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": []
+  }
+}

@@ -222,7 +222,18 @@ else uploaded and run their code on your machine.
    versions* it says there are no tagged releases and to install from
    `main`. Replace that with which releases get fixes, for example: "Fixes
    go into the latest release. Upgrade with `pipx upgrade htmail`."
-4. Open a pull request and merge it once the checks pass.
+4. Open a pull request and merge it once the checks pass. The presets that
+   ship with the app show pictures from the website, so if they show new
+   ones, publish those with the website first, as
+   [Publishing the default feed](feed.md#publishing-the-default-feed) says.
+   Then check that every picture is online:
+
+   ```bash
+   python3.12 tools/check_pictures.py htmail/presets
+   ```
+
+   The run checks this too, in a rehearsal and in a release, and stops
+   before it builds if one is missing.
 5. Look up the commit the merge made on `main`, with the pull request's
    number in place of `PR`:
 
@@ -397,6 +408,10 @@ no later version is tagged.
     commit*, because main's checks had not finished, wait until they pass
     and choose *Re-run failed jobs*. The tag still names the same commit,
     so the re-run builds that commit again.
+  - If the only failed step is *Check the presets' pictures are online*,
+    publish the pictures it names with the website, and then choose *Re-run
+    failed jobs* in the same way. If a preset names the wrong picture, the
+    commit itself has to change: give the version up, as below.
   - Otherwise give the version up before you fix anything. If a run for it is
     still running or waiting for approval, cancel it, and wait until Actions
     shows it as finished. Then tag the commit you wrote down in step 5 with

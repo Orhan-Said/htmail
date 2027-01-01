@@ -1,0 +1,73 @@
+{
+  "name": "New Year: First walk",
+  "description": "Club or community walk.",
+  "version": 1,
+  "subject": "New Year's Day walk, 11 am",
+  "theme": {
+    "accent": "#9a3412",
+    "text": "#47200c",
+    "muted": "#784628",
+    "bg": "#fccca4",
+    "canvas": "#fccca4",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Start the year outside",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nye-boots-430.png",
+        "alt": "Hiking boots, a flask and a wool hat",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "1 January, 11 am at the north gate",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Seven easy kilometres, one hill and a pub at the end. Dogs welcome. Slow walkers set the pace.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Walk with us",
+        "href": "https://example.com/walk",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-snow-pines-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Icy path? [Check here](https://example.com/route) on the morning before you leave.",
+        "align": "center"
+      }
+    ]
+  }
+}

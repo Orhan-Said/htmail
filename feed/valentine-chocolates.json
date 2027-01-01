@@ -1,0 +1,73 @@
+{
+  "name": "Valentine's Day: Chocolate box",
+  "description": "Restaurant or dinner booking.",
+  "version": 1,
+  "subject": "A table for two on 14 February",
+  "theme": {
+    "accent": "#c2244e",
+    "text": "#ffffff",
+    "muted": "#f0c3cd",
+    "bg": "#4a0a1f",
+    "canvas": "#4a0a1f",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-petals-chocolates-861.png",
+        "alt": "An open heart-shaped box of chocolates",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "A table for two",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 14 February, from 6 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Five small courses, and the last one is chocolate. We have kept the tables further apart than usual.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a table",
+        "href": "https://example.com/book",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-truffles-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

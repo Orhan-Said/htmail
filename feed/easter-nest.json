@@ -1,0 +1,66 @@
+{
+  "name": "Easter: Painted eggs",
+  "description": "Greeting or seasonal offer.",
+  "version": 1,
+  "subject": "Happy Easter",
+  "theme": {
+    "accent": "#6a2f9c",
+    "text": "#1f3f1c",
+    "muted": "#456b40",
+    "bg": "#cfe8c6",
+    "canvas": "#cfe8c6",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-nest-butterflies-violet-butterflies-white-606.png",
+        "alt": "Hand-painted eggs in a twig nest",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Happy Easter",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Wishing you a long weekend, a full table and at least one egg that nobody finds until June.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "See the spring menu",
+        "href": "https://example.com/spring",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-eggs-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

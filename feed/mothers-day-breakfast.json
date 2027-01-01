@@ -1,0 +1,73 @@
+{
+  "name": "Mother's Day: Breakfast tray",
+  "description": "Cafe or brunch booking.",
+  "version": 1,
+  "subject": "Breakfast she did not have to make",
+  "theme": {
+    "accent": "#a02d4e",
+    "text": "#452a08",
+    "muted": "#705026",
+    "bg": "#fde2a6",
+    "canvas": "#fde2a6",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Breakfast she did not make",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-breakfast-460.png",
+        "alt": "A breakfast tray with croissants, coffee and tulips",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 9 May, 9 am to 1 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Eggs that are not cold, toast that is not burnt and nobody asking where their shoes are. Children eat free and draw on the tablecloth.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a table",
+        "href": "https://example.com/brunch",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/easter-pansies-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

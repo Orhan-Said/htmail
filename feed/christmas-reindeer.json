@@ -1,0 +1,73 @@
+{
+  "name": "Christmas: Reindeer",
+  "description": "Winter newsletter.",
+  "version": 1,
+  "subject": "News from the cold end of the year",
+  "theme": {
+    "accent": "#8a2b16",
+    "text": "#14303f",
+    "muted": "#3c5c6d",
+    "bg": "#bcd9ea",
+    "canvas": "#bcd9ea",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-snow-pines-reindeer-856.png",
+        "alt": "A reindeer in front of snowy fir trees",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "News from the cold end of the year",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Three things worth reading by the window this month.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "list",
+        "items": [
+          "[How we got the heating to work](https://example.com/heat)",
+          "[A walk that ends at a bakery](https://example.com/walk)",
+          "[Our favourite books of the year](https://example.com/books)"
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "paragraph",
+        "text": "See you in January, slightly rounder.",
+        "align": "left"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/xmas-holly-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "smallprint",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

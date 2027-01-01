@@ -2,6 +2,14 @@
   "name": "Event invite",
   "description": "A date and time callout above an RSVP button. The callout is a quote block, so the details survive being skimmed.",
   "revision": 1,
+  "tags": [
+    "invitation",
+    "business",
+    "community",
+    "plain",
+    "light",
+    "gray"
+  ],
   "version": 1,
   "subject": "You are invited: Example Meetup, 14 April",
   "theme": {

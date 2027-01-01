@@ -1,0 +1,73 @@
+{
+  "name": "School: Bake sale",
+  "description": "Fundraiser or bake sale.",
+  "version": 1,
+  "subject": "Cake for a new climbing frame",
+  "theme": {
+    "accent": "#94234f",
+    "text": "#471026",
+    "muted": "#733c50",
+    "bg": "#fbc6d4",
+    "canvas": "#fbc6d4",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-bakesale-440.png",
+        "alt": "Cakes and biscuits on stands beside a money jar",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Cake for a climbing frame",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 5 March, after school",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We are 600 short, which is roughly 400 brownies. Bake, buy or do both. Label the nuts, keep the change and remember that burnt edges count as crispy.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Bring a cake",
+        "href": "https://example.com/bake",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-cherry-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

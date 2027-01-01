@@ -1,0 +1,73 @@
+{
+  "name": "School: Paint pots",
+  "description": "Art show.",
+  "version": 1,
+  "subject": "The corridor is a gallery until Friday",
+  "theme": {
+    "accent": "#b0244f",
+    "text": "#25243d",
+    "muted": "#5a5975",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-paints-440.png",
+        "alt": "Open paint pots and brushes",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "The corridor is a gallery",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Open until Friday 23 April, 8 am to 5 pm",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "A hundred and twelve self-portraits, some with the right number of ears. Come and find yours. The artist will want to stand next to it.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Plan a visit",
+        "href": "https://example.com/gallery",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-pencils-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Chinese New Year: Lanterns",
+  "description": "Greeting from a business.",
+  "version": 1,
+  "subject": "Happy Chinese New Year",
+  "theme": {
+    "accent": "#5a0710",
+    "text": "#ffffff",
+    "muted": "#ffdcc9",
+    "bg": "#b01420",
+    "canvas": "#b01420",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-blossom-lanterns-881.png",
+        "alt": "Golden silk lanterns with red tassels",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Happy Chinese New Year",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Wishing you health, good fortune and a table with no empty chairs. Thank you for spending another year with us.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Open your red envelope",
+        "href": "https://example.com/gift",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-gold-envelopes-360.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. Reply with \"stop\" and we will take you off the list.",
+        "align": "center"
+      }
+    ]
+  }
+}

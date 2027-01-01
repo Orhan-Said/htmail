@@ -1,0 +1,73 @@
+{
+  "name": "Nowruz: Spring cleaning",
+  "description": "Home shop or cleaning service.",
+  "version": 1,
+  "subject": "Shake out the house before the new year",
+  "theme": {
+    "accent": "#8c1c2e",
+    "text": "#46180f",
+    "muted": "#6f392c",
+    "bg": "#f3b8a0",
+    "canvas": "#f3b8a0",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-kilims-430.png",
+        "alt": "Rolled handwoven rugs in red and blue",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Shake out the house",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "20% off cleaning until 19 March",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Rugs, curtains and the sofa nobody admits spilling on. We collect on Monday, and everything is back, dry and folded before the guests arrive.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Book a collection",
+        "href": "https://example.com/cleaning",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/nwz-candles-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

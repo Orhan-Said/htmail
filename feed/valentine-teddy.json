@@ -1,0 +1,73 @@
+{
+  "name": "Valentine's Day: Teddy bear",
+  "description": "School or children's event.",
+  "version": 1,
+  "subject": "Valentine card morning",
+  "theme": {
+    "accent": "#b0173f",
+    "text": "#1d2f52",
+    "muted": "#4a5e85",
+    "bg": "#cfe4f8",
+    "canvas": "#cfe4f8",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-teddy-330.png",
+        "alt": "A teddy bear hugging a red heart",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Valentine card morning",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Friday 12 February, 9:30 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "We have paper, glue and an alarming amount of glitter. Every child makes one card for somebody at home and one for somebody in class.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Sign up to help",
+        "href": "https://example.com/help",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-candy-hearts-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "Please send names, not sweets. [Class list](https://example.com/class)",
+        "align": "center"
+      }
+    ]
+  }
+}

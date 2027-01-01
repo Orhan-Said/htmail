@@ -1,0 +1,83 @@
+{
+  "name": "Real estate: After the visit",
+  "description": "Follow-up after an open house.",
+  "version": 1,
+  "subject": "Could you see your chair there?",
+  "theme": {
+    "accent": "#7d1538",
+    "text": "#410c1e",
+    "muted": "#6a2c3e",
+    "bg": "#f7b8c4",
+    "canvas": "#f7b8c4",
+    "font": "serif"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-armchair-380.png",
+        "alt": "An armchair under a floor lamp, beside a tall plant",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "Could you see your chair there?",
+        "level": 1,
+        "align": "left"
+      },
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Thank you for coming on Sunday. If 14 Alder Street stayed with you, I can take you back for a quiet second look, without the crowd.",
+        "align": "left"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "If it did not, tell me what was missing. One line helps me find the right one sooner.",
+        "align": "left"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Arrange a second look",
+        "href": "https://example.com/second-visit",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "signature",
+        "name": "Nora Lindqvist",
+        "title": "Agent, licence 0123456",
+        "company": "Alder and Pine Realty"
+      },
+      {
+        "id": "b7",
+        "type": "spacer",
+        "height": 8
+      },
+      {
+        "id": "b8",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/re-houses-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f9",
+        "type": "smallprint",
+        "text": "Alder and Pine Realty, 210 Harbor Street, Springfield. [Unsubscribe](https://example.com/unsubscribe)"
+      }
+    ]
+  }
+}

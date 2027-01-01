@@ -1,0 +1,66 @@
+{
+  "name": "Birthday: Sundae",
+  "description": "Cafe or loyalty club.",
+  "version": 1,
+  "subject": "Your birthday scoop is waiting",
+  "theme": {
+    "accent": "#b3203f",
+    "text": "#40160f",
+    "muted": "#76463d",
+    "bg": "#ffffff",
+    "canvas": "#ffffff",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Your birthday scoop is waiting",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/bday-sundae-330.png",
+        "alt": "An ice cream sundae with a cherry on top",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "paragraph",
+        "text": "Come in any day this week, say it was your birthday and we will build you a sundae. We do not check. We just like the stories.",
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "button",
+        "label": "Find a cafe",
+        "href": "https://example.com/cafes",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/val-cherry-row-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f6",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

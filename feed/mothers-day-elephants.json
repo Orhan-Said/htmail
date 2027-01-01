@@ -1,0 +1,73 @@
+{
+  "name": "Mother's Day: Elephants",
+  "description": "Zoo, museum or family day.",
+  "version": 1,
+  "subject": "Mothers go free on Sunday",
+  "theme": {
+    "accent": "#93391a",
+    "text": "#103a2c",
+    "muted": "#3b6152",
+    "bg": "#c4e6d6",
+    "canvas": "#c4e6d6",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-elephants-460.png",
+        "alt": "A mother elephant and her calf",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "She never forgets either",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Sunday 9 May, mothers go free",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Come and meet Asha and her calf, who is eleven weeks old and already ignoring advice. Feeding at eleven, mud bath at two.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Plan your day",
+        "href": "https://example.com/visit",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/mom-clover-row-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

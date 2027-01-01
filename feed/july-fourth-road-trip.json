@@ -1,0 +1,73 @@
+{
+  "name": "Fourth of July: Road trip",
+  "description": "Travel or car hire.",
+  "version": 1,
+  "subject": "Three days, one tank",
+  "theme": {
+    "accent": "#a3161c",
+    "text": "#3d1f05",
+    "muted": "#6b431a",
+    "bg": "#ffd170",
+    "canvas": "#ffd170",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "Three days, one tank",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-car-520.png",
+        "alt": "A red vintage convertible with luggage",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Long weekend, 3 to 5 July",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Pick up on Friday evening, bring it back on Tuesday morning, and pay for three days. We will put a paper map in the glove box, just in case.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Choose a car",
+        "href": "https://example.com/cars",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/july-pinwheels-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

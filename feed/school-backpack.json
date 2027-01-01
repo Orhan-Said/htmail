@@ -1,0 +1,73 @@
+{
+  "name": "School: Backpack",
+  "description": "First day back.",
+  "version": 1,
+  "subject": "See you on Monday at half past eight",
+  "theme": {
+    "accent": "#1d4fa0",
+    "text": "#33280a",
+    "muted": "#5a4a1c",
+    "bg": "#ffd84d",
+    "canvas": "#ffd84d",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-backpack-340.png",
+        "alt": "A blue school backpack with books and rulers",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b2",
+        "type": "heading",
+        "text": "See you on Monday",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "30 August, gates open at 8:30",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "New classrooms, new names to learn and a lunch menu with fewer beans. Bring a pencil case, indoor shoes and one thing you did this summer.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "See the first week",
+        "href": "https://example.com/week",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/sch-pencils-536.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}

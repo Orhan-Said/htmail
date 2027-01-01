@@ -1,0 +1,73 @@
+{
+  "name": "Chinese New Year: Lion dance",
+  "description": "Shop opening or reopening.",
+  "version": 1,
+  "subject": "A lion is opening our new shop",
+  "theme": {
+    "accent": "#a3161c",
+    "text": "#4a0d1c",
+    "muted": "#7d3d4d",
+    "bg": "#fac8d1",
+    "canvas": "#fac8d1",
+    "font": "system"
+  },
+  "header": {
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "heading",
+        "text": "A lion is opening our shop",
+        "level": 1,
+        "align": "center"
+      },
+      {
+        "id": "h2",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-lion-390.png",
+        "alt": "A red and gold lion dance head",
+        "width": 536
+      }
+    ]
+  },
+  "body": {
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "heading",
+        "text": "Saturday 6 February, 10 am",
+        "level": 2,
+        "align": "center"
+      },
+      {
+        "id": "b4",
+        "type": "paragraph",
+        "text": "Come for the dance, stay for the first look inside. The first fifty people through the door get a red envelope.",
+        "align": "center"
+      },
+      {
+        "id": "b5",
+        "type": "button",
+        "label": "Find the shop",
+        "href": "https://example.com/shop",
+        "align": "center"
+      },
+      {
+        "id": "b6",
+        "type": "image",
+        "src": "https://orhansaid.com/htmail/presets/art/lny-firecrackers-456.png",
+        "alt": "",
+        "width": 536
+      }
+    ]
+  },
+  "footer": {
+    "blocks": [
+      {
+        "id": "f7",
+        "type": "paragraph",
+        "text": "You are getting this because you signed up at example.com. [Unsubscribe](https://example.com/unsubscribe)",
+        "align": "center"
+      }
+    ]
+  }
+}
