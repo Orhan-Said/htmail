@@ -7,11 +7,10 @@ Pictures hosted anywhere else are not the feed's and are not looked at.
 """
 import posixpath
 import re
-import zlib
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-from feed_previews import PNG_SIGNATURE
+import png_file
 
 from htmail import config
 from htmail.render.document import iter_blocks
@@ -38,7 +37,8 @@ def _is_ours(url: str) -> bool:
             and path.lower().startswith(folder.lower()))
 
 
-def _urls(document: dict) -> list[str]:
+def urls(document: dict) -> list[str]:
+    """The addresses of the feed's own pictures in a preset, each once."""
     return list(dict.fromkeys(
         block["src"] for _, block in iter_blocks(document)
         if block["type"] == "image" and _is_ours(block["src"])))
@@ -52,22 +52,11 @@ def _names(folder: Path | None) -> set[str]:
     return {path.name for path in folder.iterdir() if path.is_file()}
 
 
-def is_png(body: bytes) -> bool:
-    """Whether this is a whole PNG and nothing else: every chunk intact
-    through to IEND, and no bytes after it that would be published unseen."""
-    if not body.startswith(PNG_SIGNATURE):
-        return False
-    kinds, at = [], len(PNG_SIGNATURE)
-    while at + 12 <= len(body):
-        end = at + 8 + int.from_bytes(body[at:at + 4], "big")
-        if body[end:end + 4] != zlib.crc32(body[at + 4:end]).to_bytes(4, "big"):
-            return False
-        kinds = [*kinds, body[at + 4:at + 8]]
-        if kinds[-1] == b"IEND":
-            return (kinds[0] == b"IHDR" and b"IDAT" in kinds
-                    and end + 4 == len(body))
-        at = end + 4
-    return False
+def _taken(name: str, published: set[str]) -> list[str]:
+    """Published names that differ from a new one only in capitals. A Mac
+    would write the new picture over the published one."""
+    return sorted(other for other in published
+                  if other != name and other.lower() == name)
 
 
 def collect(documents: dict[str, dict], supplied: Path | None,
@@ -84,7 +73,7 @@ def collect(documents: dict[str, dict], supplied: Path | None,
 
     pictures, missing = {}, []
     for preset, document in documents.items():
-        for url in _urls(document):
+        for url in urls(document):
             name = url.removeprefix(ART_URL)
             if not FILENAME.fullmatch(name):
                 problems.append(
@@ -92,14 +81,20 @@ def collect(documents: dict[str, dict], supplied: Path | None,
                     "lower-case filename ending in .png")
             elif name not in here | there:
                 missing.append(f"{preset}: {name} is missing")
+            elif name not in there and _taken(name, there):
+                problems.append(
+                    f"{preset}: {name} differs only in capitals from "
+                    f"{', '.join(_taken(name, there))}, which is already "
+                    "published. Give the new picture a new name")
             elif name not in pictures:
                 folder = published if name in there else supplied
                 body = (folder / name).read_bytes()
-                if is_png(body):
-                    pictures[name] = body
+                wrong = png_file.problem(body)
+                if wrong:
+                    problems.append(f"{preset}: {folder / name} must be a "
+                                    f"whole PNG file, and it {wrong}")
                 else:
-                    problems.append(
-                        f"{preset}: {folder / name} is not a whole PNG file")
+                    pictures[name] = body
     if missing:
         looked = f"looked in {published}" + (
             f" and {supplied}" if supplied else

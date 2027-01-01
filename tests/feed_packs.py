@@ -1,9 +1,11 @@
 """Preset packs and pictures made for a test, so no test depends on which
 presets feed/ holds today or on a picture kept in the repository."""
+import importlib.util
 import json
 import subprocess
 import sys
 import zlib
+from unittest import mock
 
 from tests.paths import REPO_ROOT
 
@@ -14,6 +16,18 @@ OCCASIONS = ("Anniversary", "Birthday", "Christmas", "Easter",
              "Fourth of July", "Halloween", "Lunar New Year", "New Year",
              "Nowruz", "School", "Valentine's Day", "Wedding")
 EACH = 13
+
+
+def tool(name):
+    """A module from tools/, which finds its neighbours on sys.path only
+    while it loads."""
+    spec = importlib.util.spec_from_file_location(
+        name, REPO_ROOT / "tools" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    with mock.patch.object(sys, "path",
+                           [str(REPO_ROOT / "tools"), *sys.path]):
+        spec.loader.exec_module(module)
+    return module
 
 
 def write_preset(directory, slug, name, *, subject="Hello", pictures=()):
@@ -51,15 +65,22 @@ def write_big_pack(directory):
     build(directory)
 
 
-def _chunk(kind, data):
-    return (len(data).to_bytes(4, "big") + kind + data
-            + zlib.crc32(kind + data).to_bytes(4, "big"))
+def png_header(width, height, depth=8, colour=2, *methods):
+    """An IHDR chunk. `methods` are compression, filter and interlacing."""
+    return b"IHDR", (width.to_bytes(4, "big") + height.to_bytes(4, "big")
+                     + bytes([depth, colour, *(methods or (0, 0, 0))]))
+
+
+def png_of(*chunks, end=b""):
+    """A file in the shape of a PNG, with these (kind, data) chunks, each
+    with a right checksum whatever is in it."""
+    return b"\x89PNG\r\n\x1a\n" + b"".join(
+        len(data).to_bytes(4, "big") + kind + data
+        + zlib.crc32(kind + data).to_bytes(4, "big")
+        for kind, data in (*chunks, (b"IEND", end)))
 
 
 def png(width=300, height=200, rgb=(200, 16, 46)):
     """A whole PNG file of one colour."""
-    header = (width.to_bytes(4, "big") + height.to_bytes(4, "big")
-              + bytes([8, 2, 0, 0, 0]))
     rows = (b"\0" + bytes(rgb) * width) * height
-    return (b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", header)
-            + _chunk(b"IDAT", zlib.compress(rows)) + _chunk(b"IEND", b""))
+    return png_of(png_header(width, height), (b"IDAT", zlib.compress(rows)))

@@ -8,12 +8,19 @@ preview fetches nothing: any other image URL is a third-party server that has
 no business seeing the build, and its picture shows as it does in a mail
 client before remote images load.
 """
+from png_file import SIGNATURE
+
 WIDTH = 640           # CSS px. Email layouts are built around 600.
 SCALE = 2             # so the image stays sharp on high-density screens
 # A full-page shot is never shorter than the window, so a tall window padded
 # a short email with empty canvas. Start short and let the page set the height.
 START_HEIGHT = 100
-PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+# The pictures that were handed over and still do not show.
+UNSEEN = """(handed) => [...document.images]
+    .filter((image) => handed.includes(image.src) && !image.naturalWidth)
+    .map((image) => image.src)"""
 
 
 class PreviewError(RuntimeError):
@@ -55,6 +62,10 @@ def screenshots(pages: dict[str, str],
             for slug, html in pages.items():
                 page = context.new_page()
                 page.set_content(html, wait_until="load")
+                unseen = page.evaluate(UNSEEN, list(pictures))
+                if unseen:
+                    raise PreviewError(f"{slug}: the browser cannot show "
+                                       + ", ".join(unseen))
                 shots[slug] = page.screenshot(full_page=True, type="png")
                 page.close()
         finally:
@@ -64,6 +75,6 @@ def screenshots(pages: dict[str, str],
 
 def png_size(png: bytes) -> tuple[int, int]:
     """(width, height) from the PNG header."""
-    if png[:8] != PNG_SIGNATURE or png[12:16] != b"IHDR":
+    if png[:8] != SIGNATURE or png[12:16] != b"IHDR":
         raise PreviewError("the screenshot is not a PNG")
     return int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")

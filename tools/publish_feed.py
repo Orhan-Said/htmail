@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import sys
+import uuid
 from pathlib import Path
 
 import feed_art
@@ -29,6 +30,7 @@ from feed_previews import PreviewError, png_size, screenshots
 
 from htmail import feed
 from htmail.render.document import render_document
+from htmail.store import place_exclusively
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PREVIEWS = "previews"
@@ -36,6 +38,10 @@ PREVIEWS = "previews"
 
 class Refused(Exception):
     """Why the pack cannot go out. Nothing has been written."""
+
+
+class Stopped(Exception):
+    """Why the writing stopped among the pictures, before any preset."""
 
 
 def _read_json(body: bytes, what: str):
@@ -172,21 +178,48 @@ def render_previews(manifest: dict, documents: dict[str, dict],
     return out
 
 
+def _is_art(name: str) -> bool:
+    return name.startswith(f"{feed_art.FOLDER}/")
+
+
+def _put_new(partial: Path, path: Path, body: bytes) -> None:
+    """Give the file its name unless something has it, in one step, so that
+    of two publishes at once only one gets the name."""
+    try:
+        place_exclusively(partial, path)
+    except FileExistsError:
+        if path.read_bytes() != body:
+            raise Stopped(
+                f"{path} was not there a moment ago, and now another picture "
+                "is published under that name. Give the new picture a new "
+                "name") from None
+
+
 def write(target: Path, files: dict[str, bytes]) -> None:
-    # Pictures first and the manifest last: until it is written, clients
-    # still see the old one, and everything it leads to is already in place.
+    # Whatever leads to a file goes out after it: previews.json after the
+    # screenshots, and the manifest last. Until that is written, clients
+    # still see the old one, and everything it leads to is in place.
+    last = (f"{PREVIEWS}/previews.json", "index.json")
+
     def order(name):
-        return (name == "index.json",
-                not name.startswith(f"{feed_art.FOLDER}/"), name)
+        return (last.index(name) + 1 if name in last else 0,
+                not _is_art(name), name)
 
     for name in sorted(files, key=order):
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         # Whole or not at all: half a picture left by a full disk would be
-        # taken for the published one, and the real one then refused.
-        partial = path.with_name(f".{path.name}.part")
-        partial.write_bytes(files[name])
-        os.replace(partial, path)
+        # taken for the published one, and the real one then refused. The
+        # name is this write's own, in case two publishes run at once.
+        partial = path.with_name(f".{path.name}.{uuid.uuid4().hex}.part")
+        try:
+            partial.write_bytes(files[name])
+            if _is_art(name):
+                _put_new(partial, path, files[name])
+            else:
+                os.replace(partial, path)
+        finally:
+            partial.unlink(missing_ok=True)
 
 
 def leftovers(target: Path, written: set[str], skipped_previews: bool):
@@ -220,8 +253,7 @@ def _report(target, manifest, pictures, new_pictures, stale,
         print("\npreviews were not regenerated (--skip-previews); a site "
               "that checks them will refuse stale ones")
     retired = [name for name in stale
-               if name.startswith(f"{feed_art.FOLDER}/")
-               and name.endswith(".png")]
+               if _is_art(name) and name.endswith(".png")]
     others = [name for name in stale if name not in retired]
     if others:
         print("\nalready there and not part of this feed (left alone): "
@@ -279,7 +311,13 @@ def main():
 
     in_use = {f"{feed_art.FOLDER}/{name}" for name in pictures}
     stale = leftovers(target, set(files) | in_use, args.skip_previews)
-    write(target, files)
+    try:
+        write(target, files)
+    except Stopped as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        print("the website still has the presets it had. Pictures may have "
+              "been added, which changes nothing by itself", file=sys.stderr)
+        raise SystemExit(1) from None
     _report(target, manifest, pictures, new_pictures, stale,
             args.skip_previews)
 

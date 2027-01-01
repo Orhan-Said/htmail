@@ -5,6 +5,7 @@ email that was sent keeps pointing at them. So a preset whose picture is
 missing or broken is refused before anything is written, and so is a picture
 that would change one already published.
 """
+import errno
 import importlib.util
 import json
 import sys
@@ -14,24 +15,19 @@ from unittest import mock
 
 import pytest
 
-from tests.feed_packs import ART_URL, build, png, write_preset
-from tests.paths import REPO_ROOT
+from tests.feed_packs import (
+    ART_URL,
+    build,
+    png,
+    png_header,
+    png_of,
+    tool,
+    write_preset,
+)
 from tests.test_publish_feed import listing, publish
 
 HERO = "christmas-garland-hero.png"
 RED, GREEN = png(rgb=(200, 16, 46)), png(rgb=(0, 128, 64))
-
-
-def tool(name):
-    """A module from tools/, which finds its neighbours on sys.path only
-    while it loads."""
-    spec = importlib.util.spec_from_file_location(
-        name, REPO_ROOT / "tools" / f"{name}.py")
-    module = importlib.util.module_from_spec(spec)
-    with mock.patch.object(sys, "path",
-                           [str(REPO_ROOT / "tools"), *sys.path]):
-        spec.loader.exec_module(module)
-    return module
 
 
 @pytest.fixture
@@ -108,23 +104,115 @@ class TestCopying:
         assert result.returncode == 0, result.stderr
         assert listing(target) == ["christmas-garland.json", "index.json"]
 
-    def test_pictures_go_out_first_and_the_manifest_last(self, target):
+    def test_what_leads_to_a_file_goes_out_after_it(self, target):
+        """previews.json names the screenshots, and the manifest the rest."""
         order = []
         publisher = tool("publish_feed")
-        real = publisher.os.replace
 
-        def replace(temporary, path):
-            order.append(path.relative_to(target).as_posix())
-            real(temporary, path)
+        def noting(real):
+            def put(temporary, path):
+                order.append(path.relative_to(target).as_posix())
+                real(temporary, path)
+            return put
 
-        with mock.patch.object(publisher.os, "replace", replace):
+        with mock.patch.object(publisher.os, "replace",
+                               noting(publisher.os.replace)), \
+                mock.patch.object(publisher.os, "link",
+                                  noting(publisher.os.link)):
             publisher.write(target, {
-                "index.json": b"{}", "a.json": b"{}", "art/z.png": RED,
-                "previews/a.png": GREEN})
-        assert order == ["art/z.png", "a.json", "previews/a.png",
-                         "index.json"]
-        assert listing(target) == ["a.json", "art/z.png", "index.json",
-                                   "previews/a.png"]
+                "index.json": b"{}", "previews/previews.json": b"{}",
+                "z.json": b"{}", "art/z.png": RED, "previews/z.png": GREEN})
+        assert order == ["art/z.png", "previews/z.png", "z.json",
+                         "previews/previews.json", "index.json"]
+        assert listing(target) == sorted(order)
+
+
+class TestAPublishedPictureStays:
+    """The check before writing cannot see what another publish, started at
+    the same moment, is about to write."""
+
+    def test_one_that_appeared_since_the_check(self, target):
+        (target / "art").mkdir()
+        (target / "art" / HERO).write_bytes(GREEN)
+        publisher = tool("publish_feed")
+        with pytest.raises(publisher.Stopped, match=HERO):
+            publisher.write(target, {f"art/{HERO}": RED, "index.json": b"{}"})
+        assert (target / "art" / HERO).read_bytes() == GREEN
+        assert listing(target) == [f"art/{HERO}"]
+
+    def test_the_same_one_is_no_obstacle(self, target):
+        (target / "art").mkdir()
+        (target / "art" / HERO).write_bytes(RED)
+        tool("publish_feed").write(
+            target, {f"art/{HERO}": RED, "index.json": b"{}"})
+        assert listing(target) == [f"art/{HERO}", "index.json"]
+
+    def test_of_many_at_once_one_gets_the_name(self, target):
+        publisher = tool("publish_feed")
+        drawn = [png(rgb=(shade, 0, 0)) for shade in range(8)]
+        start, ended = threading.Barrier(len(drawn)), {}
+
+        def publish_one(number):
+            start.wait()
+            try:
+                publisher.write(target, {f"art/{HERO}": drawn[number]})
+                ended[number] = "published"
+            except publisher.Stopped:
+                ended[number] = "stopped"
+
+        threads = [threading.Thread(target=publish_one, args=(number,))
+                   for number in range(len(drawn))]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        assert len(ended) == len(drawn)
+        (winner,) = [n for n, how in ended.items() if how == "published"]
+        assert (target / "art" / HERO).read_bytes() == drawn[winner]
+        assert listing(target) == [f"art/{HERO}"]
+
+    @pytest.mark.parametrize("there", [None, GREEN])
+    def test_on_a_disk_without_hard_links(self, target, there):
+        """exFAT, FAT and some network drives."""
+        publisher = tool("publish_feed")
+        (target / "art").mkdir()
+        if there:
+            (target / "art" / HERO).write_bytes(there)
+
+        def no_links(*_):
+            raise OSError(errno.ENOTSUP, "Operation not supported")
+
+        with mock.patch.object(publisher.os, "link", no_links):
+            if there:
+                with pytest.raises(publisher.Stopped, match=HERO):
+                    publisher.write(target, {f"art/{HERO}": RED})
+            else:
+                publisher.write(target, {f"art/{HERO}": RED})
+        assert (target / "art" / HERO).read_bytes() == (there or RED)
+        assert listing(target) == [f"art/{HERO}"]
+
+    def test_it_says_how_far_it_got(self, source, target, art, capsys):
+        publisher = tool("publish_feed")
+        real = publisher.feed_art.collect
+
+        def collect(*args):
+            found = real(*args)
+            (target / "art").mkdir()
+            (target / "art" / HERO).write_bytes(GREEN)
+            return found
+
+        with mock.patch.object(publisher.feed_art, "collect", collect), \
+                mock.patch.object(sys, "argv", [
+                    "publish_feed.py", str(target), "--source", str(source),
+                    "--art", str(art), "--skip-previews"]), \
+                pytest.raises(SystemExit) as stop:
+            publisher.main()
+        assert stop.value.code == 1
+        said = capsys.readouterr().err
+        assert HERO in said
+        assert "still has the presets it had" in said
+        assert "nothing was written" not in said
+        assert listing(target) == [f"art/{HERO}"]
 
 
 class TestRefusals:
@@ -178,9 +266,10 @@ class TestRefusals:
     @pytest.mark.parametrize("body", [
         b"", b"\xff\xd8\xff\xe0 a jpeg", RED[:-20],
         RED.replace(b"IDAT", b"IDAX"), RED[:60] + b"\0\0\0" + RED[63:],
-        RED + b"notes",
+        RED + b"notes", png_of(png_header(0, 200), (b"IDAT", b"")),
+        png_of(png_header(300, 200), (b"IDAT", b"not packed")),
     ], ids=["empty", "jpeg", "cut-short", "renamed-chunk", "damaged",
-            "something-after-it"])
+            "something-after-it", "no-width", "no-picture-in-it"])
     def test_a_file_that_is_not_a_whole_png(self, source, target, art, body):
         (art / HERO).write_bytes(body)
         refused(send(target, source, "--art", str(art)), target,
@@ -198,6 +287,18 @@ class TestRefusals:
         (art / HERO).unlink()
         (art / "Christmas-Garland-Hero.png").write_bytes(RED)
         refused(send(target, source, "--art", str(art)), target, HERO)
+
+    def test_a_published_name_that_differs_only_in_case(self, source, target,
+                                                        art):
+        """On a Mac the new picture would replace the published one. On
+        Linux both would fit, and then no Mac could check the site out."""
+        (target / "art").mkdir()
+        (target / "art" / "Christmas-Garland-Hero.png").write_bytes(GREEN)
+        refused(send(target, source, "--art", str(art)), target, HERO,
+                "Christmas-Garland-Hero.png", "new name")
+        assert listing(target) == ["art/Christmas-Garland-Hero.png"]
+        assert (target / "art" / "Christmas-Garland-Hero.png").read_bytes() \
+            == GREEN
 
     def test_a_picture_redrawn_under_a_published_name(self, source, target,
                                                       art):
@@ -299,6 +400,15 @@ class TestPreviews:
         "https://example.com/" + HERO])
     def test_any_other_address_is_refused(self, url):
         assert self._height(url, {ART_URL + HERO: RED}) == 200
+
+    def test_one_that_does_not_show_stops_the_publish(self):
+        """A second net. Chromium shows what it can of a damaged file, so
+        the check of the file itself is the strict one."""
+        previews = tool("feed_previews")
+        url = ART_URL + HERO
+        for broken in (b"", png_of(png_header(0, 200))):
+            with pytest.raises(previews.PreviewError, match=HERO):
+                previews.screenshots({"one": self._page(url)}, {url: broken})
 
     def test_nothing_reaches_the_network(self, web):
         base, asked = web
