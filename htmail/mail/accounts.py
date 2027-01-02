@@ -84,6 +84,18 @@ class AccountChanged(AccountError):
             "and try again")
 
 
+class KeychainRefused(AccountError):
+    """The keychain is locked, or the user said no at its prompt. The
+    password is still there, so this is not an account without one."""
+
+    def __init__(self):
+        super().__init__(
+            "Your system keychain did not let htmail read the saved "
+            "password. Unlock the keychain or allow htmail to use it, and "
+            "try again. If that does not help, enter the password again in "
+            "the account settings.")
+
+
 @contextlib.contextmanager
 def _locked():
     # Only taking the lock can time out; a holder takes it again at once.
@@ -424,11 +436,12 @@ def _retry_failed_deletes() -> None:
     _settle(done=gone | named, failed=(), retried=due - gone)
 
 
-def _keychain_read(name: str) -> str | None:
+def _keychain_read(name: str) -> tuple[str | None, bool]:
+    """The password, if there is one, and whether the keychain refused."""
     try:
-        return _keyring.get_password(SERVICE, name)
-    except Exception:  # noqa: BLE001 - an unreadable keychain holds no password
-        return None
+        return _keyring.get_password(SERVICE, name), False
+    except Exception:  # noqa: BLE001 - a backend raises anything
+        return None, True
 
 
 def _mailbox(record: dict) -> tuple[str, str]:
@@ -493,7 +506,8 @@ def get_credentials(account_id: str) -> tuple[dict, str | None]:
     Falls back to the file even when keyring is installed: a locked keychain
     is ordinary, and without this, installing keyring would break sending for
     anyone whose password had not migrated yet -- reporting "no password
-    stored" while it sat in accounts.json.
+    stored" while it sat in accounts.json. With no file copy either, a
+    keychain that refuses is a KeychainRefused, not a missing password.
     """
     for _ in range(_ATTEMPTS):
         with _locked():
@@ -516,10 +530,13 @@ def get_credentials(account_id: str) -> tuple[dict, str | None]:
             # password is stored for this server.
             return _public(record), None
         name = _live_entry(record)
-        password = _keychain_read(name) if name else None
+        password, refused = _keychain_read(name) if name else (None, False)
         with _locked():
-            if _record(account_id) == record:
-                return _public(record), password
+            unchanged = _record(account_id) == record
+        if unchanged and refused:
+            raise KeychainRefused
+        if unchanged:
+            return _public(record), password
     raise AccountsBusy("the account kept changing while its password was "
                        "read; try again in a moment")
 
