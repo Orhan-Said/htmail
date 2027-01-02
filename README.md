@@ -255,6 +255,12 @@ a link to the HTML version. Nothing goes out unless you tick the box and
 confirm. If the account or the message changes while the form is open, nothing
 is sent until you confirm the new version.
 
+The form also shows what you could not see. A hidden character appears as its
+code, such as `[U+200B]`, and a long blank gap as its size, such as
+`[2999 blank lines]`. A space, a line break or an invisible character in a
+link can hide where it goes, and so can an `@` in front of the site's name.
+htmail refuses such a link before the form opens.
+
 One confirmation sends at most one email. A client that sends the same answer
 back again gets an error, not a second copy, whatever else it adds to the
 request. If that send failed outright, nothing went out, so the same

@@ -204,6 +204,80 @@ class TestLinksAndImages:
         assert "Links and images: none" in self._text(a_doc())
 
 
+class TestWhatCannotBeSeen:
+    """The form shows what goes out, or it protects nobody. A terminal code
+    in a subject rewrote the To line above it, and blank lines pushed the end
+    of an email out of sight."""
+
+    def _text(self, doc, to="you@example.com"):
+        msg = drafts.build(ACCOUNT, doc, {"to": to})
+        return drafts.confirmation(ACCOUNT, msg, preview_path=None, password="pw")
+
+    def _heading(self, text):
+        return self._text(a_doc_with({"type": "heading", "text": text}))
+
+    @pytest.mark.parametrize("char, code", [
+        ("\x00", "[U+0000]"), ("\x08", "[U+0008]"), ("\x1b", "[U+001B]"),
+        ("\x7f", "[U+007F]"), ("\x9b", "[U+009B]"), ("\u00ad", "[U+00AD]"),
+        ("\u200b", "[U+200B]"), ("\u202e", "[U+202E]"),
+        ("\u2066", "[U+2066]"), ("\u2800", "[U+2800]"),
+        ("\u3164", "[U+3164]"), ("\ufeff", "[U+FEFF]"),
+        ("\U000e0061", "[U+E0061]")])
+    def test_a_hidden_character_is_shown_as_its_code(self, char, code):
+        assert f"Subject: a{code}b\n" in self._text(a_doc(subject=f"a{char}b"))
+
+    @pytest.mark.parametrize("char, shown", [
+        ("\x85", "[U+0085]"), ("\u2028", "[U+2028]"),
+        ("\r", "\n")])     # the email itself has a plain line break here
+    def test_an_odd_line_break_is_not_hidden(self, char, shown):
+        text = self._text(a_doc_with({
+            "type": "button", "label": f"a{char}b",
+            "href": "https://go.example.com/"}))
+        assert f"\na{shown}b: https://go.example.com/" in text
+
+    def test_a_terminal_code_cannot_rewrite_the_line_above(self):
+        text = self._text(a_doc(subject="Hi\x1b[1A\x1b[2KTo: sam@example.com"))
+        assert ("\nTo: you@example.com\n"
+                "Subject: Hi[U+001B][1A[U+001B][2KTo: sam@example.com\n") in text
+
+    def test_a_padded_name_cannot_push_the_address_away(self):
+        text = self._text(a_doc(), to="Sam" + "\u3164" * 200
+                          + " <other@example.com>")
+        assert ("\nTo: Sam [201 blank characters, with U+3164] "
+                "<other@example.com>\n") in text
+
+    def test_a_long_blank_gap_is_counted(self):
+        text = self._heading("Top" + "\n" * 3000 + "Bottom")
+        assert text.endswith("\nTOP\n\n[2999 blank lines]\n\nBOTTOM")
+
+    def test_a_gap_is_counted_whatever_it_is_made_of(self):
+        text = self._heading("Top" + "\n \u3164\u200b" * 3000 + "\nBottom")
+        assert text.endswith("\nTOP\n\n[3000 blank lines, with U+3164, "
+                             "U+200B]\n\nBOTTOM")
+
+    @pytest.mark.parametrize("empty, code", [
+        ("\u2800", "U+2800"), ("\ufffc", "U+FFFC"), ("\U0001d159", "U+1D159"),
+        ("\u0e00", "U+0E00"), ("\uf860", "U+F860")])
+    def test_an_empty_symbol_does_not_break_a_gap_up(self, empty, code):
+        text = self._heading("Top" + (" " * 40 + empty) * 50 + "Bottom")
+        assert text.endswith(f"\nTOP [2050 blank characters, with {code}] BOTTOM")
+
+    def test_a_long_gap_in_a_line_is_counted(self):
+        text = self._text(a_doc(subject="Hi" + " " * 900 + "there"))
+        assert "\nSubject: Hi [900 blank characters] there\n" in text
+
+    @pytest.mark.parametrize("written", [
+        "Bonjour\u00a0! 20\u202f% \u00ab\u00a0oui\u00a0\u00bb",
+        "\u682a\u5f0f\u4f1a\u793e\u3000\u5c71\u7530",
+        "\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645",   # a joiner
+        "\u2764\ufe0f\u200d\U0001f525 \U0001f468\u200d\U0001f469",
+        "\u845b\U000e0100\u57ce",      # the variant of a letter in a name
+        "\U0001fae9",                # an emoji Python 3.11 does not know
+        "1\t2", "one\n\n\n\ntwo", "a" + " " * 40 + "b"])
+    def test_ordinary_text_is_shown_as_it_is(self, written):
+        assert self._heading(written).endswith("\n" + written.upper())
+
+
 class TestAccountVersion:
     def test_is_stable_for_the_same_account_and_password(self):
         assert (drafts.account_version(ACCOUNT, "pw")

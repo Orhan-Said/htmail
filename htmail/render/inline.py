@@ -5,12 +5,27 @@ would let a crafted link label reintroduce markup.
 """
 import html
 import re
-from urllib.parse import urlparse
+import unicodedata
+from urllib.parse import quote, urlparse
 
 LINK_SCHEMES = frozenset({"https", "mailto"})
 IMAGE_SCHEMES = frozenset({"https", "cid"})
 
 MAX_URL = 2048
+
+# What is drawn as nothing: spaces and line breaks, control characters,
+# Unicode's Default_Ignorable_Code_Point (Python has no table for it), the
+# marks around an interlinear note and three empty symbols. Private and
+# unassigned code points are in it too, as fonts draw some of them as nothing.
+# Unassigned ones above U+FFFF are not, or an emoji newer than Python's own
+# tables would be.
+BLANK = re.compile(
+    r"[\s\x00-\x1f\x7f-\x9f\xad\u034f\u061c\u115f\u1160\u17b4\u17b5"
+    r"\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164"
+    r"\ue000-\uf8ff\ufe00-\ufe0f\ufeff\uffa0\ufff0-\ufffc\U0001bca0-\U0001bca3"
+    r"\U0001d159\U0001d173-\U0001d17a\U000e0000-\U000e0fff"
+    + "".join(char for char in map(chr, range(0x10000))
+              if unicodedata.category(char) == "Cn") + "]+")
 
 # The URL portion is bounded. Unbounded, "[a](" repeated makes each "[" scan
 # the whole remaining string for a ")" that never comes -- quadratic, and a
@@ -25,6 +40,22 @@ _ITALIC = re.compile(r"(?<!\*)\*(?!\*)(?!\s)([^*]+?)(?<!\s)(?<!\*)\*(?!\*)")
 
 class InvalidURL(ValueError):
     pass
+
+
+def _check_visible(address: str) -> None:
+    """Refuse an address with anything in it that nobody can see.
+
+    Browsers drop line breaks and tabs from an address, and so does urlparse,
+    so "https://example.com\\n.evil.com" reads as one site and opens another.
+    """
+    blank = BLANK.search(address)
+    if not blank:
+        return
+    first = blank[0][0]
+    what = ("a space" if first == " " else
+            f"an invisible character, U+{ord(first):04X} in Unicode,")
+    raise InvalidURL(f"there is {what} in {address!r}; remove it, or write it "
+                     f"as {quote(first)}")
 
 
 def validate_url(raw: str, *, schemes: frozenset) -> str:
@@ -61,6 +92,14 @@ def validate_url(raw: str, *, schemes: frozenset) -> str:
         raise InvalidURL(
             f"{raw!r} carries mailto parameters; write it as "
             "mailto:someone@example.com")
+    # What stands in front of the @ is a name to log in with, so
+    # https://example.com@evil.com opens evil.com.
+    if scheme == "https" and "@" in parsed.netloc:
+        raise InvalidURL(
+            f"{raw!r} has an @ in front of the site's name, which hides where "
+            "it goes; remove the @ and what is before it, or write an email "
+            "address as mailto:someone@example.com")
+    _check_visible(candidate)
     return candidate
 
 

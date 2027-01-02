@@ -273,6 +273,38 @@ class TestSend:
         assert "Hello there." in question
         assert "HTML version: file://" in question
 
+    def test_what_cannot_be_seen_is_written_out_in_the_question(
+            self, mode, account, outbox):
+        subject = "Notes\x1b[1A\x1b[2KTo: sam@example.com"
+        asker = Asker()
+        out = payload(call("send_email", {"account_id": account["id"],
+                                          "document": a_doc(subject=subject),
+                                          "to": "you@example.com"},
+                           elicit=asker, mode=mode))
+        question = asker.asked[0].message
+        assert ("To: you@example.com\nSubject: Notes[U+001B][1A[U+001B][2K"
+                "To: sam@example.com\n") in question
+        # Only the question is written differently, not the email.
+        assert out["sent"] is True
+        assert str(outbox[0]["msg"]["Subject"]) == subject
+
+    @pytest.mark.parametrize("href", [
+        "https://www.example.com\n.evil.example/login",
+        "https://www.example.com@evil.example/login"])
+    def test_a_link_that_hides_its_site_asks_nothing(
+            self, mode, href, account, outbox):
+        asker = Asker()
+        doc = a_doc()
+        doc["body"]["blocks"][0] = {"id": "b1", "type": "button",
+                                    "label": "Log in", "href": href}
+        text = error_text(call("send_email", {"account_id": account["id"],
+                                              "document": doc,
+                                              "to": "you@example.com"},
+                               elicit=asker, mode=mode))
+        assert "body.blocks[0].href" in text
+        assert asker.asked == []
+        assert outbox == []
+
     def test_declining_sends_nothing(self, mode, account, outbox):
         out = payload(call("send_email", {"account_id": account["id"],
                                           **SEND_ARGS},
