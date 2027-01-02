@@ -11,6 +11,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api", reason="playwright is not installed")
 
+from htmail.mail.message import envelope
 from tests.test_e2e import browser, page, server  # noqa: F401  fixtures
 
 pytestmark = pytest.mark.e2e
@@ -137,6 +138,90 @@ class TestMessageDetails:
         ready.click("#send-btn")
         _wait_for(ready, lambda: len(outbox) == 2)
         assert outbox[0]["Message-ID"] != outbox[1]["Message-ID"]
+
+
+class TestTheWholeSendBar:
+    # Every byte value, so a file that is read as text cannot pass.
+    CONTENT = bytes(range(256)) * 40
+
+    def test_all_of_it_is_in_the_sent_message(self, ready, outbox):
+        """The page gathers these itself and reports a send either way, so a
+        field or a file it dropped would go unnoticed."""
+        ready.fill("#cc", "cat@example.com")
+        ready.fill("#bcc", "hidden@example.com")
+        ready.fill("#reply-to", "desk@example.com")
+        ready.set_input_files("#attachments", files=[
+            {"name": "contract.pdf", "mimeType": "application/pdf",
+             "buffer": self.CONTENT},
+            {"name": "notes.txt", "mimeType": "text/plain",
+             "buffer": b"two"}])
+        ready.wait_for_function("() => state.attachments.length === 2")
+        ready.click("#send-btn")
+        _status(ready, "Sent to")
+        (sent,) = outbox
+        assert envelope(sent)[1] == [
+            "you@example.com", "cat@example.com", "hidden@example.com"]
+        assert sent["Cc"] == "cat@example.com"
+        assert sent["Reply-To"] == "desk@example.com"
+        assert [(part.get_filename(), part.get_content_type(),
+                 part.get_payload(decode=True))
+                for part in sent.iter_attachments()] == [
+            ("contract.pdf", "application/pdf", self.CONTENT),
+            ("notes.txt", "text/plain", b"two")]
+
+
+class TestATestToMyself:
+    """The button says "to myself", so nobody in To, Cc or Bcc gets it."""
+
+    @pytest.fixture
+    def addressed(self, ready):
+        """A draft with somebody in each of the three lists."""
+        ready.fill("#cc", "cat@example.com")
+        ready.fill("#bcc", "hidden@example.com")
+        return ready
+
+    def test_it_reaches_the_accounts_address_and_nobody_else(self, addressed,
+                                                             outbox):
+        addressed.fill("#subject", "Quarterly numbers")
+        addressed.fill("#reply-to", "desk@example.com")
+        addressed.click("#test-btn")
+        _status(addressed, "Sent to")
+        (sent,) = outbox
+        assert envelope(sent)[1] == ["me@example.com"]
+        assert sent["To"] == "me@example.com"
+        assert (sent["Cc"], sent["Bcc"]) == (None, None)
+        # The rest of the draft is what is being tried out.
+        assert sent["Subject"] == "Quarterly numbers"
+        assert sent["Reply-To"] == "desk@example.com"
+
+    def test_the_real_send_after_it_still_goes_to_everyone(self, addressed,
+                                                           outbox):
+        addressed.fill("#subject", "Quarterly numbers")
+        addressed.click("#details-btn")
+        addressed.wait_for_selector("#details-dialog[open]")
+        reviewed = addressed.evaluate("state.messageId")
+        addressed.click("#details-dialog button")
+        addressed.click("#test-btn")
+        _status(addressed, "Sent to me@example.com")
+        assert [addressed.input_value(field)
+                for field in ("#to", "#cc", "#bcc")] == [
+            "you@example.com", "cat@example.com", "hidden@example.com"]
+        assert addressed.evaluate("state.messageId") == reviewed
+        assert addressed.evaluate("htmail.dirty") is True
+
+        addressed.click("#send-btn")
+        _status(addressed, "Sent to you@example.com")
+        assert envelope(outbox[1])[1] == [
+            "you@example.com", "cat@example.com", "hidden@example.com"]
+        assert outbox[1]["Message-ID"] == reviewed
+
+    def test_a_cc_that_cannot_be_read_does_not_stop_it(self, ready, outbox):
+        ready.fill("#cc", "cat@example.com, bob")
+        ready.fill("#bcc", "dan")
+        ready.click("#test-btn")
+        _status(ready, "Sent to")
+        (sent,) = outbox
+        assert envelope(sent)[1] == ["me@example.com"]
 
 
 def _wait_for(tab, condition, timeout_ms=5000):
