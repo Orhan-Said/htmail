@@ -237,6 +237,7 @@ SPANS = [
     'gh release create',
     'gh release list -R github.com/Orhan-Said/htmail',
     'vX.Y.Z',
+    'github-release',
     'gh release delete -R github.com/Orhan-Said/htmail vX.Y.Z --yes',
     'github-release',
 ]

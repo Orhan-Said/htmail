@@ -539,12 +539,16 @@ no later version is tagged.
     version is given up while PyPI holds files of it, and those files stay
     public.
 - **The `github-release` job failed.** The package is already on PyPI, so
-  do not re-tag. `gh release create` makes a draft, uploads each file and
-  then publishes, in separate steps, so a failed job can leave a draft or a
-  half-made release behind. Run
-  `gh release list -R github.com/Orhan-Said/htmail`. If it shows a release
-  or a draft for `vX.Y.Z`, delete it with
-  `gh release delete -R github.com/Orhan-Said/htmail vX.Y.Z --yes`, which
-  keeps the tag. Then re-run only the `github-release` job. PyPI never
-  accepts a file name twice, even after you delete the file, so the fix for
-  a broken upload is the next version.
+  do not re-tag. PyPI never accepts a file name twice, even after you delete
+  the file, so the fix for a broken upload is the next version.
+  `gh release create` makes a draft, uploads each file to it and publishes
+  it last. Run `gh release list -R github.com/Orhan-Said/htmail` and look
+  for `vX.Y.Z`.
+  - If it is not there, re-run only the `github-release` job.
+  - If it is there as a *Draft*, delete the draft with
+    `gh release delete -R github.com/Orhan-Said/htmail vX.Y.Z --yes`, which
+    keeps the tag. Then re-run only the `github-release` job.
+  - If it is there and not a draft, it was published with every file, so
+    there is nothing to re-run. Never delete it: a published release is
+    immutable, and GitHub takes no new release for the tag of one that was
+    deleted.

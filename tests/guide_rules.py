@@ -20,8 +20,8 @@ release, gh workflow run, which starts a rehearsal of the noted
 commit, and two gh api calls, for the tag object and the tag; after a
 failed build, check or smoke test, a gh api call for the tag that gives
 the version up; and after a failed github-release job, gh release
-delete, which deletes a release or a draft and keeps its tag. No shape runs git. A shape changes only
-with the guide's code and the maintainer's review.
+delete, for a draft the job left, which keeps its tag. No shape runs git.
+A shape changes only with the guide's code and the maintainer's review.
 """
 import re
 
