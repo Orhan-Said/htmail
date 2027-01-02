@@ -13,9 +13,10 @@ however sh, gh or git would read it: another flag, host, repository or
 endpoint, a line added, an expansion, a substitution, a here-document, a
 wrapper, another shell, or a word the guide does not use.
 
-The shapes change GitHub only through these: in the setup, two gh api
-calls, for the protect main ruleset and private vulnerability reporting;
-in each release, gh workflow run, which starts a rehearsal of the noted
+The shapes change GitHub only through these: in the setup, five gh api
+calls, for the protect main ruleset, release immutability, secret
+scanning, Dependabot alerts and private vulnerability reporting; in each
+release, gh workflow run, which starts a rehearsal of the noted
 commit, and two gh api calls, for the tag object and the tag; after a
 failed build, check or smoke test, a gh api call for the tag that gives
 the version up; and after a failed github-release job, gh release
@@ -49,6 +50,13 @@ BLOCKS = [
     ("bash", _lines(
         'id=$(gh api --hostname github.com repos/Orhan-Said/htmail/rulesets --jq \'.[] | select(.name == "protect main") | .id\')',
         'gh api --hostname github.com --method PUT "repos/Orhan-Said/htmail/rulesets/$id" --input .github/rulesets/protect-main.json',
+    )),
+    # Setup step 3: turn on release immutability, secret scanning and
+    # Dependabot alerts.
+    ("bash", _lines(
+        "gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/immutable-releases",
+        "gh api --hostname github.com --method PATCH repos/Orhan-Said/htmail -f 'security_and_analysis[secret_scanning][status]=enabled' --jq .security_and_analysis.secret_scanning.status",
+        "gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/vulnerability-alerts",
     )),
     # Setup step 3: turn on private vulnerability reporting.
     ("bash", _lines(

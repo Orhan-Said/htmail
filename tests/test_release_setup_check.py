@@ -106,6 +106,14 @@ def with_parameters(rule_type, **parameters):
     return change
 
 
+# The rules GitHub lists for an environment: the refs it takes runs from
+# and, for pypi, who has to approve its job.
+REFS_RULE = {"id": 1, "type": "branch_policy"}
+REVIEW_RULE = {"id": 2, "type": "required_reviewers",
+               "prevent_self_review": False, "reviewers": [
+                   {"type": "User", "reviewer": {"login": "owner"}}]}
+
+
 def ready(files=FILES, **changes):
     """GitHub's answers for a repository set up as the guide says, with its
     rulesets as files has them and changes applied: a path mapped to None is
@@ -126,6 +134,10 @@ def ready(files=FILES, **changes):
         f"{base}/actions/variables?per_page=30": {"total_count": 0,
                                                   "variables": []},
         f"{base}/private-vulnerability-reporting": {"enabled": True},
+        f"{base}/immutable-releases": {"enabled": True,
+                                       "enforced_by_owner": False},
+        f"{base}/secret-scanning/alerts?per_page=1": [],
+        f"{base}/dependabot/alerts?per_page=1": [],
         f"{base}/rulesets?per_page=100": [
             {"id": 100 + index, "name": ruleset["name"]}
             for index, ruleset in enumerate(files.values())],
@@ -133,10 +145,12 @@ def ready(files=FILES, **changes):
     for index, ruleset in enumerate(files.values()):
         table[f"{base}/rulesets/{100 + index}"] = as_github_returns(
             ruleset, 100 + index)
-    for name, (rule, kind) in (("pypi", ("v*", "tag")),
-                               ("testpypi", ("main", "branch"))):
+    for name, (rule, kind), rules in (
+            ("pypi", ("v*", "tag"), [REFS_RULE, REVIEW_RULE]),
+            ("testpypi", ("main", "branch"), [REFS_RULE])):
         table[f"{base}/environments/{name}"] = {
-            "name": name, "deployment_branch_policy": {
+            "name": name, "protection_rules": rules,
+            "deployment_branch_policy": {
                 "protected_branches": False, "custom_branch_policies": True}}
         table[f"{base}/environments/{name}/deployment-branch-policies"
               "?per_page=100"] = {"total_count": 1, "branch_policies": [
@@ -355,13 +369,13 @@ class TestSetup:
         ("actions/variables?per_page=30",
          {"total_count": 1, "variables": [None]},
          "runners: GitHub's answer for a variable has no name"),
-        ("environments/pypi", ["pypi"],
-         ("environment pypi: GitHub's answer for environment pypi is not an "
-          "object")),
-        ("environments/pypi", {"name": "pypi",
-                               "deployment_branch_policy": "v*"},
-         ("environment pypi: GitHub's answer for environment pypi has no "
-          "deployment_branch_policy")),
+        ("environments/testpypi", ["testpypi"],
+         ("environment testpypi: GitHub's answer for environment testpypi is "
+          "not an object")),
+        ("environments/testpypi", {"name": "testpypi",
+                                   "deployment_branch_policy": "main"},
+         ("environment testpypi: GitHub's answer for environment testpypi has "
+          "no deployment_branch_policy")),
         ("environments/pypi/deployment-branch-policies?per_page=100",
          {"total_count": 1, "branch_policies": [{"type": "tag"}]},
          ("environment pypi: GitHub's answer for a deployment rule for pypi "
@@ -424,11 +438,14 @@ class TestSetup:
         assert problems(fetch) == [
             (f"environment pypi: gh api repos/{REPO}/environments/pypi: "
              "Not Found (HTTP 404)"),
+            (f"approval of uploads to PyPI: gh api repos/{REPO}/environments/"
+             "pypi: Not Found (HTTP 404)"),
             "private vulnerability reporting is off"]
 
     def test_an_environment_open_to_every_branch_is_reported(self):
         fetch = ready(**{"environments/pypi": {
-            "name": "pypi", "deployment_branch_policy": None}})
+            "name": "pypi", "deployment_branch_policy": None,
+            "protection_rules": [REVIEW_RULE]}})
         assert problems(fetch) == [
             ("environment pypi takes runs from any branch or tag, "
              "not only v* (tag)")]

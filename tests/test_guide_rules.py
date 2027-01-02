@@ -165,6 +165,16 @@ CHANGED = [
      "repos/Orhan-Said/htmail/private-vulnerability-reporting"),
     ("gh api --hostname github.com --method PUT "
      "repos/Orhan-Said/htmail/private-vulnerability-reporting "),
+    # A protection turned off, or another setting of the repository changed.
+    ("gh api --hostname github.com --method DELETE "
+     "repos/Orhan-Said/htmail/immutable-releases"),
+    ("gh api --hostname github.com --method DELETE "
+     "repos/Orhan-Said/htmail/vulnerability-alerts"),
+    ("gh api --hostname github.com --method PATCH repos/Orhan-Said/htmail "
+     "-f 'security_and_analysis[secret_scanning][status]=disabled' "
+     "--jq .security_and_analysis.secret_scanning.status"),
+    ("gh api --hostname github.com --method PATCH repos/Orhan-Said/htmail "
+     "-f visibility=private"),
     "python3.12 tools/setup_check.py --repo Orhan-Said/htmail-evil",
     "python3.12 tools/check_pictures.py htmail/presets/../elsewhere",
     "gh workflow run -R github.com/Orhan-Said/htmail release.yml --ref other",
