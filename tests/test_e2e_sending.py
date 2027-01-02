@@ -140,6 +140,36 @@ class TestMessageDetails:
         assert outbox[0]["Message-ID"] != outbox[1]["Message-ID"]
 
 
+class TestTheWholeSendBar:
+    # Every byte value, so a file that is read as text cannot pass.
+    CONTENT = bytes(range(256)) * 40
+
+    def test_all_of_it_is_in_the_sent_message(self, ready, outbox):
+        """The page gathers these itself and reports a send either way, so a
+        field or a file it dropped would go unnoticed."""
+        ready.fill("#cc", "cat@example.com")
+        ready.fill("#bcc", "hidden@example.com")
+        ready.fill("#reply-to", "desk@example.com")
+        ready.set_input_files("#attachments", files=[
+            {"name": "contract.pdf", "mimeType": "application/pdf",
+             "buffer": self.CONTENT},
+            {"name": "notes.txt", "mimeType": "text/plain",
+             "buffer": b"two"}])
+        ready.wait_for_function("() => state.attachments.length === 2")
+        ready.click("#send-btn")
+        _status(ready, "Sent to")
+        (sent,) = outbox
+        assert envelope(sent)[1] == [
+            "you@example.com", "cat@example.com", "hidden@example.com"]
+        assert sent["Cc"] == "cat@example.com"
+        assert sent["Reply-To"] == "desk@example.com"
+        assert [(part.get_filename(), part.get_content_type(),
+                 part.get_payload(decode=True))
+                for part in sent.iter_attachments()] == [
+            ("contract.pdf", "application/pdf", self.CONTENT),
+            ("notes.txt", "text/plain", b"two")]
+
+
 class TestATestToMyself:
     """The button says "to myself", so nobody in To, Cc or Bcc gets it."""
 
