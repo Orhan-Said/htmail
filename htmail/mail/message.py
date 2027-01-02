@@ -40,6 +40,8 @@ MAX_MESSAGE_ID = 250
 # RFC 5322 msg-id, restricted to printable ASCII with no angle brackets, no
 # whitespace and exactly one @. Strict on purpose: it goes into a header.
 MESSAGE_ID = re.compile(r"\A<[!-;=?A-~]+@[!-;=?A-~]+>\Z")
+# A main type that the header parser reads back exactly as written.
+PLAIN_TOKEN = re.compile(r"[A-Za-z0-9!#$&^_.+-]+")
 # Each header that holds a typed list: its option, and its name in messages.
 LISTS = {"To": ("to", "the recipient list"), "Cc": ("cc", "cc"),
          "Bcc": ("bcc", "bcc"), "Reply-To": ("reply_to", "reply-to")}
@@ -217,6 +219,28 @@ def _seal_boundaries(msg) -> None:
         part.set_boundary(f"htmail-{token}")
 
 
+def _file_type(content_type: str) -> tuple[str, str]:
+    """The maintype and subtype an uploaded file is sent under.
+
+    A file's bytes go out as base64, which RFC 2046 5.2 forbids for
+    message/rfc822, partial and external-body, and RFC 2045 6.4 for
+    multipart/*. The other message types are treated alike for simplicity.
+    A mail program that follows the rule shows such a part as a broken nested
+    mail, and the standard library fails on message/delivery-status. They
+    travel as plain bytes, which keeps the file as it was.
+
+    The header parser decodes encoded words and drops comments afterwards,
+    so a main type that is not a plain token could still be read as one of
+    these and is treated the same.
+    """
+    maintype, _, subtype = content_type.partition("/")
+    name = maintype.partition(";")[0].strip()
+    if name and (name.lower() in ("message", "multipart")
+                 or not PLAIN_TOKEN.fullmatch(name)):
+        return "application", "octet-stream"
+    return maintype, subtype
+
+
 def _typed_lists(options) -> dict[str, list]:
     return {header: parse_recipients(
                 _bounded(options.get(key), MAX_ADDRESS_FIELD, field),
@@ -276,13 +300,13 @@ def build_message(doc, options, inline_images=(), attachments=()):
         # major client reads it.
         html_part = msg.get_payload()[1]
         for image in inline_images:
-            maintype, _, subtype = image["content_type"].partition("/")
+            maintype, subtype = _file_type(image["content_type"])
             html_part.add_related(
                 image["data"], maintype=maintype, subtype=subtype,
                 cid=f'<{image["cid"]}>', filename=image["filename"])
 
     for attachment in attachments:
-        maintype, _, subtype = attachment["content_type"].partition("/")
+        maintype, subtype = _file_type(attachment["content_type"])
         msg.add_attachment(attachment["data"], maintype=maintype,
                            subtype=subtype or "octet-stream",
                            filename=attachment["filename"])
