@@ -11,6 +11,8 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
   the site's name, as in `https://example.com@other.example`, is refused as
   well. A preset you saved with such a link does not open until you correct the
   link in its file, in `~/.htmail/presets`.
+- When `htmail-mcp` writes a preview file, it deletes those last written more
+  than a week ago. Each holds a whole email, and they used to stay for good.
 
 ### Fixed
 

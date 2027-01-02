@@ -4,12 +4,14 @@ The server sends nothing the user has not confirmed, so the confirmation is
 the part that matters: it is written from the built message's own headers
 and its own plain-text part, never from anything the caller describes.
 """
+import contextlib
 import hashlib
 import hmac
 import json
 import os
 import re
 import secrets
+import time
 import unicodedata
 from html.parser import HTMLParser
 
@@ -50,6 +52,8 @@ _PREVIEW_HEAD = ('<head>'
                  f'<meta http-equiv="Content-Security-Policy" '
                  f'content="{PREVIEW_CSP}">'
                  '<meta name="referrer" content="no-referrer">')
+PREVIEW_KEEP_SECONDS = 7 * 24 * 3600
+_PREVIEW_NAME = re.compile(r"[0-9a-f]{32}\.html")
 
 
 def validate(document: dict) -> dict:
@@ -222,6 +226,21 @@ def confirmation(account: dict, msg, *, preview_path,
     return BLANK.sub(_gap, "\n".join(lines))
 
 
+def _drop_old_previews(folder) -> None:
+    """Delete each preview last written over PREVIEW_KEEP_SECONDS ago.
+
+    It holds a whole email, and nothing else deletes it. A file with a name
+    write_preview does not give stays, and one that cannot be deleted does
+    not stop the preview being written now.
+    """
+    oldest = time.time() - PREVIEW_KEEP_SECONDS
+    for path in folder.iterdir():
+        if _PREVIEW_NAME.fullmatch(path.name):
+            with contextlib.suppress(OSError):
+                if path.lstat().st_mtime < oldest:
+                    path.unlink()
+
+
 def write_preview(document: dict):
     """The rendered HTML, as a file the user can open in a browser.
 
@@ -234,7 +253,9 @@ def write_preview(document: dict):
     html = html.replace("<head>", _PREVIEW_HEAD, 1)
     data = html.encode("utf-8")
     name = hashlib.sha256(data).hexdigest()[:32] + ".html"
-    path = config.previews_dir() / name
+    folder = config.previews_dir()
+    _drop_old_previews(folder)
+    path = folder / name
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "wb") as handle:
         handle.write(data)

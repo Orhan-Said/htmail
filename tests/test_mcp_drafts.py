@@ -2,7 +2,9 @@
 
 None of this needs the MCP SDK, so it runs everywhere the app does.
 """
+import os
 import stat
+import time
 
 import pytest
 
@@ -145,6 +147,47 @@ class TestPreview:
     def test_different_document_different_file(self):
         assert (drafts.write_preview(a_doc(text="one"))
                 != drafts.write_preview(a_doc(text="two")))
+
+
+def aged(path, days):
+    """`path` as it would be if it was last written `days` days ago."""
+    then = time.time() - days * 24 * 3600
+    os.utime(path, (then, then))
+    return path
+
+
+class TestPreviewsAreNotKept:
+    """Each one holds a whole email, and nothing ever deleted them."""
+
+    def test_one_over_a_week_old_goes_when_another_is_written(self):
+        aged(drafts.write_preview(a_doc(text="old")), days=8)
+        new = drafts.write_preview(a_doc(text="new"))
+        assert list(new.parent.iterdir()) == [new]
+
+    def test_one_from_this_week_stays(self):
+        recent = aged(drafts.write_preview(a_doc(text="recent")), days=6)
+        drafts.write_preview(a_doc(text="new"))
+        assert "recent" in recent.read_text(encoding="utf-8")
+
+    def test_writing_one_again_keeps_it_another_week(self):
+        again = aged(drafts.write_preview(a_doc(text="again")), days=8)
+        drafts.write_preview(a_doc(text="again"))
+        drafts.write_preview(a_doc(text="new"))
+        assert "again" in again.read_text(encoding="utf-8")
+
+    def test_a_file_of_the_users_own_stays(self):
+        own = config.previews_dir() / "my copy.html"
+        own.write_text("kept", encoding="utf-8")
+        aged(own, days=400)
+        drafts.write_preview(a_doc())
+        assert own.read_text(encoding="utf-8") == "kept"
+
+    def test_one_that_cannot_be_deleted_does_not_stop_the_next(self):
+        # A folder of that name: unlink refuses it on every system.
+        stuck = config.previews_dir() / ("a" * 32 + ".html")
+        stuck.mkdir()
+        aged(stuck, days=8)
+        assert drafts.write_preview(a_doc()).is_file()
 
 
 def a_doc_with(*blocks):

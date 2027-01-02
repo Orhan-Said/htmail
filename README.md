@@ -261,6 +261,10 @@ code, such as `[U+200B]`, and a long blank gap as its size, such as
 link can hide where it goes, and so can an `@` in front of the site's name.
 htmail refuses such a link before the form opens.
 
+The HTML version is a file in `~/.htmail/previews` that only you can read.
+`preview_email` writes one as well, and each holds the whole email. Whenever
+htmail writes one, it deletes those last written more than a week ago.
+
 One confirmation sends at most one email. A client that sends the same answer
 back again gets an error, not a second copy, whatever else it adds to the
 request. If that send failed outright, nothing went out, so the same
