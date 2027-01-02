@@ -45,7 +45,7 @@ def test_the_lock_asks_for_exact_build_tools():
     asked = entries((TOOLS / "release-requirements.in").read_text(
         encoding="utf-8"))
     assert [Requirement(line).name for line in asked] == [
-        "build", "twine", "setuptools"]
+        "build", "packaging", "setuptools"]
     for line in asked:
         assert re.fullmatch(r"[a-z]+==\d+(\.\d+)+", line), line
 
@@ -53,7 +53,7 @@ def test_the_lock_asks_for_exact_build_tools():
 def test_every_locked_requirement_has_a_pinned_version_and_hashes():
     pins = locked()
     assert pins["build"][0] == "1.6.1"
-    assert pins["twine"][0] == "7.0.0"
+    assert pins["packaging"][0] == "26.4"
     for name, (_, hashes) in pins.items():
         assert hashes >= 1, name
 

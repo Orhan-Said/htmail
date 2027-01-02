@@ -2,7 +2,9 @@
 # release-requirements.txt made from this file; regenerate it after any
 # change here with the command at the top of that file.
 build==1.6.1
-twine==7.0.0
+# tools/metadata_check.py reads the built files' metadata with it. build
+# needs it too.
+packaging==26.4
 # pyproject.toml asks for setuptools>=77. The build runs with --no-isolation,
 # so this exact version is the one that builds the wheel.
 setuptools==84.2.1

@@ -139,7 +139,7 @@ def test_the_build_installs_only_hash_locked_tools():
     assert step["run"].splitlines() == [
         "pip install --require-hashes -r tools/release-requirements.txt",
         "python -m build --no-isolation",
-        "twine check --strict dist/*",
+        "python tools/metadata_check.py dist",
     ]
 
 
