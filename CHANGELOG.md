@@ -4,10 +4,29 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- A link or image address with a space, a line break or an invisible character
+  in it is refused, in the app too. Write a space as `%20`. An `@` in front of
+  the site's name, as in `https://example.com@other.example`, is refused as
+  well. A preset you saved with such a link does not open until you correct the
+  link in its file, in `~/.htmail/presets`.
+- When `htmail-mcp` writes a preview file, it deletes those last written more
+  than a week ago. Each holds a whole email, and they used to stay for good.
+
 ### Fixed
 
 - "Send test to myself" also delivered the test to everyone in Cc and Bcc, in
   every version from 0.1.0. It now goes to the account's own address only.
+
+### Security
+
+- In 0.1.0 and 0.1.1, an email written by an AI model could make the
+  confirmation form of `htmail-mcp` show something other than what was sent. A
+  link could read as one site and open another, a subject could overwrite the
+  To line in a terminal, and blank lines could push the end of an email out of
+  sight. The form now shows a hidden character as its code, such as
+  `[U+200B]`, and a long blank gap as its size, and such links are refused.
 
 ## [0.1.1] - 2027-01-01
 

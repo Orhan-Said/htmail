@@ -142,6 +142,8 @@ class TestValidationSeesEveryLinkRenderingWould:
         "javascript&colon;alert(1)",
         "javascript:" + "a" * 2200,
         " javascript:alert(1) ",
+        "https://e.com@evil.example", "https://e.com/a b",
+        'https://e.com "a title"',
     ])
     @pytest.mark.parametrize("kind", ["paragraph", "quote", "smallprint"])
     def test_refused_in_every_markup_field(self, kind, payload):

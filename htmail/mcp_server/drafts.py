@@ -4,11 +4,15 @@ The server sends nothing the user has not confirmed, so the confirmation is
 the part that matters: it is written from the built message's own headers
 and its own plain-text part, never from anything the caller describes.
 """
+import contextlib
 import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
+import time
+import unicodedata
 from html.parser import HTMLParser
 
 from htmail import config
@@ -21,12 +25,18 @@ from htmail.render.document import (
     render_document,
     validate_document,
 )
+from htmail.render.inline import BLANK
 
 # Everything else the message needs comes from the account (who it is from)
 # or the document (its subject and content). A caller cannot name a sender.
 # A message_id is used only by the account and address it was made for.
 OPTION_KEYS = ("to", "cc", "bcc", "reply_to", "in_reply_to", "references",
                "message_id")
+
+# The longest gaps the form shows as they are. The presets that come with
+# htmail have none over one blank line, or over two spaces in a line.
+MOST_BLANK_LINES = 3
+MOST_BLANKS = 40
 
 SECURITY_NAMES = {"starttls": "STARTTLS", "tls": "SSL/TLS",
                   "none": "no encryption"}
@@ -42,6 +52,8 @@ _PREVIEW_HEAD = ('<head>'
                  f'<meta http-equiv="Content-Security-Policy" '
                  f'content="{PREVIEW_CSP}">'
                  '<meta name="referrer" content="no-referrer">')
+PREVIEW_KEEP_SECONDS = 7 * 24 * 3600
+_PREVIEW_NAME = re.compile(r"[0-9a-f]{32}\.html")
 
 
 def validate(document: dict) -> dict:
@@ -168,6 +180,32 @@ def _account_line(account: dict, password: str | None) -> str:
             f"(settings version {account_version(account, password)})")
 
 
+def _code(char: str) -> str:
+    """What the form shows for `char`, which is drawn as nothing: itself if
+    it is a space or a line break, or belongs inside a word or an emoji."""
+    if char in "\n\t\u200c\u200d" or unicodedata.category(char) in ("Zs", "Mn"):
+        return char
+    return f"[U+{ord(char):04X}]"
+
+
+def _gap(blank: re.Match) -> str:
+    """What the form shows for a run of such characters. A long one would
+    push what follows out of sight, so it is counted."""
+    run = blank[0]
+    lines = run.count("\n") - 1
+    if lines > MOST_BLANK_LINES:
+        size, around = f"{lines} blank lines", "\n\n"
+    elif len(run) > MOST_BLANKS:
+        size, around = f"{len(run)} blank characters", " "
+    else:
+        return "".join(map(_code, run))
+    hidden = dict.fromkeys(
+        f"U+{ord(char):04X}" for char in run if not char.isspace())
+    if hidden:
+        size += ", with " + ", ".join(hidden)
+    return f"{around}[{size}]{around}"
+
+
 def confirmation(account: dict, msg, *, preview_path,
                  password: str | None) -> str:
     """The question put to the user before a send.
@@ -175,6 +213,9 @@ def confirmation(account: dict, msg, *, preview_path,
     It must come out identical for identical input: the SDK pins the
     user's answer to the exact text asked, so Date and Message-ID, minted
     afresh on every build, stay out of it.
+
+    Nothing in it is hidden. A terminal code in a subject once rewrote the
+    To line above it, and blank lines pushed the end of an email out of sight.
     """
     lines = ["Send this email?", "", *_header_lines(msg),
              _account_line(account, password)]
@@ -182,7 +223,22 @@ def confirmation(account: dict, msg, *, preview_path,
         lines.append(f"HTML version: {preview_path.as_uri()}")
     lines += ["", *_addresses(msg),
               "", "--- Plain-text version ---", _body(msg)]
-    return "\n".join(lines)
+    return BLANK.sub(_gap, "\n".join(lines))
+
+
+def _drop_old_previews(folder) -> None:
+    """Delete each preview last written over PREVIEW_KEEP_SECONDS ago.
+
+    It holds a whole email, and nothing else deletes it. A file with a name
+    write_preview does not give stays, and one that cannot be deleted does
+    not stop the preview being written now.
+    """
+    oldest = time.time() - PREVIEW_KEEP_SECONDS
+    for path in folder.iterdir():
+        if _PREVIEW_NAME.fullmatch(path.name):
+            with contextlib.suppress(OSError):
+                if path.lstat().st_mtime < oldest:
+                    path.unlink()
 
 
 def write_preview(document: dict):
@@ -197,7 +253,9 @@ def write_preview(document: dict):
     html = html.replace("<head>", _PREVIEW_HEAD, 1)
     data = html.encode("utf-8")
     name = hashlib.sha256(data).hexdigest()[:32] + ".html"
-    path = config.previews_dir() / name
+    folder = config.previews_dir()
+    _drop_old_previews(folder)
+    path = folder / name
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "wb") as handle:
         handle.write(data)

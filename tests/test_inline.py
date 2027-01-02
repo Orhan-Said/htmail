@@ -149,6 +149,71 @@ class TestSchemeSmuggling:
             validate_url("cid:", schemes=IMAGE_SCHEMES)
 
 
+class TestHiddenDestination:
+    """An address that reads as one site and opens another, or has something
+    in it that nobody can see. Browsers drop line breaks and tabs from an
+    address, and so does urlparse."""
+
+    @pytest.mark.parametrize("url, code, written", [
+        ("https://www.example.com\n.evil.example/login", "U+000A", "%0A"),
+        ("https://www.example.com\r\n.evil.example/login", "U+000D", "%0D"),
+        ("https://www.example.com\t\t.evil.example/login", "U+0009", "%09"),
+        ("https://example.com/\x1b[2Ka", "U+001B", "%1B"),
+        ("https://example.com/a\u00a0b", "U+00A0", "%C2%A0"),
+        ("https://example.com/a\u200bb", "U+200B", "%E2%80%8B"),
+        ("https://example.com/\u202egnp.exe", "U+202E", "%E2%80%AE"),
+        # A letter and symbols drawn as nothing, then a code point with no
+        # character, and one for private use.
+        ("https://example.com/a\u3164b", "U+3164", "%E3%85%A4"),
+        ("https://example.com/a\u2800b", "U+2800", "%E2%A0%80"),
+        ("https://example.com/a\ufffcb", "U+FFFC", "%EF%BF%BC"),
+        ("https://example.com/a\U0001d159b", "U+1D159", "%F0%9D%85%99"),
+        ("https://example.com/a\u0e00b", "U+0E00", "%E0%B8%80"),
+        ("https://example.com/a\uf860b", "U+F860", "%EF%A1%A0"),
+        ("https://example.com/a\U000e0061b", "U+E0061", "%F3%A0%81%A1"),
+        # A heart needs this one, so removing it would break the link.
+        ("https://example.com/\u2764\ufe0f", "U+FE0F", "%EF%B8%8F"),
+        ("mailto:ann\u200b@example.com", "U+200B", "%E2%80%8B"),
+    ])
+    def test_an_invisible_character_is_refused_with_its_code(
+            self, url, code, written):
+        with pytest.raises(InvalidURL) as caught:
+            validate_url(url, schemes=LINK_SCHEMES)
+        assert f"an invisible character, {code} in Unicode" in str(caught.value)
+        assert str(caught.value).endswith(f"remove it, or write it as {written}")
+
+    @pytest.mark.parametrize("schemes", [LINK_SCHEMES, IMAGE_SCHEMES])
+    def test_a_space_is_refused_with_the_way_to_write_it(self, schemes):
+        with pytest.raises(InvalidURL, match="there is a space .* as %20$"):
+            validate_url("https://example.com/my file.png", schemes=schemes)
+
+    @pytest.mark.parametrize("url", [
+        "https://www.example.com@evil.example/",
+        "https://www.example.com:443@evil.example/login",
+        "https://user:password@example.com/",
+        "https://evil.example\\@www.example.com/",
+    ])
+    def test_a_name_in_front_of_the_site_is_refused(self, url):
+        with pytest.raises(InvalidURL, match="@ in front of the site"):
+            validate_url(url, schemes=LINK_SCHEMES)
+
+    @pytest.mark.parametrize("url", [
+        "https://example.com/@ann",
+        "https://example.com/?to=ann@example.com",
+        "https://example.com/#ann@example.com",
+        "https://example.com/my%20file.pdf",
+        "https://müller.example/şəkərbura",
+        "https://example.com/\U0001fae9",    # an emoji Python 3.11 does not know
+    ])
+    def test_an_address_that_hides_nothing_is_accepted(self, url):
+        assert validate_url(url, schemes=LINK_SCHEMES) == url
+
+    def test_text_that_is_no_link_is_still_told_so(self):
+        # Not that it has a space: writing that as %20 would not help.
+        with pytest.raises(InvalidURL, match="missing scheme"):
+            validate_url("a note", schemes=LINK_SCHEMES)
+
+
 class TestNoBreakout:
     """No input may produce a tag or attribute other than the three we emit."""
 
