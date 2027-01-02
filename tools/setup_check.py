@@ -8,9 +8,10 @@ visibility and default branch, whether Actions and the release's workflows
 are on, and Actions runs the actions they use, how long workflow artifacts
 are kept, the self-hosted runners and their variables, the refs each
 upload environment takes runs from, each live ruleset against its file in
-.github/rulesets, the Windows check protect main requires, and private
-vulnerability reporting. One failed question does not hide the answers to
-the rest.
+.github/rulesets, the Windows check protect main requires, the approval an
+upload to PyPI waits for, and whether private vulnerability reporting,
+release immutability, secret scanning and Dependabot alerts are on. One
+failed question does not hide the answers to the rest.
 
 It only reads, through gh, and needs release_check.py next to it.
 """
@@ -49,6 +50,14 @@ MISSING = rc.ReleaseCheckError(
 # files for a release for 14 days after its first upload. Those days start
 # after the build made the files, so the files have to last a day longer.
 MIN_RETENTION_DAYS = 15
+# The protections GitHub answers {"enabled": true} for while they are on.
+SWITCHES = {
+    "private vulnerability reporting": "private-vulnerability-reporting",
+    "release immutability": "immutable-releases"}
+# The alerts GitHub lists while they are on. It refuses the list, and says
+# why, while they are off. The check asks for one alert and reads none.
+ALERTS = {"secret scanning": "secret-scanning/alerts?per_page=1",
+          "Dependabot alerts": "dependabot/alerts?per_page=1"}
 
 
 def _refs(pairs) -> str:
@@ -214,11 +223,32 @@ def _windows_problems(rulesets: dict[str, object]) -> list[str]:
              "4 adds it")]
 
 
-def _reporting_problems(repo: str, fetch) -> list[str]:
-    reporting = fetch(f"repos/{repo}/private-vulnerability-reporting")
-    enabled = rc._field(reporting, "enabled", bool,
-                     "private vulnerability reporting")
-    return [] if enabled else ["private vulnerability reporting is off"]
+def _upload_approval_problems(repo: str, fetch) -> list[str]:
+    """Without a reviewer the pypi job starts by itself once the smoke test
+    passes, so a tag alone would put a release on PyPI."""
+    what = "environment pypi"
+    rules = rc._field(fetch(f"repos/{repo}/environments/pypi"),
+                      "protection_rules", list, what)
+    reviewers = [
+        rc._field(each, "reviewer", dict, f"a reviewer of {what}")
+        for rule in rules
+        if rc._field(rule, "type", str, what) == "required_reviewers"
+        for each in rc._field(rule, "reviewers", list, what)]
+    return [] if reviewers else [
+        (f"{what} requires no reviewer, so a release uploads to PyPI without "
+         "your approval; setup step 5 adds one")]
+
+
+def _switch_problems(repo: str, what: str, path: str, fetch) -> list[str]:
+    enabled = rc._field(fetch(f"repos/{repo}/{path}"), "enabled", bool, what)
+    return [] if enabled else [f"{what} is off"]
+
+
+def _alert_problems(repo: str, what: str, path: str, fetch) -> list[str]:
+    """An answer that is a list means the alerts are on. What is in it is for
+    the maintainer to weigh, not a fault of the setup."""
+    rc._shaped(fetch(f"repos/{repo}/{path}"), list, what)
+    return []
 
 
 def setup_problems(repo: str, rulesets: dict[str, object],
@@ -244,8 +274,12 @@ def setup_problems(repo: str, rulesets: dict[str, object],
                repo, file, rulesets.get(file, MISSING), fetch))
           for file in sorted({*RULESET_FILES, *rulesets})],
         ("windows locking", lambda: _windows_problems(rulesets)),
-        ("private vulnerability reporting",
-         lambda: _reporting_problems(repo, fetch)),
+        ("approval of uploads to PyPI",
+         lambda: _upload_approval_problems(repo, fetch)),
+        *[(what, lambda what=what, path=path: _switch_problems(
+            repo, what, path, fetch)) for what, path in SWITCHES.items()],
+        *[(what, lambda what=what, path=path: _alert_problems(
+            repo, what, path, fetch)) for what, path in ALERTS.items()],
     ]
     problems = []
     for label, check in checks:

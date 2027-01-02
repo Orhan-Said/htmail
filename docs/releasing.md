@@ -4,10 +4,10 @@ A release is a new tag on GitHub. A new `vX.Y.Z` tag runs
 `.github/workflows/release.yml` when GitHub Actions and the workflow are on,
 the tagged commit has the workflow, and its message does not ask to skip
 workflows. The workflow builds the package once, installs that wheel fresh on
-Linux and macOS and the sdist on Linux, smoke-tests them, uploads them to
-PyPI, and then creates the GitHub Release with the changelog section as its
-notes. No PyPI token is stored anywhere. PyPI trusts the workflow itself,
-through trusted publishing.
+Linux and macOS and the sdist on Linux, smoke-tests them, waits for your
+approval, uploads them to PyPI, and then creates the GitHub Release with the
+changelog section as its notes. No PyPI token is stored anywhere. PyPI trusts
+the workflow itself, through trusted publishing.
 
 ## One-time setup
 
@@ -70,9 +70,26 @@ checks the result.
 
 3. **Make the repository public.** The PyPI page shows the README, whose
    images and links point at GitHub, and the PyPI upload carries attestations
-   that name the repository. Then turn on private vulnerability reporting.
-   The *Report a vulnerability* button that `SECURITY.md` sends reporters to
-   depends on it, and GitHub offers it only on a public repository:
+   that name the repository. Then turn on three protections:
+
+   - *Release immutability*: once a GitHub Release is published, no one can
+     change its files, or move or delete its tag while the release exists.
+     It covers only the releases published after you turn it on.
+   - *Secret scanning*: GitHub alerts you when it finds a key or a token in
+     the repository's history.
+   - *Dependabot alerts*: GitHub alerts you when a dependency has a known
+     vulnerability, the release tools in `tools/release-requirements.txt`
+     included.
+
+   ```bash
+   gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/immutable-releases
+   gh api --hostname github.com --method PATCH repos/Orhan-Said/htmail -f 'security_and_analysis[secret_scanning][status]=enabled' --jq .security_and_analysis.secret_scanning.status
+   gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/vulnerability-alerts
+   ```
+
+   Turn on private vulnerability reporting too. The *Report a vulnerability*
+   button that `SECURITY.md` sends reporters to depends on it, and GitHub
+   offers it only on a public repository:
 
    ```bash
    gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/private-vulnerability-reporting
@@ -98,12 +115,12 @@ checks the result.
 
    - `pypi`: under *Deployment branches and tags*, choose *Selected branches
      and tags* and add the tag rule `v*`. Only a run for a version tag can
-     then use it. You can also add yourself under *Required reviewers*, and
-     each release then waits in the *Actions* tab until you approve the
-     `pypi` job. As the only maintainer you cannot turn on *Prevent
-     self-review*, so this adds a pause, not a second person. If you reject
-     the `pypi` job there, it ends before it starts, and that attempt uploads
-     nothing, but an earlier attempt of the same run may have. So look at
+     then use it. Add yourself under *Required reviewers* too, so each
+     release waits in the *Actions* tab until you approve the `pypi` job.
+     As the only maintainer you cannot turn on *Prevent self-review*, so
+     this adds a pause, not a second person. If you reject the `pypi` job
+     there, it ends before it starts, and that attempt uploads nothing,
+     but an earlier attempt of the same run may have. So look at
      PyPI first, and go on as *The `pypi` job failed* below says. The tag
      stays, so to release the same commit, re-run the run as that case says
      and approve the new attempt. To release another commit instead, give
@@ -156,13 +173,16 @@ checks the result.
    artifacts are kept for at least 15 days, the self-hosted runners and their
    variables are gone, each environment takes runs only from its rule, each
    ruleset has its file's target, enforcement, conditions, bypass list and
-   rules, *protect main* requires `windows locking`, and private
-   vulnerability reporting is on. The check matches no patterns, so it also
-   reports selected actions that leave the GitHub-owned ones out, even with
-   a pattern for each action the workflows use. A file with any other field
-   besides its name is reported, as a field the check does not compare. It
-   prints every difference it finds, or one line saying the repository is
-   set up. It only reads settings.
+   rules, *protect main* requires `windows locking`, the `pypi` environment
+   has a required reviewer, and private vulnerability reporting, release
+   immutability, secret scanning and Dependabot alerts are on. The check
+   matches no patterns, so it also reports selected actions that leave the
+   GitHub-owned ones out, even with a pattern for each action the workflows
+   use. A file with any other field besides its name is reported, as a field
+   the check does not compare. It prints every difference it finds, or one
+   line saying the repository is set up. It changes nothing, and it does not
+   say whether an alert is open: those are in the repository's *Security*
+   tab.
 
 ## Rehearse on TestPyPI
 
@@ -394,10 +414,19 @@ The workflow refuses the release, before anything is uploaded, when the
 tagged commit is not on `main`, the latest `tests` run on `main` for that
 commit has not finished with success, a check that *protect main* requires
 did not pass in that run, the tag is not `v` plus the version in the built
-wheel, or the changelog has no dated section for that version. Just before the PyPI
-upload, and again before the GitHub Release, it checks that the tag still
-names the commit the run built. Before that check, the PyPI job also
-checks that the version is not given up: that the run's own tag plus
+wheel, or the changelog has no dated section for that version.
+
+Once the build and the smoke test pass, the `pypi` job waits for you, and
+nothing is on PyPI until you approve it. Open the run in the *Actions* tab,
+check that it is for the tag you made and the commit you wrote down, then
+choose *Review deployments*, `pypi` and *Approve and deploy*. If a run you
+did not start asks for approval, reject it, and find out who made its tag
+before you release anything.
+
+Just before the PyPI upload, and again before the GitHub Release, the
+workflow checks that the tag still names the commit the run built. Before
+that check, the PyPI job also checks that the version is not given up:
+that the run's own tag plus
 -given-up, such as `vX.Y.Z-given-up` for `vX.Y.Z`, is not tagged, and that
 no later version is tagged.
 
@@ -510,12 +539,16 @@ no later version is tagged.
     version is given up while PyPI holds files of it, and those files stay
     public.
 - **The `github-release` job failed.** The package is already on PyPI, so
-  do not re-tag. `gh release create` makes a draft, uploads each file and
-  then publishes, in separate steps, so a failed job can leave a draft or a
-  half-made release behind. Run
-  `gh release list -R github.com/Orhan-Said/htmail`. If it shows a release
-  or a draft for `vX.Y.Z`, delete it with
-  `gh release delete -R github.com/Orhan-Said/htmail vX.Y.Z --yes`, which
-  keeps the tag. Then re-run only the `github-release` job. PyPI never
-  accepts a file name twice, even after you delete the file, so the fix for
-  a broken upload is the next version.
+  do not re-tag. PyPI never accepts a file name twice, even after you delete
+  the file, so the fix for a broken upload is the next version.
+  `gh release create` makes a draft, uploads each file to it and publishes
+  it last. Run `gh release list -R github.com/Orhan-Said/htmail` and look
+  for `vX.Y.Z`.
+  - If it is not there, re-run only the `github-release` job.
+  - If it is there as a *Draft*, delete the draft with
+    `gh release delete -R github.com/Orhan-Said/htmail vX.Y.Z --yes`, which
+    keeps the tag. Then re-run only the `github-release` job.
+  - If it is there and not a draft, it was published with every file, so
+    there is nothing to re-run. Never delete it: a published release is
+    immutable, and GitHub takes no new release for the tag of one that was
+    deleted.

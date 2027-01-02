@@ -63,6 +63,14 @@ APPROVED_WRITES = [
      "repos/Orhan-Said/htmail/rulesets/$id", "--input",
      ".github/rulesets/protect-main.json"),
     ("gh", "api", "--hostname", "github.com", "--method", "PUT",
+     "repos/Orhan-Said/htmail/immutable-releases"),
+    ("gh", "api", "--hostname", "github.com", "--method", "PATCH",
+     "repos/Orhan-Said/htmail", "-f",
+     "security_and_analysis[secret_scanning][status]=enabled", "--jq",
+     ".security_and_analysis.secret_scanning.status"),
+    ("gh", "api", "--hostname", "github.com", "--method", "PUT",
+     "repos/Orhan-Said/htmail/vulnerability-alerts"),
+    ("gh", "api", "--hostname", "github.com", "--method", "PUT",
      "repos/Orhan-Said/htmail/private-vulnerability-reporting"),
     ("gh", "workflow", "run", "-R", "github.com/Orhan-Said/htmail",
      "release.yml", "--ref", "main", "-f", "sha=<sha>"),
@@ -99,7 +107,7 @@ def test_the_shapes_write_to_github_only_through_the_approved_writes(values):
     """gh api writes with --method, -X, -f, -F, --field, --raw-field or
     --input, and each gh command but api and the reads in GH_READS
     writes, whatever its flags. Only these gh commands in the shapes
-    write, read as words, so in quotes too: the setup's two writes, the
+    write, read as words, so in quotes too: the setup's five writes, the
     rehearsal's start, which names its commit, the tag step's tag object
     and tag, the tag that gives a version up, the release the workflow
     makes, which the guide names, and the delete of a release that has

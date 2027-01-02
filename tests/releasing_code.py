@@ -19,6 +19,11 @@ BLOCKS = [
         'gh api --hostname github.com --method PUT "repos/Orhan-Said/htmail/rulesets/$id" --input .github/rulesets/protect-main.json',
     ]),
     ('bash', [
+        'gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/immutable-releases',
+        'gh api --hostname github.com --method PATCH repos/Orhan-Said/htmail -f \'security_and_analysis[secret_scanning][status]=enabled\' --jq .security_and_analysis.secret_scanning.status',
+        'gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/vulnerability-alerts',
+    ]),
+    ('bash', [
         'gh api --hostname github.com --method PUT repos/Orhan-Said/htmail/private-vulnerability-reporting',
     ]),
     ('bash', [
@@ -102,6 +107,7 @@ SPANS = [
     'GH_HOST',
     'GH_REPO',
     'main',
+    'tools/release-requirements.txt',
     'SECURITY.md',
     'tests.yml',
     'windows locking',
@@ -136,6 +142,7 @@ SPANS = [
     'release.yml',
     'tests.yml',
     'windows locking',
+    'pypi',
     'SHA',
     'main',
     'sha',
@@ -194,6 +201,8 @@ SPANS = [
     'tests',
     'main',
     'v',
+    'pypi',
+    'pypi',
     'vX.Y.Z-given-up',
     'vX.Y.Z',
     'vX.Y.Z',
@@ -228,6 +237,7 @@ SPANS = [
     'gh release create',
     'gh release list -R github.com/Orhan-Said/htmail',
     'vX.Y.Z',
+    'github-release',
     'gh release delete -R github.com/Orhan-Said/htmail vX.Y.Z --yes',
     'github-release',
 ]
@@ -246,7 +256,7 @@ READ_ONLY_SENTENCES = [
     'Once it passes on a pull request, add `{ "context": "windows locking", "integration_id": 15368 }` to the required checks in `.github/rulesets/protect-main.json`, with the matching change to `tests/test_rulesets.py`, in a pull request.',
     '`pypi`: under Deployment branches and tags, choose Selected branches and tags and add the tag rule `v*`.',
     '`testpypi`: add the branch rule `main`, not `v*`, because a rehearsal runs from `main`.',
-    "It asks GitHub whether the repository is public, its default branch is `main`, GitHub Actions is on and allows all actions, or selected ones with the GitHub-owned ones allowed and none blocked by a pattern that starts with `!`, `release.yml` and `tests.yml` are enabled, workflow artifacts are kept for at least 15 days, the self-hosted runners and their variables are gone, each environment takes runs only from its rule, each ruleset has its file's target, enforcement, conditions, bypass list and rules, protect main requires `windows locking`, and private vulnerability reporting is on.",
+    "It asks GitHub whether the repository is public, its default branch is `main`, GitHub Actions is on and allows all actions, or selected ones with the GitHub-owned ones allowed and none blocked by a pattern that starts with `!`, `release.yml` and `tests.yml` are enabled, workflow artifacts are kept for at least 15 days, the self-hosted runners and their variables are gone, each environment takes runs only from its rule, each ruleset has its file's target, enforcement, conditions, bypass list and rules, protect main requires `windows locking`, the `pypi` environment has a required reviewer, and private vulnerability reporting, release immutability, secret scanning and Dependabot alerts are on.",
     'In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, add a new empty `## [Unreleased]` above it, and update the link references at the bottom:',
     'The tag rulesets let only a repository admin make a `v*` tag.',
     'If it fails with `No commit found for SHA: refs/tags/vX.Y.Z (HTTP 422)`, there may be no tag, or a tag that names something other than a commit.',

@@ -1,5 +1,6 @@
-"""The guide's two places that say how to go on when the pypi job
-uploaded nothing or only some files, pinned whole, as GitHub shows them.
+"""The guide's places that say how to go on when the pypi job uploaded
+nothing or only some files, or the github-release job failed, pinned whole,
+as GitHub shows them.
 
 Found by the judges of 0ec0cfd..0a03612: after a rejected pypi approval
 the guide gave the version up without looking at PyPI first, and when
@@ -8,6 +9,11 @@ give-up tag. Found by the judges of 0a03612..a050b0d: the tests of those
 fixes only checked that some sentences were in this prose, so a
 sentence added beside them that said the opposite, such as giving a
 version up while PyPI holds a file of it, still passed.
+
+A published GitHub Release is immutable since 2027-01-02, and GitHub takes
+no new release for the tag of one that was deleted. The guide used to have
+the reader delete a release or a draft alike and re-run the job, which
+would have left the version without a GitHub Release for good.
 """
 import pytest
 
@@ -20,10 +26,10 @@ GUIDE = (REPO_ROOT / "docs" / "releasing.md").read_text(encoding="utf-8")
 PYPI_ENVIRONMENT = [
     ("`pypi`: under Deployment branches and tags, choose Selected branches "
      "and tags and add the tag rule `v*`. Only a run for a version tag can "
-     "then use it. You can also add yourself under Required reviewers, and "
-     "each release then waits in the Actions tab until you approve the "
-     "`pypi` job. As the only maintainer you cannot turn on Prevent "
-     "self-review, so this adds a pause, not a second person. If you reject "
+     "then use it. Add yourself under Required reviewers too, so each "
+     "release waits in the Actions tab until you approve the `pypi` job. As "
+     "the only maintainer you cannot turn on Prevent self-review, so this "
+     "adds a pause, not a second person. If you reject "
      "the `pypi` job there, it ends before it starts, and that attempt "
      "uploads nothing, but an earlier attempt of the same run may have. So "
      "look at PyPI first, and go on as The `pypi` job failed below says. "
@@ -73,6 +79,25 @@ PYPI_FAILED = [
      "stay public."),
 ]
 
+# When a release fails: the github-release job failed, then each state of
+# the GitHub Release. Only a draft is deleted.
+GITHUB_RELEASE_FAILED = [
+    ("The `github-release` job failed. The package is already on PyPI, so do "
+     "not re-tag. PyPI never accepts a file name twice, even after you "
+     "delete the file, so the fix for a broken upload is the next version. "
+     "`gh release create` makes a draft, uploads each file to it and "
+     "publishes it last. Run `gh release list -R "
+     "github.com/Orhan-Said/htmail` and look for `vX.Y.Z`."),
+    "If it is not there, re-run only the `github-release` job.",
+    ("If it is there as a Draft, delete the draft with `gh release delete -R "
+     "github.com/Orhan-Said/htmail vX.Y.Z --yes`, which keeps the tag. Then "
+     "re-run only the `github-release` job."),
+    ("If it is there and not a draft, it was published with every file, so "
+     "there is nothing to re-run. Never delete it: a published release is "
+     "immutable, and GitHub takes no new release for the tag of one that was "
+     "deleted."),
+]
+
 
 def shown_item(start, text=GUIDE):
     """The one list item of text whose prose starts with start, as GitHub
@@ -97,15 +122,24 @@ def test_a_failed_pypi_job_says_what_to_do_for_each_state_of_pypi():
     assert shown_item("The `pypi` job failed.") == PYPI_FAILED
 
 
-@pytest.mark.parametrize("start, anchor", [
-    ("`pypi`: under", "As the only maintainer"),
-    ("The `pypi` job failed.", "may already be public."),
+def test_a_failed_github_release_job_deletes_only_a_draft():
+    assert shown_item("The `github-release` job failed.") == (
+        GITHUB_RELEASE_FAILED)
+
+
+@pytest.mark.parametrize("start, anchor, added", [
+    ("`pypi`: under", "As the only maintainer",
+     ("Even if PyPI lists a file from an earlier attempt, mark the version "
+      "given up and release another commit.")),
+    ("The `pypi` job failed.", "may already be public.",
+     ("Even if PyPI lists a file from an earlier attempt, mark the version "
+      "given up and release another commit.")),
+    ("The `github-release` job failed.", "there is nothing to re-run.",
+     "Or delete it, and re-run the job."),
 ])
-def test_a_sentence_added_to_either_place_fails(start, anchor):
+def test_a_sentence_added_to_a_pinned_place_fails(start, anchor, added):
     """The contradiction the judges added, which the earlier tests let
     through, added to each place."""
     assert GUIDE.count(anchor) == 1, anchor
-    changed = GUIDE.replace(anchor, (
-        f"{anchor} Even if PyPI lists a file from an earlier attempt, mark "
-        "the version given up and release another commit."))
+    changed = GUIDE.replace(anchor, f"{anchor} {added}")
     assert shown_item(start, changed) != shown_item(start)
