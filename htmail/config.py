@@ -7,7 +7,7 @@ from pathlib import Path
 # same place a checkout does.
 PACKAGE_ROOT = Path(__file__).resolve().parent
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 # Where extra presets come from. Overridable so forks, and the test suite,
 # never touch the real endpoint.

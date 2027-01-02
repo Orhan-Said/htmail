@@ -4,10 +4,24 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.1.2] - 2027-01-02
+
 ### Fixed
 
 - "Send test to myself" also delivered the test to everyone in Cc and Bcc, in
   every version from 0.1.0. It now goes to the account's own address only.
+- From went back to the first account whenever an account was saved or
+  deleted, and the next email went out from that one. It now stays on the
+  account you chose.
+- "Test connection" tested the saved account while the form showed something
+  else, so a wrong server or password could be called good. With unsaved
+  changes it now asks you to save first.
+- Picking the same provider for a second account left the server empty.
+- An attached email (`.eml`) or web archive was labeled in a way that the
+  email standards forbid, and could arrive broken. It is now sent as a plain
+  file.
+- With a locked keychain, or after a "no" at its prompt, htmail said that no
+  password was stored. It now says that the keychain did not give it.
 
 ## [0.1.1] - 2027-01-01
 
@@ -171,6 +185,7 @@ The first public release.
 - Passwords never pass through the MCP server: accounts are managed only in
   the app, and `list_accounts` never returns a password.
 
-[Unreleased]: https://github.com/Orhan-Said/htmail/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Orhan-Said/htmail/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Orhan-Said/htmail/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Orhan-Said/htmail/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Orhan-Said/htmail/releases/tag/v0.1.0

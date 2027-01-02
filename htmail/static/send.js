@@ -194,6 +194,7 @@ async function loadAccounts() {
   state.storageMode = data.storage_mode;
 
   const select = document.getElementById("account-select");
+  const chosen = select.value;
   select.textContent = "";
   if (!state.accounts.length) {
     const option = document.createElement("option");
@@ -207,6 +208,8 @@ async function loadAccounts() {
     option.textContent = account.label;
     select.append(option);
   }
+  // Else From goes back to the first account, and the next email with it.
+  if (state.accounts.some(({ id }) => id === chosen)) select.value = chosen;
 
   const banner = document.getElementById("storage-banner");
   banner.hidden = state.storageMode !== "file";
@@ -244,6 +247,7 @@ function fillProviders() {
     option.textContent = spec.label;
     select.append(option);
   }
+  select.value = "custom";
   select.addEventListener("change", () => {
     const spec = state.providers[select.value];
     if (!spec) return;
@@ -323,6 +327,9 @@ function securityOf(account) {
   return account.use_starttls === false ? "none" : "starttls";
 }
 
+// The form as it was last filled, to tell whether it has unsaved changes.
+let formAsFilled = "";
+
 function fillAccountForm(account = {}) {
   const set = (id, value) => { document.getElementById(id).value = value ?? ""; };
   set("acct-id", account.id);
@@ -337,6 +344,9 @@ function fillAccountForm(account = {}) {
   set("acct-from", account.from_addr);
   set("acct-display", account.display_name);
   set("acct-password", "");
+  // Else picking the provider of the last account again would do nothing.
+  set("acct-provider", "custom");
+  formAsFilled = JSON.stringify(accountFromForm());
 }
 
 function accountFromForm() {
@@ -399,6 +409,12 @@ async function testAccount() {
   const id = document.getElementById("acct-id").value;
   if (!id) {
     setAccountStatus("Save the account first, then test it", "error");
+    return;
+  }
+  // htmail tests what it has saved, not what is in the form.
+  if (JSON.stringify(accountFromForm()) !== formAsFilled) {
+    setAccountStatus("Save your changes first, then test the connection",
+                     "error");
     return;
   }
   setAccountStatus("Connecting...");

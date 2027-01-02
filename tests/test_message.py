@@ -1,6 +1,14 @@
+import email
+from email import policy
+
 import pytest
 
-from htmail.mail.message import MessageError, build_message, message_details
+from htmail.mail.message import (
+    MessageError,
+    build_message,
+    message_details,
+    wire_bytes,
+)
 from htmail.render.document import validate_document
 
 
@@ -488,3 +496,69 @@ class TestSuppliedIdDomain:
         minted = build_message(a_doc(), o)["Message-ID"]
         again = build_message(a_doc(), {**o, "message_id": minted})
         assert again["Message-ID"] == minted
+
+
+# A mail saved to a file: headers, an empty line, a text with CRLF endings, a
+# byte above 127 and a line longer than SMTP allows.
+SAVED_MAIL = (b"From: a@example.com\r\nSubject: Saved\r\n\r\n"
+              b"Caf\xe9\r\n" + b"x" * 2000 + b"\r\n")
+
+
+def an_upload(content_type):
+    return {"filename": "saved.eml", "content_type": content_type,
+            "data": SAVED_MAIL}
+
+
+def last_part(msg, parser_policy=policy.default):
+    sent = email.message_from_bytes(wire_bytes(msg), policy=parser_policy)
+    return list(sent.walk())[-1]
+
+
+class TestAttachedMailAndMultipartFiles:
+    """Base64 is forbidden for message/rfc822, partial and external-body
+    (RFC 2046 5.2) and for multipart/* (RFC 2045 6.4), so such a file has to
+    travel as plain bytes."""
+
+    @pytest.mark.parametrize("parser_policy",
+                             [policy.default, policy.compat32],
+                             ids=["default", "compat32"])
+    @pytest.mark.parametrize("content_type", [
+        "message/rfc822", "MESSAGE/RFC822", "message/global",
+        "message/partial", "message/delivery-status",
+        "multipart/related; boundary=x", "multipart/mixed",
+        "message", "multipart",
+        # The header parser decodes and tidies these into the types above.
+        "=?utf-8?q?message?=/rfc822", "=?utf-8?q?message/rfc822?=",
+        "(c)message/rfc822", "message(c)/rfc822", "message (c) /rfc822",
+        "(c) multipart/mixed"])
+    def test_it_is_sent_as_the_file_it_was(self, content_type,
+                                           parser_policy):
+        msg = build_message(a_doc(), opts(),
+                            attachments=[an_upload(content_type)])
+        last = last_part(msg, parser_policy)
+        assert last.get_content_type() == "application/octet-stream"
+        assert last.get_filename() == "saved.eml"
+        assert last.get_payload(decode=True) == SAVED_MAIL
+
+    @pytest.mark.parametrize("content_type", [
+        "text/plain", "application/pdf", "image/png"])
+    def test_other_types_stay(self, content_type):
+        msg = build_message(a_doc(), opts(),
+                            attachments=[an_upload(content_type)])
+        assert last_part(msg).get_content_type() == content_type
+
+    def test_an_inline_image_keeps_its_id_and_bytes(self):
+        msg = build_message(a_doc(), opts(), inline_images=[
+            {**an_upload("message/rfc822"), "cid": "img1"}])
+        last = last_part(msg)
+        assert last.get_content_type() == "application/octet-stream"
+        assert last["Content-ID"] == "<img1>"
+        assert last.get_payload(decode=True) == SAVED_MAIL
+
+    def test_details_list_the_file_with_its_name_and_size(self):
+        msg = build_message(a_doc(), opts(),
+                            attachments=[an_upload("message/rfc822")])
+        attached = message_details(msg)["tree"]["children"][-1]
+        assert attached == {"type": "application/octet-stream",
+                            "filename": "saved.eml",
+                            "size": len(SAVED_MAIL)}
