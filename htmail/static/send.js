@@ -179,7 +179,10 @@ function sendToSelf() {
   }
   // A fresh id for the test: sharing the draft's id would let the recipient's
   // copy and your test copy be deduplicated as one message.
-  doSend({ to: account.from_addr, message_id: undefined }, "Sending test");
+  // "To myself" is all of the recipients: the draft's Cc and Bcc go empty for
+  // this one send, and the fields keep what was typed.
+  doSend({ to: account.from_addr, cc: "", bcc: "", message_id: undefined },
+         "Sending test");
 }
 
 /* ---------- accounts ---------- */

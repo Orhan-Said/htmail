@@ -4,6 +4,11 @@ All notable changes to htmail are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Fixed
+
+- "Send test to myself" also delivered the test to everyone in Cc and Bcc, in
+  every version from 0.1.0. It now goes to the account's own address only.
+
 ## [0.1.1] - 2027-01-01
 
 ### Added
